@@ -41,6 +41,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
     $('#bk').onclick = () => go(V.PLACE[k].in); $('#mo').onclick = () => ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0);
   }
   const stage = (k, bg, clue, inner, who, say, cls = '') => `<div class="desk one"><div class="clue" aria-live="polite">${clue}</div><div class="stage ${k} ${cls}" id="sg">${V.back(bg)}${inner}</div>${V.talk(who, say)}<div class="row" id="go"></div></div>`;
+  const hint = (c, q) => { if (window.help) window.help.set({c: [c], w: M.ch[c].w, q}); };
   const next = (f, t = 'Tiếp') => { $('#go').innerHTML = `<button class="gobtn" id="nx">${t}</button>`; $('#nx').onclick = f; $('#nx').scrollIntoView({block: 'nearest'}); };
   const meaning = c => `<b>${esc(M.ch[c].m)}</b>${M.ch[c].h === '-' ? '' : `<span>Hán Việt: ${esc(M.ch[c].h)}</span>`}`;
 
@@ -52,6 +53,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
       if (n >= list.length) { end('ran', got); return; }
       const c = list[n], graded = due.includes(c), spots = take(SPOTS, 6), o = [c, ...take([...new Set([...rivals(c), ...known()])].filter(z => z !== c && M.ch[z].m !== M.ch[c].m), 5)], cs = mix(o); let first = true;
       frame('ran', n, list.length, stage('ran', 'reef', `<small>Tìm con trai mang chữ</small>${meaning(c)}`, `<div class="diver">${V.pose('dive')}</div>${cs.map((z, i) => `<button class="shell" data-c="${esc(z)}" style="left:${spots[i][0]}%;top:${spots[i][1]}%" aria-label="Con trai mang chữ ${esc(z)}">${SHELL}<b class="han">${esc(z)}</b></button>`).join('')}<div class="torch" aria-hidden="true"></div>`, 'phong', n ? 'Tao vẫn giữ dây đây. Soi tiếp đi.' : 'Rê đèn đi mày. Thấy đúng chữ thì chạm vào.'), 'ran');
+      hint(c, 'Đọc nghĩa ở trên, nghĩ xem bộ thủ nào hợp, rồi rê đèn tìm chữ có bộ ấy.');
       const sg = $('#sg'), light = (x, y) => { sg.style.setProperty('--x', x + '%'); sg.style.setProperty('--y', y + '%'); }; light(50, 12);
       const beam = e => { const b = sg.getBoundingClientRect(); light((e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 100); };
       const lit = b => Math.hypot(parseFloat(b.style.left) - parseFloat(sg.style.getPropertyValue('--x')), (parseFloat(b.style.top) - parseFloat(sg.style.getPropertyValue('--y'))) * 1.1) < 16;
@@ -79,6 +81,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
       if (n >= list.length) { end('song', got); return; }
       const c = list[n], x = M.ch[c], sound = n % 2 === 0, val = z => sound ? M.ch[z].p : M.ch[z].m, foe = mix([...rivals(c), ...known()]).find(z => z !== c && val(z) !== val(c)), o = mix([c, foe]);
       frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest"><span class="han">${esc(c)}</span></div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa chị!' : 'Chị nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
+      hint(c, sound ? 'Nhìn phần gợi âm của chữ: nó thường đọc gần giống cả chữ.' : 'Nhìn bộ thủ: nó cho biết chữ nói về chuyện gì.');
       const lean = i => {
         const b = $('#ln').children[i], z = b.dataset.c, r = $('#rd'); if (b.disabled) return; b.disabled = true; r.style.transform = `translateX(${i ? 62 : -62}%) rotate(${i ? 14 : -14}deg)`;
         if (z !== c) { b.className = 'n'; snd.play('plop'); soon(() => r.style.transform = '', 500); tell(`Bên đó là ${read(z)}. Nghiêng lại nào.`, 'bad'); return; }
@@ -102,7 +105,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
       const c = list[n], [s, p] = parts(c), others = mix(all.filter(z => z !== c && M.ch[z].h !== M.ch[c].h).map(parts)), sig = [...new Set(others.map(o => o[0]))].filter(g => g !== s && !clashSig(g, s)).slice(0, 2), pho = [...new Set(others.map(o => o[1]))].filter(g => g !== p && !all.some(z => { const q = parts(z); return q[0] === s && q[1] === g; })).slice(0, 2);
       const cs = mix([s, p, ...sig, ...pho].filter((z, i, a) => a.indexOf(z) === i)); let have = 0;
       frame('dinh', n, list.length, stage('dinh', 'peak', `<small>Ghép chữ</small>${meaning(c)}`, `<div class="chute">${V.pose('chute')}</div><div class="join2" id="jn"><i></i><em>+</em><i></i></div>${cs.map((z, i) => `<button class="bit han" data-c="${esc(z)}" style="left:${AIR[i][0]}%;top:${AIR[i][1]}%;animation-delay:-${i * .9}s">${esc(z)}</button>`).join('')}`, 'van', 'Bắt phần gợi nghĩa trước. Nghĩ xem chữ này nói về chuyện gì.'), 'dinh');
-      $('#sg').style.setProperty('--h', n / list.length);
+      hint(c, 'Mảnh gợi nghĩa là bộ thủ, mảnh gợi âm đọc gần giống cả chữ.'); $('#sg').style.setProperty('--h', n / list.length);
       $('#sg').onclick = e => {
         const b = e.target.closest('.bit'); if (!b || b.disabled) return; const z = b.dataset.c, want = have ? p : s;
         if (z !== want) { b.classList.remove('no'); void b.offsetWidth; b.classList.add('no'); tell(have ? `Phần này không gợi ra âm “${M.ch[c].h === '-' ? M.ch[c].p : M.ch[c].h}”. Thử mảnh khác.` : z === p ? `${z} là phần gợi âm, để lát nữa. Tìm phần gợi nghĩa trước.` : `${z} (${gloss(z)}) không hợp nghĩa “${M.ch[c].m}”.`, 'bad'); return; }
@@ -125,6 +128,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
       if (n >= list.length) { end('rau', got); return; }
       const r = list[n], mine = take(r.k.filter(c => M.ch[c]), 4), rest = take(plants.concat(take(M.rad, 12)).filter(q => q !== r).flatMap(q => q.k).filter((c, i, a) => a.indexOf(c) === i && M.ch[c] && !r.k.includes(c) && !((M.ch[c].r || {})[r.g]) && M.ch[c].s !== r.g && !'茶蓝菜草花药节'.includes(c) && !/[木禾米竹]/.test(M.ch[c].ph || '')), 9 - mine.length), cs = mix([...mine, ...rest]); let left = mine.length, order = null;
       frame('rau', n, list.length, stage('rau', 'field', `<small id="ck">Hái ${mine.length} cây có gốc</small><b><span class="han hot">${esc(r.g)}</span> ${esc(r.m)}</b>`, cs.map((c, i) => `<button class="plant p${i % 3}" data-c="${esc(c)}" style="left:${SPOT9[i][0]}%;top:${SPOT9[i][1]}%">${LEAF}<b class="han">${esc(c)}</b></button>`).join(''), 'tu', esc(r.n)), 'rau');
+      if (window.help) window.help.set({t: `Gốc ${r.g}`, h: `<p>${esc(r.n)}</p><details><summary>Xem các cây có gốc này</summary>${mine.map(c => `<p>${read(c)}</p>`).join('')}</details>`});
       $('#sg').onclick = e => {
         const b = e.target.closest('.plant'); if (!b || b.disabled) return; const c = b.dataset.c;
         if (order) {

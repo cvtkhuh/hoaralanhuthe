@@ -3,16 +3,21 @@
    This file draws the lessons only; the page of a place belongs to the game, which asks:
      list             every lesson in the common order: {id, place, t, g, hsk, parts: [{k, n, done}], done, open}
      next(place)      the first lesson not done yet, in the common order or in one place; null when there is none
+     skip(level)      after the level check: lessons up to that HSK level count as known
      open(id, part, back)   the whole lesson (part = null) or one part of it; back = the view to return to
    Progress: life['b_' + place] = [lessons done there, day]; life['q_' + place] = [32 * lesson + parts done, day] for the
-   lesson being learned part by part. Nothing is scored; a wrong answer explains itself and the learner goes on. */
+   lesson being learned part by part. HSK 1 lessons use 'a_' and 'p_' instead, so either set can grow. Nothing is scored; a wrong answer explains itself and the learner goes on. */
 window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: safe, V, go, speak, makeWriter, $}) => {
+  /* {for a woman|for a man} follows the hero, [..|..] follows Văn; the game swaps them where it swaps the name.
+     A game that does not know them yet gets the first form. */
+  const first = s => s.replace(/[{\[]([^{}[\]|]*)\|[^{}[\]|]*[}\]]/g, '$1'), old = window.hero.text && window.hero.text('{1|2}') === '{1|2}';
+  if (old) for (const e of data.l) for (const p of [...e.a, ...e.z]) p[3] = first(p[3]);
   const {g: GLOSS, hv: HV, l: L} = data, snd = window.snd, esc = s => window.hero.html(safe(s));
   const PARTS = ['ngu', 'nghe', 'noi', 'doc', 'viet'], NAME = {ngu: 'Ngữ pháp', nghe: 'Nghe', noi: 'Nói', doc: 'Đọc', viet: 'Viết', khoi: 'Khởi động'};
   const WHO = {nha: 'ong', bai: 'na', ben: 'den', tra: 'vu', sach: 'van', vo: 'hanh', nui: 'tu'};
   const SAY = {
     ong: [['Ừ, đúng nó đấy.', 'Con nhớ giỏi hơn ông.'], ['Không sao, thử câu khác xem.', 'Chỗ này ông cũng hay nhầm.']],
-    na: [['Đúng rồi chị!', 'Em cũng chọn câu đó nè!'], ['Hổng phải rồi, chọn lại nha chị.', 'Em cũng nhầm y vậy!']],
+    na: [['Đúng rồi {chị|anh}!', 'Em cũng chọn câu đó nè!'], ['Hổng phải rồi, chọn lại nha {chị|anh}.', 'Em cũng nhầm y vậy!']],
     den: [['Đúng hướng rồi cháu.', 'Tốt. Đi tiếp nhé.'], ['Lệch một chút. Vòng lại xem.', 'Không vội. Tàu còn đợi.']],
     vu: [['Đúng rồi. Uống ngụm trà đã.', 'Bạn nhớ nhanh thật.'], ['Chưa phải. Trà còn nóng, cứ từ từ.', 'Hồi đầu mình cũng nhầm chỗ này.']],
     van: [['Đúng rồi. Mình ghi lại câu này nhé.', 'Ừ, chỗ ấy mình cũng thích.'], ['Chưa phải. Mình cùng xem lại nhé.', 'Chỗ này dễ lướt qua lắm.']],
@@ -20,19 +25,23 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     tu: [['Khéo đấy cháu.', 'Đúng rồi. Bà cho thêm cọng rau.'], ['Nhầm luống rồi, nhìn lại xem.', 'Từ từ, rau có chạy đâu.']]
   };
   /* where each lesson stands among the lessons of its place */
-  const at = {}; for (const e of L) { at[e.pl] = at[e.pl] || 0; e.i = at[e.pl]++; }
-  const got = p => (S.game.life['b_' + p] || [0])[0], isDone = e => e.i < got(e.pl);
-  const mask = e => { if (isDone(e)) return 31; const v = (S.game.life['q_' + e.pl] || [0])[0]; return v >> 5 === e.i ? v & 31 : 0; };
-  const list = L.map(e => ({id: e.id, place: e.pl, t: e.t, g: e.g, hsk: e.l, get done() { return isDone(e); }, get open() { return e.i <= got(e.pl); }, get parts() { const m = mask(e); return PARTS.map((k, j) => ({k, n: NAME[k], done: !!(m >> j & 1)})); }}));
+  const at = {}; for (const e of L) { e.key = (e.l === 1 ? 'a_' : 'b_') + e.pl; e.part = (e.l === 1 ? 'p_' : 'q_') + e.pl; at[e.key] = at[e.key] || 0; e.i = at[e.key]++; }
+  const got = k => (S.game.life[k] || [0])[0], isDone = e => e.i < got(e.key);
+  const mask = e => { if (isDone(e)) return 31; const v = (S.game.life[e.part] || [0])[0]; return v >> 5 === e.i ? v & 31 : 0; };
+  const list = L.map(e => ({id: e.id, place: e.pl, t: e.t, g: e.g, hsk: e.l, get done() { return isDone(e); }, get open() { return e.i <= got(e.key); }, get parts() { const m = mask(e); return PARTS.map((k, j) => ({k, n: NAME[k], done: !!(m >> j & 1)})); }}));
   const next = place => list.find(x => !x.done && (!place || x.place === place)) || null;
   /* a lesson counts only when it is the next one of its place; learning an old one again changes nothing */
   function mark(e, part) {
-    if (e.i !== got(e.pl)) return; const m = part ? mask(e) | 1 << PARTS.indexOf(part) : 31;
-    if (m === 31) S.game.life['b_' + e.pl] = [e.i + 1, today()]; else S.game.life['q_' + e.pl] = [e.i * 32 + m, today()]; save();
+    if (e.i !== got(e.key)) return; const m = part ? mask(e) | 1 << PARTS.indexOf(part) : 31;
+    if (m === 31) S.game.life[e.key] = [e.i + 1, today()]; else S.game.life[e.part] = [e.i * 32 + m, today()]; save();
   }
   const mix = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
   const join = s => s.replace(/ /g, ''), said = s => join(s).replace(/[AB]：/g, '');
-  const words = s => s.split(' ').map((w, j) => w === 'B：' && j ? '<br>' + w : w).map(w => { if (w.startsWith('<br>')) return w; const m = w.match(/[一-鿿]+/); if (!m || !GLOSS[m[0]]) return esc(w); const [a, b] = w.split(m[0]); const s1 = `${esc(a)}<button data-w="${m[0]}">${m[0]}</button>${esc(b)}`; return a || b ? `<span style="white-space:nowrap">${s1}</span>` : s1; }).join('');
+  /* beginners see the reading above every word */
+  let PY = false;
+  const zw = w => PY && GLOSS[w] ? `<ruby>${w}<rt style="font:500 12px/1.3 'Be Vietnam Pro',sans-serif">${esc(GLOSS[w][0])}</rt></ruby>` : w;
+  const opt = s => PY ? s.split(' ').map(w => esc(w).replace(/[一-鿿]+/, zw)).join(' ') : esc(join(s));
+  const words = s => s.split(' ').map((w, j) => w === 'B：' && j ? '<br>' + w : w).map(w => { if (w.startsWith('<br>')) return w; const m = w.match(/[一-鿿]+/); if (!m || !GLOSS[m[0]]) return esc(w); const [a, b] = w.split(m[0]); const s1 = `${esc(a)}<button data-w="${m[0]}">${zw(m[0])}</button>${esc(b)}`; return a || b ? `<span style="white-space:nowrap">${s1}</span>` : s1; }).join('');
   /* Chinese inside a Vietnamese explanation: drop the spaces between words, use the Chinese font */
   const HZ = /[一-鿿][一-鿿 ，。？！：“”]*[一-鿿。？！”]|[一-鿿]/g;
   const mixed = s => esc(s).replace(HZ, z => `<span class="han" style="font-weight:600;font-size:1.15em">${join(z)}</span>`);
@@ -46,15 +55,68 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
   /* ---- warm-up: two tips, one tone, one Hán Việt word, then something from lessons already done ---- */
   function warmUp(e) {
     const old = L.filter(x => x !== e && isDone(x)), q = mix(e.m).slice(0, 2).map(c => ['tip', c]);
-    const t = mix([...old, e].flatMap(x => x.m).filter(c => meo[c] && meo[c].t))[0]; if (t) q.push(['tone', t]);
-    if (HV.length) q.push(['hv', HV[(L.indexOf(e) * 7 + new Date().getDate()) % HV.length]]);
+    const t = !e.id.startsWith('am-') && mix([...old, e].flatMap(x => x.m).filter(c => meo[c] && meo[c].t))[0]; if (t) q.push(['tone', t]);
+    if (HV.length && e.l > 1) q.push(['hv', HV[(L.indexOf(e) * 7 + new Date().getDate()) % HV.length]]);
     const here = [1, 3].map(b => old.find(x => x.pl === e.pl && x.i === e.i - b)), away = mix(old.filter(x => x.pl !== e.pl))[0];
-    for (const o of [...here, away]) if (o) { const s = mix([...o.st.ngu, ...o.st.viet].filter(x => x[0] === 'c' || x[0] === 'x'))[0]; if (s) q.push([...s, 'old']); }
+    for (const o of [...here, away]) if (o) { const s = mix([...o.st.ngu, ...o.st.viet].filter(x => x[0] === 'c' || x[0] === 'x' || x[0] === 'u'))[0]; if (s) q.push([...s, 'old']); }
     return q;
   }
 
+  /* ---- the "?" button of the game: how this step works, the grammar behind it, and the answer with its reason, folded ---- */
+  const HOW = {
+    tip: 'Đọc mẹo, hình dung ra hình, rồi chọn chữ khớp với hình ấy. Các chữ còn lại trông gần giống nên dễ nhầm.',
+    tone: 'Dấu của âm Hán Việt gợi ý thanh điệu tiếng Trung. Nhìn dấu, đoán thanh, rồi bấm.',
+    hv: 'Nhiều từ Hán Việt giữ đúng nghĩa trong tiếng Trung, một số thì lệch hẳn. Đoán nghĩa thật của từ này.',
+    intro: 'Đây là các dạng câu của bài thi HSK 3, câu hỏi do game tự đặt. Không bấm giờ, không chấm điểm.',
+    teach: 'Đọc phần giải thích, chạm vào từ để xem cách đọc và nghĩa, bấm loa để nghe từng ví dụ.',
+    pair: 'Hai câu gần giống nhau, chỉ một câu đúng ngữ pháp. Câu kia là lỗi hay gặp khi dịch thẳng từ tiếng Việt.',
+    c: 'Đọc nghĩa tiếng Việt trước, rồi chọn từ hợp với chỗ trống. Chọn sai thì chọn lại, không mất gì.',
+    k: 'Năm từ, một chỗ trống. Xem chỗ ấy cần tên sự vật, việc làm hay tính chất, rồi mới xét nghĩa.',
+    x: 'Chạm các từ theo thứ tự để thành câu. Xếp chưa đúng thì phần đầu đã đúng được giữ lại. Trật tự hay gặp: ai, khi nào, ở đâu, làm gì.',
+    u: 'Bấm loa nghe vài lần nếu có, tự đọc thành tiếng rồi chọn. Tai chưa quen thì nhầm là chuyện thường, nghe lại vài hôm sẽ rõ.',
+    n: 'Bấm loa nghe lại bao nhiêu lần cũng được. Đọc câu hỏi trước để biết cần nghe gì. Khó quá thì bấm “Hiện chữ”.',
+    h: 'Nghe câu rồi chọn nghĩa. Bắt lấy một hai từ quen là đủ để loại bớt.',
+    v: 'Tự nói câu này bằng tiếng Trung thành tiếng, rồi mới xem câu mẫu và nói lại theo mẫu. Máy không chấm giọng của bạn.',
+    e: 'Nghe trọn câu, dừng một nhịp, rồi nhắc lại. Xong mới xem chữ để kiểm tra.',
+    o: 'Nói xem trong tranh có ai, ở đâu, đang làm gì. Mẫu chỉ là một cách nói.',
+    a: 'Trả lời vài câu, nghĩ gì nói nấy. Bí từ thì xem mẫu rồi thay bằng chuyện của mình.',
+    read: 'Đọc hết một lượt trước, từ lạ thì đoán. Sau đó chạm vào từ hoặc bấm loa để kiểm tra.',
+    ask: 'Tìm trong đoạn văn đúng câu trả lời cho câu hỏi, rồi mới nhìn các lựa chọn.',
+    d: 'Đọc câu hỏi trước, rồi tìm trong đoạn văn chỗ nói về điều ấy.',
+    r: 'Tưởng tượng ai đó nói câu này với mình, rồi chọn câu đáp lại hợp nhất.',
+    y: 'Nhìn cách đọc và nghĩa của câu, nhớ ra chữ còn thiếu rồi viết từng nét. “Hiện vết mờ” cho viết theo, “Xem viết mẫu” cho xem thứ tự nét.',
+    s: 'Viết một câu có từ cho sẵn và hợp với cảnh. Câu của bạn không cần giống mẫu.',
+    write: 'Viết vài câu theo đề. Game không chấm được bài tự viết, nên có nút chép bài kèm lời nhờ sửa để dán cho Claude hoặc gửi bạn bè.'
+  };
+  const SRC = {}; for (const o of L) if (o.w.length && o.e.length) for (const s of Object.values(o.st).flat()) SRC[s[0] + s[1]] = SRC[s[0] + s[1]] || o;
+  const han = s => `<span class="han" style="font-weight:600;font-size:1.15em">${esc(join(s))}</span>`;
+  const defs = l => [...new Set(l.flatMap(s => s.match(/[一-鿿]+/g) || []))].filter(w => GLOSS[w]).map(w => `${han(w)} ${esc(GLOSS[w][0])}: ${esc(GLOSS[w][1])}`).join('<br>');
+  const RULE = 'Âm Hán Việt không dấu thường là thanh 1 (bắt đầu bằng m, n, l, v, d thì thanh 2), dấu huyền là thanh 2, hỏi và ngã là thanh 3, sắc và nặng là thanh 4. Đúng khoảng chín phần mười, riêng dấu ngã khoảng ba phần tư. Âm có đuôi c, ch, p, t thì không theo lệ này.';
+  function reason(s, e) {
+    const [k, a, b, c, d, f, g] = s, x = meo[k === 'y' ? b : a];
+    if (k === 'tip') return `${han(a)} ${esc(x.p)}: ${esc(x.n)}. ${mixed(x.m)}`;
+    if (k === 'tone') return `${han(a)} đọc là <b>${esc(x.p)}</b>. ${RULE}`;
+    if (k === 'hv') return `${han(a[0])} ${esc(a[1])} là “${esc(a[3])}”.`;
+    if (k === 'pair') return `${han(b)}<br>${mixed(c)}`;
+    if (k === 'c') return `${han(c)}. ${mixed(g)}<br>${defs([c, d, f])}`;
+    if (k === 'k') return `${han(c)}<br>${defs(s.slice(3))}`;
+    if (k === 'x') return `${han(a)}<br>${defs([a])}`;
+    if (k === 'n' || k === 'd') return `${esc(c)}. ${mixed(g)}`;
+    if (k === 'u') return `${mixed(c)}. ${mixed(g)}`;
+    if (k === 'h') return `${han(a)}<br>${esc(b)}<br>${defs([a])}`;
+    if (k === 'ask') return `${esc(b)}. ${mixed(f)}`;
+    if (k === 'r') return `${han(b)} ${mixed(f)}<br>${defs([b, c, d])}`;
+    if (k === 'y') return `${han(b)} ${esc(c)}${x ? `: ${esc(x.n)}. ${mixed(x.m)}` : ''}`;
+    if (k === 'v' || k === 'e') return `${han(a)}<br>${esc(b)}<br>${defs([a])}`;
+    return k === 's' ? `${han(c)}<br>${esc(d)}` : '';
+  }
+  function guide(s, e, t) {
+    if (!window.help) return; const o = SRC[s[0] + s[1]] || (e.e.length ? e : null), why = reason(s, e), gram = o && !['tip', 'tone', 'hv', 'teach', 'y', 'write', 'ask', 'read'].includes(s[0]);
+    window.help.set({t, h: `<p>${HOW[s[0]]}</p>${gram ? `<p><b>Ngữ pháp liên quan:</b> ${mixed(o.g)}</p>${o.w.map(w => `<p>${mixed(w)}</p>`).join('')}` : ''}${why ? `<details><summary>Xem đáp án và giải thích</summary><p>${why}</p></details>` : ''}`});
+  }
+
   function open(id, part, back) {
-    const e = L.find(x => x.id === id), K = e.pl, who = WHO[K], exam = e.id.startsWith('de-') && !e.e.length, doc = !!e.p;
+    const e = L.find(x => x.id === id); PY = e.l === 1; const K = e.pl, who = WHO[K], exam = e.id.startsWith('de-') && !e.e.length, doc = !!e.p;
     const first = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(first[k] || []), ...e.st[k]].map(s => [k, s]);
     const order = exam ? ['ngu', 'nghe', 'doc', 'viet', 'noi'] : doc ? ['doc', 'nghe', 'noi', 'ngu', 'viet'] : PARTS;
     const steps = part ? of(part) : [...(exam ? [['khoi', ['intro']]] : warmUp(e).map(s => ['khoi', s])), ...order.flatMap(of)];
@@ -65,11 +127,11 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       frame(K, 1, 1, `<div class="one">${left ? V.talk(who, `Xong phần ${NAME[part]}. Còn phần ${left.n}, học tiếp hay để lát nữa cũng được.`) : panels(e.z) + (take ? `<div class="leaf"><p class="note" style="margin:0">Ghi vào vở</p><p class="han">${esc(join(take[0]))}</p><p class="mean">${esc(take[1])}</p></div>` : '')}<div class="row">${left ? `<button class="gobtn" id="mo">Học tiếp phần ${left.n}</button>` : ''}<button class="${left ? 'b o' : 'gobtn'}" id="bk">Xong</button></div></div>`, back);
       if (left) $('#mo').onclick = () => open(id, left.k, back); $('#bk').onclick = () => go(back);
     };
-    const next = () => { if (n >= steps.length) { end(); return; } const [k, s] = steps[n]; now = k; ACT[s[0]](s, n + 1); scrollTo(0, 0); };
+    const next = () => { if (n >= steps.length) { end(); return; } const [k, s] = steps[n]; now = k; ACT[s[0]](s, n + 1); guide(s, e, NAME[k]); scrollTo(0, 0); };
     const on = () => { n++; next(); };
     const show = (k, html) => frame(K, k, tot, `<div class="desk one">${html}</div>`, back);
     const foot = (t = 'Tiếp') => { const g = $('#go'); if (!g || $('#nx')) return; g.innerHTML = `<button class="gobtn" id="nx">${t}</button>`; $('#nx').onclick = on; $('#nx').scrollIntoView({block: 'nearest'}); };
-    const sure = ok => mix(SAY[who][ok ? 0 : 1])[0];
+    const sure = ok => { const s = mix(SAY[who][ok ? 0 : 1])[0]; return old ? first(s) : s; };
     /* one question, several answers; a wrong one stays marked and the learner tries again */
     function choose(opts, right, why, done) {
       const box = $('#op');
@@ -88,7 +150,7 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
 
     function gap(k, z, v, r, o, why, old) {
       const opts = mix(o), [l, m] = z.split('__');
-      show(k, `${head(old ? 'ôn bài trước, điền vào chỗ trống' : 'điền vào chỗ trống')}<div class="board"><p class="zh" id="zh" style="margin:0">${words(l.trimEnd())}${/ $/.test(l) ? ' ' : ''}<span id="gap" style="display:inline-block;min-width:52px;text-align:center;border-bottom:3px solid var(--hot)">&nbsp;</span>${/^ /.test(m) ? ' ' : ''}${words(m.trimStart())}</p><span class="vi">${esc(v)}</span></div><p class="gloss" id="gl" aria-live="polite">${HINT}</p>${V.talk(who, 'Từ nào hợp với chỗ này?')}${optHTML(opts, x => esc(join(x)), o.length > 3 ? 'say q' : 'say')}${WHY}`);
+      show(k, `${head(old ? 'ôn bài trước, điền vào chỗ trống' : 'điền vào chỗ trống')}<div class="board"><p class="zh" id="zh" style="margin:0">${words(l.trimEnd())}${/ $/.test(l) ? ' ' : ''}<span id="gap" style="display:inline-block;min-width:52px;text-align:center;border-bottom:3px solid var(--hot)">&nbsp;</span>${/^ /.test(m) ? ' ' : ''}${words(m.trimStart())}</p><span class="vi">${esc(v)}</span></div><p class="gloss" id="gl" aria-live="polite">${HINT}</p>${V.talk(who, 'Từ nào hợp với chỗ này?')}${optHTML(opts, x => opt(x), o.length > 3 ? 'say q' : 'say')}${WHY}`);
       $('#zh').onclick = lookUp;
       choose(opts, r, why && note(why), () => { $('#gap').textContent = join(r); hear(z.replace('__', r)); });
     }
@@ -116,7 +178,7 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
         choose(opts, c, note(`<b>${esc(c)}</b> ${esc(x.p)}: ${esc(x.n)}${x.h !== '-' ? `. Hán Việt: ${esc(x.h)}` : ''}`), () => hear(c));
       },
       tone([, c], k) {
-        const x = meo[c], r = 'Âm Hán Việt không dấu thường là thanh 1 (bắt đầu bằng m, n, l, v, d thì thanh 2), dấu huyền là thanh 2, hỏi và ngã là thanh 3, sắc và nặng là thanh 4. Đúng khoảng chín phần mười, riêng dấu ngã khoảng ba phần tư. Âm có đuôi c, ch, p, t thì không theo lệ này.';
+        const x = meo[c], r = RULE;
         show(k, `${head('đoán thanh điệu từ âm Hán Việt')}<div class="board" style="text-align:center">${zi(c)}<p style="margin:4px 0 0">${esc(x.n)}, Hán Việt đọc là <b>${esc(x.h)}</b></p></div>${V.talk(who, 'Nhìn dấu của âm Hán Việt mà đoán.')}${optHTML(x.t, esc)}${WHY}`);
         choose(x.t, x.p, note(r), () => hear(c));
       },
@@ -127,23 +189,23 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       },
       teach(_, k) {
         show(k, `${head(esc(e.t))}${panels(e.a)}<div class="board book" style="padding-left:34px;margin-top:12px"><h2 style="margin:0 0 6px">${mixed(e.g)}</h2>${e.w.map(w => `<p>${mixed(w)}</p>`).join('')}<ul class="lines" id="ln">${e.e.map(([z, v], j) => `<li><div><span class="zh">${words(z)}</span><span class="vi">${esc(v)}</span></div>${ear(j)}</li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div><div class="row" id="go"></div>`);
-        $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.e[b.dataset.i][0]); }; foot('Tập ghép câu');
+        $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.e[b.dataset.i][0]); }; foot('Tập thử');
       },
       pair([, ...b], k) {
         const opts = mix(b.slice(0, 2));
-        show(k, `${head('câu nào đúng?')}${V.talk(who, 'Một câu là lỗi người Việt hay gặp.')}${optHTML(opts, x => esc(join(x)), 'say')}${WHY}`);
+        show(k, `${head('câu nào đúng?')}${V.talk(who, 'Một câu là lỗi người Việt hay gặp.')}${optHTML(opts, x => opt(x), 'say')}${WHY}`);
         choose(opts, b[1], note(mixed(b[2])), () => hear(b[1]));
       },
-      c([, z, v, r, a, b, why, old], k) { gap(k, z, v, r, [r, a, b], mixed(why), old); },
-      k([, z, v, ...o], k) { gap(k, z, v, o[0], o, ''); },
+      c([, z, v, r, a, b, why, old], k) { gap(k, z, v, r, [r, a, b], `${mixed(why)}<br>${defs([r, a, b])}`, old); },
+      k([, z, v, ...o], k) { gap(k, z, v, o[0], o, defs(o)); },
       x([, z, v, alt, old], k) {
         const end = (z.match(/[。？！]$/) || [''])[0], ws = z.slice(0, z.length - end.length).split(' '), good = [ws, ...alt].map(y => y.join(' '));
         let bank = mix(ws.map((w, j) => [w, j])), put = []; if (bank.map(x => x[0]).join(' ') === good[0]) bank.reverse();
         const order = bank.slice();
         show(k, `${head(old ? 'ôn bài trước, xếp thành câu' : 'xếp thành câu')}<p style="font-size:19px;font-weight:600;margin:0 0 10px">${esc(v)}</p><div class="board"><div class="chips" id="put" aria-live="polite" style="min-height:52px;margin:0"></div></div><div class="chips" id="bank" style="min-height:52px"></div>${V.talk(who, 'Chạm từng từ theo thứ tự. Chạm từ trên bảng để lấy xuống.')}<div class="row" id="more"><button class="b o" id="see">Xem câu mẫu</button></div>${WHY}`);
-        const chip = ([w, j]) => `<button data-j="${j}" style="font-size:22px">${esc(w)}</button>`;
+        const chip = ([w, j]) => `<button data-j="${j}" style="font-size:22px">${opt(w)}</button>`;
         const paint = () => { $('#put').innerHTML = put.map(chip).join('') + (put.length ? `<span class="han" style="font-size:24px;align-self:center">${end}</span>` : ''); $('#bank').innerHTML = order.filter(x => !put.includes(x)).map(chip).join(''); };
-        const done = (s, ok) => { put = s.split(' ').reduce((a, w) => { a.push(order.find(x => x[0] === w && !a.includes(x))); return a; }, []); paint(); for (const b of $('#put').querySelectorAll('button')) { b.disabled = true; b.style.opacity = 1; b.style.color = 'var(--ink)'; } $('#more').innerHTML = ''; if (ok) { cheer($('#put')); tell(sure(true), 'good'); } else tell('Đọc to câu này một lần rồi đi tiếp.'); hear(s + end); foot(); };
+        const done = (s, ok) => { put = s.split(' ').reduce((a, w) => { a.push(order.find(x => x[0] === w && !a.includes(x))); return a; }, []); paint(); for (const b of $('#put').querySelectorAll('button')) { b.disabled = true; b.style.opacity = 1; b.style.color = 'var(--ink)'; } $('#more').innerHTML = ''; if (ok) { cheer($('#put')); tell(sure(true), 'good'); } else tell('Đọc to câu này một lần rồi đi tiếp.'); $('#why').innerHTML = note(`Theo mẫu: ${mixed((SRC['x' + z] || e).g)}`); hear(s + end); foot(); };
         const move = (ev, from) => {
           const b = ev.target.closest('button'); if (!b || b.disabled) return; const x = order.find(y => y[1] === +b.dataset.j);
           put = from ? put.filter(y => y !== x) : [...put, x]; paint(); snd.play('drop');
@@ -154,12 +216,18 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
         };
         $('#put').onclick = ev => move(ev, true); $('#bank').onclick = ev => move(ev, false); $('#see').onclick = () => done(good[0], false); paint();
       },
-      n([, z, q, r, a, b], k) {
+      /* sounds: a question about reading aloud, with or without something to listen to */
+      u([, z, q, r, a, b, why], k) {
+        const opts = mix([r, a, b]);
+        show(k, `${head(z ? 'nghe và phân biệt âm' : 'âm này đọc thế nào?')}<div class="board" style="display:flex;gap:12px;align-items:center">${z ? ear(0) : ''}<span style="font-size:19px">${mixed(q)}</span></div>${V.talk(who, z ? 'Nghe vài lần, nói theo rồi hãy chọn.' : 'Đọc to từng lựa chọn lên, rồi hãy chọn.')}${optHTML(opts, mixed)}${WHY}`);
+        if (z) { $('.ear').onclick = () => hear(z); soon(() => hear(z), 350); } choose(opts, r, note(mixed(why)));
+      },
+      n([, z, q, r, a, b, why], k) {
         const opts = mix([r, a, b]);
         show(k, `${head('nghe rồi trả lời')}<div class="board" style="display:flex;gap:12px;align-items:center">${ear(0)}<span>Nghe bao nhiêu lần cũng được.</span></div>${V.talk(who, esc(q))}${optHTML(opts, esc)}<div class="row" id="more"><button class="b o" id="txt">Hiện chữ</button></div>${WHY}`);
         const text = () => { $('#more').innerHTML = `<div style="width:100%"><p class="zh" id="zh" style="margin:0">${words(z)}</p><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div>`; $('#zh').onclick = lookUp; };
         $('.ear').onclick = () => hear(z); $('#txt').onclick = text; soon(() => hear(z), 350);
-        choose(opts, r, '', text);
+        choose(opts, r, why ? note(mixed(why)) : '', text);
       },
       h([, z, r, a, b], k) { ACT.n([0, z, 'Câu vừa nghe nghĩa là gì?', r, a, b], k); },
       v([, z, v], k) { say(k, 'nói câu này bằng tiếng Trung', `<p style="font-size:21px;font-weight:600;margin:0 0 10px">${esc(v)}</p>`, 'Nói trước đã, rồi hãy xem câu mẫu.', z, '', true); },
@@ -171,19 +239,19 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
         $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.p[b.dataset.i][0]); };
         $('#vi').onclick = () => { document.querySelectorAll('.vi').forEach(x => x.hidden = false); $('#vi').remove(); }; foot('Đọc xong rồi');
       },
-      ask([, q, r, a, b], k) {
+      ask([, q, r, a, b, why], k) {
         const opts = mix([r, a, b]);
         show(k, `${head('đọc lại đoạn văn rồi trả lời')}<div class="board book" style="padding-left:34px"><p class="zh" id="zh" style="margin:0">${e.p.map(p => words(p[0])).join('')}</p><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div>${V.talk(who, esc(q))}${optHTML(opts, esc)}${WHY}`);
-        $('#zh').onclick = lookUp; choose(opts, r, '');
+        $('#zh').onclick = lookUp; choose(opts, r, note(mixed(why)));
       },
-      d([, z, q, r, a, b], k) {
+      d([, z, q, r, a, b, why], k) {
         const opts = mix([r, a, b]);
         show(k, `${head('đọc rồi trả lời')}<div class="board book" style="padding-left:34px"><p class="zh" id="zh" style="margin:0">${words(z)}</p><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div>${V.talk(who, esc(q))}${optHTML(opts, esc)}${WHY}`);
-        $('#zh').onclick = lookUp; choose(opts, r, '', () => hear(z));
+        $('#zh').onclick = lookUp; choose(opts, r, note(mixed(why)), () => hear(z));
       },
       r([, z, r, a, b, why], k) {
         const opts = mix([r, a, b]);
-        show(k, `${head('chọn câu đáp lại')}<div class="board"><p class="zh" id="zh" style="margin:0">${words(z)}</p></div><p class="gloss" id="gl" aria-live="polite">${HINT}</p>${V.talk(who, 'Người kia nên đáp thế nào?')}${optHTML(opts, x => esc(join(x)), 'say')}${WHY}`);
+        show(k, `${head('chọn câu đáp lại')}<div class="board"><p class="zh" id="zh" style="margin:0">${words(z)}</p></div><p class="gloss" id="gl" aria-live="polite">${HINT}</p>${V.talk(who, 'Người kia nên đáp thế nào?')}${optHTML(opts, x => opt(x), 'say')}${WHY}`);
         $('#zh').onclick = lookUp; choose(opts, r, note(mixed(why)), () => hear(z + ' ' + r));
       },
       /* one character by hand, inside its sentence */
@@ -213,5 +281,9 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     };
     next();
   }
-  return {list, next, open};
+  /* after the level check: lessons up to that HSK level count as known (still open for review), so next() starts above them */
+  function skip(level) {
+    let any = false; for (const p in at) { const k = L.filter(e => e.key === p && e.l <= level).length; if (k > got(p)) { S.game.life[p] = [k, (S.game.life[p] || [0, ''])[1]]; any = true; } } if (any) save();
+  }
+  return {list, next, open, skip};
 };

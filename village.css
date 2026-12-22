@@ -111,7 +111,7 @@ input[type=color]{flex:none;width:52px;height:44px;padding:3px;cursor:pointer}
 /* page headings and the menu carry the same names as the map */
 .ptitle{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ptitle svg{width:38px;height:38px;flex:none}.ptitle h2{margin:0;font-size:26px;line-height:1.15}.ptitle span{color:var(--mute);font-size:15px;padding-top:6px}
 nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap}nav button small{display:block;font-size:12px;font-weight:500;color:var(--mute)}nav button[aria-current=true] small{color:var(--ink)}
-.cnt.new{background:var(--hot);color:#fffaf0;padding:0 8px}.ptitle button{margin-left:auto;padding:6px 12px;min-height:40px}
+.cnt.new{bottom:46px;right:4%;background:var(--hot);color:#fffaf0;padding:0 8px}.ptitle button{margin-left:auto;padding:6px 12px;min-height:40px}
 @media(min-width:860px){header .wrap{flex-wrap:wrap;row-gap:10px}nav{flex:1 0 100%;display:flex;gap:8px;margin:0}nav button{flex:1 1 auto;justify-content:center}}
 @media(max-width:859px){nav button span{text-align:center;white-space:normal;line-height:1.15}nav button,nav button[aria-current=true]{padding:3px 1px;font-size:12px;justify-content:flex-start}.ptitle:has(button) span{display:none}.ptitle h2,.ptitle button{white-space:nowrap}nav button small{display:none}}
 
@@ -165,3 +165,18 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 @media(prefers-reduced-motion:reduce){.fall,.flakes{animation:none}}
 .nextup{display:block;width:100%;text-align:left;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--gold);color:var(--ink);font:16px/1.35 "Be Vietnam Pro",sans-serif;padding:8px 14px 9px;margin:0 0 12px;cursor:pointer}.nextup span{display:block;font-size:13px}.nextup::after{content:"→";float:right;font-size:20px;line-height:1;margin-top:-12px}
 .fold{border-top:2px dashed var(--line);margin-top:14px;padding-top:4px}.fold>summary{font:800 20px/1.4 "Be Vietnam Pro",sans-serif;padding:10px 0;cursor:pointer}
+
+/* "?" and the first steps */
+.hlp,.strip .hlp,#sea .top .hlp{font:900 24px/1 "Be Vietnam Pro",sans-serif;color:var(--ink)}
+.ask-sheet{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 48px);overflow:auto;border:3px solid var(--pen);border-radius:12px 16px 11px 15px;background:var(--bg);color:var(--ink);padding:16px 18px 20px}
+.ask-sheet::backdrop{background:rgb(20 30 40/.45)}
+.ask-sheet .head{display:flex;align-items:center;gap:12px;justify-content:space-between;position:sticky;top:-16px;background:var(--bg);margin:-16px 0 0;padding:14px 0 8px;z-index:1}.ask-sheet h2{margin:0}.ask-sheet h3{margin:18px 0 6px;font-size:19px}
+.ask-sheet ul,.plan{margin:0;padding-left:20px}.ask-sheet li,.plan li{margin:6px 0}
+.why{margin:6px 0 10px}.why .chr{font-size:54px;font-weight:900;line-height:1.1}.why p{margin:8px 0}
+.ask-sheet details{border:2px solid var(--line);border-radius:9px;padding:0 12px;margin:10px 0}.ask-sheet details[open]{padding-bottom:10px}.ask-sheet summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}.ask-sheet summary::before{content:"▸";margin-right:8px}.ask-sheet details[open]>summary::before{content:"▾"}
+.coach{position:fixed;z-index:30;left:50%;translate:-50% 0;bottom:calc(12px + env(safe-area-inset-bottom));width:min(560px,calc(100vw - 20px));border:3px solid var(--pen);border-radius:12px 16px 11px 15px;background:var(--panel);padding:12px 14px;box-shadow:0 8px 24px rgb(20 30 40/.35)}.coach .row{margin-top:10px;align-items:center}.coach .talk{margin:0}
+.lit{outline:4px solid var(--roof)!important;outline-offset:3px;border-radius:12px}
+.first{display:flex;gap:12px;align-items:center;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--panel);padding:10px 12px;margin:0 0 12px}.first p{margin:0;flex:1;font-size:16px}
+.lv button{text-align:left}.lv small{display:block;font-weight:500;opacity:.8}.lv [aria-pressed=true]{outline:3px solid var(--roof);outline-offset:2px}
+@media(max-width:859px){.coach{bottom:calc(84px + env(safe-area-inset-bottom))}body.lesson .coach{bottom:12px}}
+@media(max-width:560px){.first{display:block}.first button{margin-top:8px}}

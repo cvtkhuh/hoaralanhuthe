@@ -170,7 +170,7 @@ window.makeSea = api => {
     const big = full ? M.conf[g.trips % M.conf.length] : null;
 
     const sea = mount();
-    sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}</div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
+    sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button></div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
     const at = s => sea.querySelector(s), play = at('#play');
     const close = () => { if (!open) return; open = false; removeEventListener('keydown', onKey); removeEventListener('resize', rope); unmount(sea); go('khoi'); };
     function onKey(e) {
@@ -285,6 +285,7 @@ window.makeSea = api => {
     const want = c => { const x = M.ch[c], b = (S.mat.c[c] || {b: 0}).b; const k = folk[Math.floor(Math.random() * folk.length)]; return `${tale.face1(k)}<p><small>${ASK[k]}</small></p><p class="big1">${esc(x.m)}</p>${x.h !== '-' && b < 2 ? `<p><small>Hán Việt: ${esc(x.h)}</small></p>` : ''}`; };
     const setKeys = sel => keys = [...play.querySelectorAll(sel)];
 
+    const ASKS = {guess: 'Bộ thủ cho biết chữ nói về chuyện gì. Chọn nghĩa gần với bộ ấy nhất.', cast: 'Mồi đỏ là bộ thủ đã có sẵn. Tìm con cá mang phần còn lại của chữ, thường là phần gợi âm.', net: 'Đọc nghĩa cả câu trước, rồi vớt chữ hợp với chỗ trống.', bait: 'Con cá đã có phần gợi âm. Chọn bộ thủ hợp với nghĩa đang cần.'};
     const ACT = {
       isle() {
         const r = rad;
@@ -346,7 +347,7 @@ window.makeSea = api => {
       const round = () => {
         if (!open) return;
         const c = order.pop(); if (!c) { done = total; bar(); finish(); return; }
-        const x = M.ch[c];
+        const x = M.ch[c]; if (window.help) window.help.set({c: [c], w: x.w, q: big.n});
         play.innerHTML = `<div class="order"><p><small>Đàn cá hay trêu, con nào cũng na ná nhau</small></p><p class="sen han">${blank(x)(c)}</p><p><small>${esc(x.xv)}</small></p></div><div class="pool">${mix(big.k).map((z, i) => fish(z, '', 'all', i)).join('')}</div>`;
         idle(); setKeys('.fish');
         pick({c}, z => z === c ? '' : `Đó là ${z} (${M.ch[z].m}). Câu này cần ${c}.`, (k, ok, n) => {
@@ -380,6 +381,7 @@ window.makeSea = api => {
       play.innerHTML = '';
       const k = q.shift();
       if (!k) { big ? boss() : finish(); return; }
+      if (window.help) window.help.set(k.c ? {c: [k.c], w: M.ch[k.c].w, q: ASKS[k.t]} : null);
       ACT[k.t](k);
     }
     function start() {                            // the boat sails in while the first card is already there

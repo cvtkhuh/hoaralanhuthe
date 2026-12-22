@@ -28,8 +28,10 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     // not places: tools
     so: {n: 'Sổ chữ', job: 'chữ hay sai, tra chữ', who: 'tu', art: ['net', 'tu hai', 'tu']},
     ruong: {n: 'Rương đồ', job: 'cài đặt', who: 'hai', art: ['shed', 'hai muc', 'hai']},
+    bac: {n: 'Trình độ', job: 'bắt đầu từ đâu', who: 'den', art: ['port', 'den hai', 'den'], in: 'cai'},
     lang: {n: 'Làng', job: 'bản đồ', who: 'ong'}
   };
+  PLACE.cai = PLACE.ruong;
   const TOWN = ['nha', 'sach', 'tra', 'vo', 'bai', 'ben', 'nui'];
   const SAY = {
     na: {good: ['Đẹp quá chị Demian ơi!', 'Em cũng viết được rồi nè!', 'Huy Hùng suýt giẫm lên chữ đó.'], bad: ['Sóng xoá đi, mình viết lại nha.', 'Em cũng viết ngược hoài à.', 'Từ từ thôi chị.']},

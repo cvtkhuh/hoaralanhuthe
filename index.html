@@ -98,16 +98,17 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @keyframes enterUp{from{opacity:0;transform:translateY(14px)}}
 @keyframes yes{40%{transform:scale(1.06) rotate(-1deg)}70%{transform:scale(.98)}}
 @keyframes no{20%{transform:translateX(-7px)}45%{transform:translateX(6px)}70%{transform:translateX(-3px)}}
-@media(hover:hover){button.b:not(:disabled):hover,.rg button:hover,.chips button:hover{translate:0 -2px}button{transition:translate .15s}}
+@media(hover:hover){button.b:not(:disabled):hover,.gobtn:not(:disabled):hover,.rg button:hover,.chips button:hover,.opts button:not(:disabled):hover{filter:brightness(1.05)}}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="game.css?v=690475d3">
-<link rel="stylesheet" href="village.css?v=f02e5ee4">
+<link rel="stylesheet" href="village.css?v=5511295f">
 </head>
 <body>
 <header><div class="wrap"><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
 <button class="sndb" id="hue" aria-label="Đổi màu của làng"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4Q29 4 29 15Q29 21 22 20Q17 19 18 24Q19 28 14 28Q3 26 3 16Q4 5 16 4Z" fill="var(--panel)" stroke="var(--pen)" stroke-width="2"/><circle cx="10" cy="13" r="2.800" fill="var(--roof)"/><circle cx="17" cy="9.500" r="2.800" fill="var(--gold)"/><circle cx="23.500" cy="13" r="2.800" fill="var(--sea1)"/><circle cx="10" cy="20.500" r="2.800" fill="var(--hill)"/></svg></button>
 <button class="sndb" data-snd></button>
+<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button>
 <nav id="nav" aria-label="Các nơi trong làng">
 <button data-v="home" aria-current="true"><i></i><span>Làng<small>hôm nay học gì</small></span></button>
 <button data-v="so"><i></i><span>Sổ chữ<small>chữ hay sai, tra chữ</small></span></button>
@@ -120,13 +121,14 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="fx.js?v=f4824207"></script>
 <script src="hero.js?v=a624df1d"></script>
 <script src="tale.js?v=85012a15"></script>
-<script src="game.js?v=c1868eca"></script>
-<script src="village.js?v=6711de2f"></script>
-<script src="life.js?v=96d5bed3"></script>
-<script src="play.js?v=a9779af3"></script>
-<script src="lesson.js?v=4e82c09d"></script>
+<script src="game.js?v=1375e7ba"></script>
+<script src="village.js?v=58aba7bd"></script>
+<script src="life.js?v=1c8cd21f"></script>
+<script src="play.js?v=1247d26b"></script>
+<script src="lesson.js?v=09b49e7b"></script>
+<script src="help.js?v=bf096e6a"></script>
 <script src="gist.js?v=4c335257"></script>
-<script src="sync.js?v=feaec76b"></script>
+<script src="sync.js?v=b6c14ff4"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -162,6 +164,7 @@ let welcome=null;
 const isNew=()=>!S.game.vg.intro&&![S.cards,S.mat.c,S.mat.rad,S.game.life].some(o=>Object.keys(o).length);
 function syncChanged(){
   look.use(S.game.look);if(!welcome)hero.use(S.game.name);
+  if(HELP)HELP.known();
   if(welcome&&!isNew()){welcome();welcome=null;go('home');return}
   if(document.querySelector('#sea')||!document.querySelector('#app').matches(':has(#rest,#map,#cp)'))return;
   const y=scrollY;go(view);scrollTo(0,y);
@@ -176,7 +179,7 @@ function dueList(){const t=today();return Object.keys(S.cards).filter(w=>S.cards
 function newQueue(){
   const seen=new Set(Object.keys(S.cards)),q=[];
   for(const w of S.custom)if(!seen.has(w)&&!q.includes(w))q.push(w);
-  const lv=S.deck==='12'?[1,2]:[+S.deck];
+  const lv=S.deck==='12'?(S.game.lv===1?[2]:[1,2]):[+S.deck];
   for(const x of WORDS)if(lv.includes(x.l)&&!seen.has(x.w))q.push(x.w);
   return q;
 }
@@ -216,7 +219,8 @@ function grade(w,ok){
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null;
+let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null,HELP=null;
+const hint=o=>HELP&&HELP.set(o);
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
 const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),400)};
@@ -225,24 +229,25 @@ const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidt
 async function heal(e){
   console.error(e);const K='hsk-tai-lai';let last=0;try{last=+sessionStorage.getItem(K)||0}catch(x){}
   $('#app').innerHTML='<div class="card"><h2>Trang vừa có bản mới</h2><p>Trình duyệt còn giữ vài file cũ. Đang tải lại, tiến độ của bạn vẫn còn nguyên.</p><button class="gobtn" id="rl">Tải lại trang</button></div>';
-  const fresh=async()=>{const l=[location.href,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin)),...performance.getEntriesByType('resource').map(x=>x.name).filter(u=>/\/d\/[a-z]+\.json/.test(u))];
+  const fresh=async()=>{const l=[location.href,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin)),...performance.getEntriesByType('resource').map(x=>x.name).filter(u=>/\/d\/[a-z-]+\.json/.test(u))];
     await Promise.race([Promise.allSettled([...new Set(l)].map(u=>fetch(u,{cache:'reload'}))),new Promise(r=>setTimeout(r,8000))]);location.reload()};
   $('#rl').onclick=fresh;if(Date.now()-last<60000)return;try{sessionStorage.setItem(K,Date.now())}catch(x){return}
   fresh();
 }
 function go(v){try{turn(v)}catch(e){heal(e)}}
 function turn(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
-  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:'home'));
+  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua'}[v];
-  (({home,khoi,nghe,so,cai,ke,cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
-  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0)}
+  (({home,khoi,nghe,so,cai,ke,bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
+  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v)}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+const HELPBTN='<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button>';
 /* a lesson takes the whole screen: the menu goes away, the sun shows how far the day has come */
 function frame(k,at,tot,html,back){
   seq++;document.body.className='lesson at-'+k;snd.scene(k==='bai'?'beach':'');
-  $('#app').innerHTML=`<div class="strip"><button id="out">Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}</button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}</div>${html}`;
-  $('#out').onclick=()=>go(back);
+  $('#app').innerHTML=`<div class="strip"><button id="out">Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}</button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}${HELPBTN}</div>${html}`;
+  $('#out').onclick=()=>go(back);if(HELP)HELP.screen(k,view);
 }
 const tell=(text,cls)=>{const m=$('#msg');if(!m)return;m.className='msg '+(cls||'');m.textContent=hero.text(text);if(cls)snd.play(cls==='good'?'good':'soft');const f=document.querySelector('.talk .who');
   if(cls&&f&&!fx.calm())f.animate([{translate:'0 0'},{translate:cls==='good'?'0 -10px':'-4px 0'},{translate:cls==='good'?'0 0':'4px 0'},{translate:'0 0'}],{duration:380,easing:'ease-out'})};
@@ -251,7 +256,7 @@ const wordRow=l=>l.map((w,i)=>`<i class="home" style="--n:${i}">${esc(w)}</i>`).
 
 function plan(){
   const due=dueList().length,nl=Math.min(newLeft(),newQueue().length);
-  const les=LES&&LES.next(),did=k=>(S.game.life[k]||[0,''])[1]===today(),lesDid=V.TOWN.some(k=>did('b_'+k)),fun=pastime();
+  const les=LES&&LES.next(),did=k=>(S.game.life[k]||[0,''])[1]===today(),lesDid=V.TOWN.some(k=>did('b_'+k)||did('a_'+k)),fun=pastime();
   /* one road through the day, in this order; the first thing not done yet is the one to do now */
   const day=[
     {k:'nha',v:'cuon',t:'Ôn chữ cũ',s:due?`${due} từ cần viết lại`:'hôm nay sổ còn rõ cả',ok:!due,say:['ong',`Có ${due} từ trong sổ đang nhoè dần. Con viết lại giúp ông trước nhé.`]},
@@ -326,6 +331,7 @@ function learn(list){
       <div class="board"><div class="steps" id="st"></div><div class="boxes"><div class="tz sand cur" id="tz"></div></div>
         ${V.talk('na')}<div class="row"><button class="b" id="skip">Bước tiếp</button><button class="b o" id="again">Xem lại nét</button></div></div>
       <div class="about">${partsHTML(c)}${tipOf(c)||`<p class="note">Tự đặt một câu chuyện ghép các phần lại, hoặc hỏi Claude: “Gợi ý câu chuyện nhớ chữ ${esc(c)}”.</p>`}</div></div>`,back);
+      hint({c:[c],w,open:true,q:`Đang học chữ ${c} trong từ ${w}.`});
       $('#sp').onclick=()=>{if(!speak(w))tell('Trình duyệt này không đọc được tiếng Trung.')};
       const paint=()=>{$('#st').innerHTML=stepNames.map((n,i)=>`<span class="${i===step?'on':i<step?'ok':''}">${n}</span>`).join('')};
       const wave=()=>{snd.play('wave');if(fx.calm())return;const d=document.createElement('div');d.className='wash';$('#tz').append(d);d.addEventListener('animationend',()=>d.remove())};
@@ -366,6 +372,7 @@ function review(list,mode){
       <div class="board book"><div class="boxes">${chars.map((c,z)=>hasStroke(c)?`<div class="tz" id="b${z}"></div>`:`<div class="big han" style="align-self:center">${esc(c)}</div>`).join('')}</div>
       ${V.talk(P.who,listen?'Nghe kỹ nhé, chú đọc đây.':k==='luoi'?'Từ này hay lọt lưới. Viết lại thử xem cháu.':'Con còn nhớ từ này viết sao không?')}
       <div class="row"><button class="b o" id="hint">Gợi ý (mai ôn lại)</button><button class="b o" id="give">Xem đáp án</button></div></div></div>`,back);
+    hint({c:chars.filter(hasStroke),w,q:listen?'Bấm Nghe lại, đoán từ, rồi viết. Nét mờ hiện ra khi bấm Gợi ý.':`Nhớ lại từ có nghĩa “${x.m}”. Thử nghĩ tới bộ thủ trước, nó thường đứng bên trái hoặc phía trên.`});
     const hear=()=>{if(!speak(w))tell('Máy này không đọc được tiếng Trung, mình ôn ở cuốn sổ của ông nhé.')};
     $('#sp').onclick=hear;if(listen){snd.play('radio');soon(hear,320)}
     let writer;
@@ -431,7 +438,7 @@ function lookBind(){
   $('#lr').onclick=()=>{L().own={};look.use(S.game.look);keep();dyes()};
 }
 function cai(){
-  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card"><h2>Tên trong làng</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
+  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}${HELP?HELP.card():''}<div class="card"><h2>Tên trong làng</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
   <h2>Chữ mang ra bãi cát</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -453,7 +460,7 @@ function cai(){
     for(const w of add)if(!S.custom.includes(w))S.custom.push(w);save();const y=scrollY;go('cai');scrollTo(0,y);$('#msg').textContent=`Đã lưu${add.length?', thêm '+add.length+' từ':''}.`};
   $('#hn').value=hero.own?'':hero.name;$('#hs').onclick=()=>{S.game.name=hero.clean($('#hn').value);S.game.nameT=Date.now();hero.use(S.game.name);save();$('#hn').value=hero.own?'':hero.name;$('#hm').textContent=`Từ giờ cả làng gọi bạn là ${hero.name}.`;snd.play('good')};
   if(harbour.intro)$('#hi').onclick=harbour.intro;else $('#hi').remove();
-  gistBind();lookBind();
+  gistBind();lookBind();if(HELP)HELP.bind();
   $('#bk').onclick=()=>navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#msg').textContent='Đã copy bản sao lưu.',()=>{$('#rs').value=JSON.stringify(S);$('#rs').select()});
   $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();look.use(S.game.look);hero.use(S.game.name);go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
 }
@@ -486,10 +493,12 @@ function explain(c,small,nx){
   ${formula(c)}
   ${x.d?`<p style="margin:8px 0">${x.t==='m'?'<b>Mẹo nhớ</b> (chuyện đặt ra, không phải nguồn gốc chữ): ':x.t==='x'?'<b>Ngoại lệ:</b> ':''}${esc(x.d)}</p>`:''}
   ${x.w?`<p style="margin:8px 0"><span class="han" style="font-size:22px">${esc(x.w)}</span> ${esc(x.wp)}: ${esc(x.wm)}</p>`:''}
-  ${small?'':`${f?`<p class="note" style="margin:10px 0 0">Cùng phần <span class="han">${esc(f.c)}</span> (${esc(f.h)}): <span class="han" style="font-size:18px">${f.k.filter(k=>k!==c).map(esc).join(' ')}</span></p>`:''}
+  ${small===true?'':`${f?`<p class="note" style="margin:10px 0 0">Cùng phần <span class="han">${esc(f.c)}</span> (${esc(f.h)}): <span class="han" style="font-size:18px">${f.k.filter(k=>k!==c).map(esc).join(' ')}</span></p>`:''}
   ${cf?`<p class="note" style="margin:6px 0 0">Dễ nhầm <span class="han" style="font-size:18px">${cf.k.map(esc).join(' / ')}</span>: ${esc(cf.n)}</p>`:''}`}
-  <div class="row" style="margin-top:12px">${nx?'<button class="b r" id="nx">Tiếp</button>':''}<button class="b o" id="say">Nghe</button></div>`;
+  ${small==='body'?'':`<div class="row" style="margin-top:12px">${nx?'<button class="b r" id="nx">Tiếp</button>':''}<button class="b o" id="say">Nghe</button></div>`}`;
 }
+/* the same facts without buttons, for the sheet behind "?" */
+const about=c=>`<div class="chr han">${esc(c)}</div><div>${M&&M.ch[c]?explain(c,'body'):partsHTML(c)+tipOf(c)}</div>`;
 const bindSay=c=>{const b=$('#say');if(b)b.onclick=()=>{if(!speak(M.ch[c].w||c))b.textContent='Máy này không đọc được tiếng Trung'}};
 const blank=x=>(c,show)=>esc(x.x).split(esc(c)).join(`<u>${show?esc(c):'&nbsp;'}</u>`);
 
@@ -549,7 +558,7 @@ function radLesson(r){
     frame('tra',i,r.k.length,`<div class="one"><p class="note">Bộ <span class="han">${esc(r.g)}</span> ${esc(r.m)} </p><div class="card"><div id="dc"></div>
       <div id="ask"><p style="margin:10px 0 0"><b>Đoán xem chữ này nghĩa là gì?</b> ${ph?`Phần còn lại <span class="han" style="font-size:20px">${esc(ph[0])}</span> đọc là “${esc(ph[1])}”.`:'Nhìn bộ thủ và phần còn lại.'}</p></div>
       <div class="opts" id="op">${opt.map(k=>`<button data-c="${esc(k)}">${esc(M.ch[k].m)}</button>`).join('')}</div><div id="ex"></div></div></div>`,view);
-    scrollTo(0,0);drawChar($('#dc'),c,r.g);
+    scrollTo(0,0);drawChar($('#dc'),c,r.g);hint({c:[c],w:x.w,q:`Bộ ${r.g} nói về “${r.m}”. Chọn nghĩa gần với chuyện đó nhất.`});
     $('#op').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#op').onclick=null;
       const ok=b.dataset.c===c;$('#ask').innerHTML=`<p class="msg ${ok?'good':'bad'}" style="margin:10px 0 0">${ok?'Đoán đúng.':'Chưa đúng, xem vì sao:'}</p>`;
       snd.play(ok?'good':'soft');$('#op').remove();$('#ex').innerHTML=explain(c,false,true);bindSay(c);
@@ -598,7 +607,7 @@ function quiz(list,o){
     else{const [p,ph]=x.ph.split(' ');right=x.s;const pool=[...new Set(M.rad.map(r=>r.g))].filter(g=>g!==x.s&&!clash(SAME,g,x.s)&&!M.fam.some(f=>f.k.includes(c)&&f.k.some(k=>M.ch[k].s===g&&M.ch[k].m===x.m)));
       ask=`<p style="margin:0"><b>Ghép chữ “${esc(x.m)}” (${esc(x.h)})</b></p><p class="sen han"><u>&nbsp;</u> + ${esc(p)} <span class="mean" style="font:17px 'Be Vietnam Pro',sans-serif">${esc(ph)}</span></p><p class="mean" style="margin:0">Bộ thủ nào hợp nghĩa?</p>`;opts=mix([x.s,...mix(pool).slice(0,3)]).map(g=>[g,g])}
     frame('tra',at-1,tot,`<div class="one"><p class="note">${retry?'Nhớ lại lần nữa':'Nhớ lại'}</p><div class="card">${ask}<div class="opts ${cls}" id="op">${opts.map(([k,t])=>`<button data-c="${esc(k)}">${esc(t)}</button>`).join('')}</div><div id="ex"></div></div></div>`,view);
-    scrollTo(0,0);
+    scrollTo(0,0);hint({c:[c],w:x.w,q:kind==='gap'?'Đọc nghĩa cả câu trước, rồi tìm chữ có bộ thủ hợp với nghĩa ấy.':kind==='mean'?'Nhìn bộ thủ: nó cho biết chữ nói về chuyện gì.':'Phần còn lại chỉ gợi âm. Bộ thủ cần tìm là phần gợi nghĩa.'});
     $('#op').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#op').onclick=null;
       const ok=b.dataset.c===right;
       if(!retry){first.add(c);if(ok)good++;if(o.grade||((o.rad||o.add)&&!S.mat.c[c]))matGrade(c,ok)}
@@ -611,7 +620,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=7b938ce2').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=9b062780').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=357554cc').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=fc6986fe').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls])=>{STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=7b938ce2').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=9b062780').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=673b087f').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=6a52baf0').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=bbe0e134').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls,ts])=>{STORY=st;MEO=mo;
   WORDS=w.map(x=>({w:x[0],p:x[1],m:x[2],l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
   if(M)for(const x of Object.values(M.ch))if(x.w&&!DICT[x.w])DICT[x.w]={w:x.w,p:x.wp,m:x.wm,l:0};
   if(!window.HanziWriter){$('#app').innerHTML='<p>Không tải được thư viện vẽ nét. Hãy tải lại trang.</p>';return}
@@ -623,12 +632,14 @@ Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.j
   PLAY=M&&window.makePlay?makePlay({S,M,today,frame,soon,tell,cheer,esc,V,go,speak,matDue,matGrade,rivals,mix,gloss,played,$}):null;
   LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$}):null;
   window.LES=LES;
+  if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,$});window.help={set:HELP.set};
+    HELP.known();if(LES){const open=LES.open;LES.open=(...a)=>{HELP.inLesson();open(...a)}}}
   document.querySelectorAll('#nav button').forEach(b=>b.firstElementChild.outerHTML=V.ICON[b.dataset.v]);
   go('home');
   /* first visit: the story comes before the map. Where progress may still be on its way from another
      device, wait for it a moment; if it comes later, the story steps aside (syncChanged). */
   const open=()=>{if(open.done)return;open.done=true;if(!STORY||!isNew())return;
-    welcome=harbour.welcome(()=>{welcome=null;go('home')},web()&&!gistStore.on()?()=>{welcome=null;S.game.vg.intro=+today().replace(/-/g,'');store();go('cai');const c=$('#sy');if(c)c.scrollIntoView({block:'start'})}:null)};
+    welcome=harbour.welcome(()=>{welcome=null;go(HELP?'bac':'home')},web()&&!gistStore.on()?()=>{welcome=null;S.game.vg.intro=+today().replace(/-/g,'');store();go('cai');const c=$('#sy');if(c)c.scrollIntoView({block:'start'})}:null)};
   if(window.makeSync)sync=makeSync({S,tidy,store,changed:syncChanged,status:s=>{syncStatus(s);if(s!=='busy')open()}});
   if(!isNew()||!sync)open();else setTimeout(open,2500);
 }).catch(e=>{if(e instanceof TypeError&&WORDS.length)return heal(e);$('#app').innerHTML='<p>Không tải được dữ liệu chữ. Hãy tải lại trang.</p>'});

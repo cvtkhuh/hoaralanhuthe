@@ -1,0 +1,218 @@
+[
+{
+"l": 1,
+"z": "你 叫 什么 名字？",
+"p": "Nǐ jiào shénme míngzi?",
+"q": "Câu này hỏi gì?",
+"a": [
+"Tên của bạn",
+"Tuổi của bạn",
+"Bạn sống ở đâu"
+],
+"w": "名字 là tên. Hỏi tuổi có 岁 hoặc 多大, hỏi chỗ ở có 哪儿."
+},
+{
+"l": 1,
+"z": "他 __ 我 的 老师。",
+"p": "Tā __ wǒ de lǎoshī.",
+"q": "Từ nào hợp với chỗ trống: “Anh ấy là thầy của tôi.”",
+"a": [
+"是",
+"有",
+"很"
+],
+"w": "是 nối hai danh từ: A là B. 有 là “có”, 很 đứng trước tính từ."
+},
+{
+"l": 1,
+"z": "我 今天 不 去 学校。",
+"p": "Wǒ jīntiān bú qù xuéxiào.",
+"q": "Câu này nghĩa là gì?",
+"a": [
+"Hôm nay tôi không đến trường",
+"Hôm qua tôi không đến trường",
+"Hôm nay tôi đến trường"
+],
+"w": "今天 là hôm nay, 不 去 là không đi. Hôm qua là 昨天."
+},
+{
+"l": 2,
+"z": "他 正在 打 电话，请 等 一下。",
+"p": "Tā zhèngzài dǎ diànhuà, qǐng děng yíxià.",
+"q": "Vì sao phải đợi?",
+"a": [
+"Vì anh ấy đang gọi điện",
+"Vì anh ấy đang ngủ",
+"Vì anh ấy chưa đến"
+],
+"w": "正在 báo việc đang diễn ra, 打 电话 là gọi điện."
+},
+{
+"l": 2,
+"z": "今天 __ 昨天 冷。",
+"p": "Jīntiān __ zuótiān lěng.",
+"q": "Từ nào hợp với chỗ trống: “Hôm nay lạnh hơn hôm qua.”",
+"a": [
+"比",
+"跟",
+"和"
+],
+"w": "So sánh hơn dùng A 比 B + tính từ. 跟 và 和 nghĩa là “với, và”."
+},
+{
+"l": 2,
+"z": "因为 下雨，所以 我们 没 出去 玩儿。",
+"p": "Yīnwèi xiàyǔ, suǒyǐ wǒmen méi chūqù wánr.",
+"q": "Câu này nói gì?",
+"a": [
+"Trời mưa nên không ra ngoài chơi",
+"Đi chơi xong thì trời mưa",
+"Trời mưa mà vẫn đi chơi"
+],
+"w": "因为 … 所以 … là “vì … nên …”, 没 出去 là đã không ra ngoài."
+},
+{
+"l": 3,
+"z": "请 __ 护照 给 我 看看。",
+"p": "Qǐng __ hùzhào gěi wǒ kànkan.",
+"q": "Từ nào hợp với chỗ trống: “Làm ơn đưa hộ chiếu cho tôi xem.”",
+"a": [
+"把",
+"被",
+"比"
+],
+"w": "把 đưa đồ vật lên trước để nói xử lý nó ra sao. 被 là “bị”, 比 để so sánh."
+},
+{
+"l": 3,
+"z": "除了 小王，大家 都 来 了。",
+"p": "Chúle Xiǎowáng, dàjiā dōu lái le.",
+"q": "Ai chưa đến?",
+"a": [
+"Tiểu Vương",
+"Tất cả mọi người",
+"Không ai cả"
+],
+"w": "除了 … 都 … là “trừ … ra, ai cũng …”. Vậy chỉ thiếu Tiểu Vương."
+},
+{
+"l": 3,
+"z": "他 八 点 上班，九 点 才 到 办公室。",
+"p": "Tā bā diǎn shàngbān, jiǔ diǎn cái dào bàngōngshì.",
+"q": "Câu này cho biết điều gì?",
+"a": [
+"Anh ấy đi làm muộn",
+"Anh ấy đi làm sớm",
+"Anh ấy nghỉ làm"
+],
+"w": "才 tỏ ý muộn hơn bình thường. Tám giờ làm mà chín giờ mới tới."
+},
+{
+"l": 4,
+"z": "__ 天气 怎么样，比赛 都 会 按时 举行。",
+"p": "__ tiānqì zěnmeyàng, bǐsài dōu huì ànshí jǔxíng.",
+"q": "Từ nào hợp với chỗ trống: “Dù thời tiết thế nào, trận đấu vẫn diễn ra đúng giờ.”",
+"a": [
+"不管",
+"既然",
+"由于"
+],
+"w": "不管 … 都 … là “bất kể … đều …”. 既然 là “đã … thì”, 由于 là “do”."
+},
+{
+"l": 4,
+"z": "这个 消息 让 他 很 失望。",
+"p": "Zhège xiāoxī ràng tā hěn shīwàng.",
+"q": "Tin ấy làm anh ấy thế nào?",
+"a": [
+"Thất vọng",
+"Tự hào",
+"Ngạc nhiên"
+],
+"w": "失望 là thất vọng. Tự hào là 骄傲, ngạc nhiên là 吃惊."
+},
+{
+"l": 4,
+"z": "这儿 的 东西 质量 不错，价格 却 不 高。",
+"p": "Zhèr de dōngxi zhìliàng búcuò, jiàgé què bù gāo.",
+"q": "Câu này khen điều gì?",
+"a": [
+"Đồ tốt mà không đắt",
+"Đồ rẻ nhưng kém",
+"Đồ tốt nên rất đắt"
+],
+"w": "质量 不错 là chất lượng khá tốt. 却 báo ý ngược với điều người ta chờ đợi."
+},
+{
+"l": 5,
+"z": "__ 遇到 再 大 的 困难，他 也 不 放弃。",
+"p": "__ yùdào zài dà de kùnnán, tā yě bù fàngqì.",
+"q": "Từ nào hợp với chỗ trống: “Dù gặp khó khăn lớn đến mấy, anh ấy cũng không bỏ cuộc.”",
+"a": [
+"即使",
+"除非",
+"毕竟"
+],
+"w": "即使 … 也 … là “dù … cũng …”. 除非 là “trừ phi”, 毕竟 là “suy cho cùng”."
+},
+{
+"l": 5,
+"z": "大家 都 劝 他 休息，他 却 拒绝 了。",
+"p": "Dàjiā dōu quàn tā xiūxī, tā què jùjué le.",
+"q": "Người ấy làm gì?",
+"a": [
+"Từ chối nghỉ ngơi",
+"Đồng ý nghỉ ngơi",
+"Khuyên mọi người nghỉ"
+],
+"w": "劝 là khuyên, 拒绝 là từ chối. Mọi người khuyên, còn anh ấy không nghe."
+},
+{
+"l": 5,
+"z": "这么 有名 的 人，居然 这么 有 耐心。",
+"p": "Zhème yǒumíng de rén, jūrán zhème yǒu nàixīn.",
+"q": "Người nói thấy thế nào?",
+"a": [
+"Bất ngờ vì người ấy kiên nhẫn",
+"Bực vì người ấy nóng tính",
+"Tiếc vì người ấy không nổi tiếng"
+],
+"w": "居然 tỏ ý bất ngờ, 耐心 là lòng kiên nhẫn. 有名 là nổi tiếng."
+},
+{
+"l": 6,
+"z": "天气 预报 说 是 晴天，__ 下午 下 起 了 暴雨。",
+"p": "Tiānqì yùbào shuō shì qíngtiān, __ xiàwǔ xià qǐ le bàoyǔ.",
+"q": "Từ nào hợp với chỗ trống: “Dự báo nói trời nắng, nào ngờ chiều lại mưa lớn.”",
+"a": [
+"不料",
+"免得",
+"凡是"
+],
+"w": "不料 là “không ngờ”. 免得 là “để khỏi”, 凡是 là “phàm là, hễ là”."
+},
+{
+"l": 6,
+"z": "再 平凡 的 工作，也 有人 默默 奉献。",
+"p": "Zài píngfán de gōngzuò, yě yǒurén mòmò fèngxiàn.",
+"q": "Câu này nghĩa là gì?",
+"a": [
+"Việc bình thường mấy cũng có người lặng lẽ cống hiến",
+"Việc bình thường thì không ai muốn làm",
+"Chỉ việc lớn mới cần người cống hiến"
+],
+"w": "再 … 也 … là “dù … đến mấy cũng …”, 平凡 là bình thường, 奉献 là cống hiến."
+},
+{
+"l": 6,
+"z": "双方 协商 了 一 整天，仍 未 化解 纠纷。",
+"p": "Shuāngfāng xiéshāng le yī zhěngtiān, réng wèi huàjiě jiūfēn.",
+"q": "Kết quả thế nào?",
+"a": [
+"Tranh chấp vẫn chưa gỡ được",
+"Hai bên đã làm hoà",
+"Hai bên không chịu gặp nhau"
+],
+"w": "协商 là bàn bạc, 化解 纠纷 là gỡ tranh chấp, 仍 未 là vẫn chưa."
+}
+]

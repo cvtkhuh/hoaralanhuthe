@@ -13,6 +13,9 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   const EAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12H10L17 5V27L10 20H4Z" fill="var(--gold)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/><path d="M21 11Q25 16 21 21M25 7Q32 16 25 25" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round"/></svg>';
   const join = s => s.replace(/ /g, ''), words = s => s.split(' ').map(w => { const m = w.match(/[一-鿿]+/); if (!m) return esc(w); const [a, b] = w.split(m[0]); return `${esc(a)}<button data-w="${m[0]}">${m[0]}</button>${esc(b)}`; }).join('');
   const panels = l => `<div class="tps n${l.length}">${l.map(V.panel).join('')}</div>`;
+  /* for the sheet behind "?": the words of a line, each with its sound and meaning */
+  const gloss = l => [...new Set(l.flatMap(s => s.match(/[一-鿿]+/g) || []))].filter(w => GLOSS[w]).map(w => `<b class="han">${esc(w)}</b> ${esc(GLOSS[w][0])}: ${esc(GLOSS[w][1])}`).join('<br>');
+  const hint = (t, h) => { if (window.help) window.help.set({t, h}); };
   const hear = s => { if (!speak(join(s))) tell('Máy này không đọc được tiếng Trung.'); };
   /* tapping a word shows its sound and meaning in the strip below */
   const lookUp = e => { const b = e.target.closest('[data-w]'); if (!b) return false; document.querySelectorAll('.zh .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const [p, m] = GLOSS[b.dataset.w]; $('#gl').innerHTML = `<b>${esc(b.dataset.w)}</b> ${esc(p)}: ${esc(m)}`; return true; };
@@ -44,6 +47,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     frame('sach', 0, 0, `<div class="desk one"><div class="board book" style="padding-left:34px"><ul class="lines" id="ln">${e.s.map(([z, v], i) => `<li><div><span class="zh">${words(z)}</span><span class="vi" hidden>${esc(v)}</span></div><button class="ear" data-i="${i}" aria-label="Nghe câu này">${EAR}</button></li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">Chạm vào một từ để xem cách đọc và nghĩa.</p></div>
       ${V.talk('van', esc(e.q[0]))}<div class="opts" id="op">${ask.map(t => `<button>${esc(t)}</button>`).join('')}</div>
       <div class="row"><button class="b o" id="vi">Hiện nghĩa cả đoạn</button><span id="go"></span></div></div>`, 'doc');
+    hint('Đoạn này', `<p>${gloss(e.s.map(x => x[0]))}</p><details><summary>Xem đáp án và vì sao</summary><p>Cả đoạn nghĩa là: ${esc(e.s.map(x => x[1]).join(' '))}</p><p>Câu hỏi: ${esc(e.q[0])}<br>Đáp án: <b>${esc(e.q[1])}</b></p></details>`);
     const show = () => { document.querySelectorAll('.vi').forEach(x => x.hidden = false); const b = $('#vi'); if (b) b.remove(); };
     $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.s[b.dataset.i][0]); };
     $('#vi').onclick = show;
@@ -62,6 +66,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
       const c = e.s[n]; let mem = false, w = null;
       frame('vo', n, e.s.length, `<div class="desk one"><p style="margin:0 0 8px"><b>${esc(e.w[0])}</b></p><div class="board"><div class="beats" id="bt" aria-hidden="true"></div><div class="boxes"><div class="tz cur" id="tz"></div></div>${V.talk('hanh', esc(e.w[1]))}<div class="row"><button class="b" id="sk">Bước tiếp</button><button class="b o" id="ag">Xem cô làm mẫu</button></div></div></div>`, 'net');
       const hit = i => { snd.play('drum'); const d = $('#bt').children[i]; if (d) d.className = 'on'; const f = document.querySelector('.talk .who'); if (f && !window.fx.calm()) f.animate([{translate: '0 0'}, {translate: '7px -4px'}, {translate: '0 0'}], {duration: 180}); };
+      if (window.help) window.help.set({c: [c], open: true, q: e.w[1]});
       let turn = 0;
       const beats = m => { $('#bt').innerHTML = '<i></i>'.repeat(m); };
       /* the teacher goes first: one stroke, one beat */
@@ -93,6 +98,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
       const [who, z, v, ...o] = e.s[n], opts = [0, 2, 4].map(i => [Math.random(), o[i], o[i + 1], i === 0]).sort((a, b) => a[0] - b[0]), bg = e.a[0][0];
       frame('dua', n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" hidden>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
         <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${esc(join(x[1]))}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, 'dua');
+      hint('Câu này', `<p>${gloss([z, ...opts.map(x => x[1])])}</p><details><summary>Xem đáp án và vì sao</summary><p>Câu hỏi nghĩa là: ${esc(v)}</p>${opts.map(x => `<p>${x[3] ? '<b>Hợp:</b> ' : ''}<span class="han">${esc(join(x[1]))}</span><br>${esc(x[2])}</p>`).join('')}</details>`);
       const say = () => hear(z); $('#er').onclick = say; $('#zh').onclick = lookUp; soon(say, 350);
       $('#op').onclick = ev => {
         const b = ev.target.closest('button'); if (!b || b.disabled) return; const x = opts[b.dataset.i]; b.disabled = true;
