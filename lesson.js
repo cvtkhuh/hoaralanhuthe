@@ -4,10 +4,11 @@
      list             every lesson in the common order: {id, place, t, g, hsk, parts: [{k, n, done}], done, open}
      next(place)      the first lesson not done yet, in the common order or in one place; null when there is none
      skip(level)      after the level check: lessons up to that HSK level count as known
+     keep(id, state), kept(id)   optional, from the game: where a whole lesson was left; state is plain JSON, null when done
      open(id, part, back)   the whole lesson (part = null) or one part of it; back = the view to return to
    Progress: life['b_' + place] = [lessons done there, day]; life['q_' + place] = [32 * lesson + parts done, day] for the
    lesson being learned part by part. HSK 1 lessons use 'a_' and 'p_' instead, so either set can grow. Nothing is scored; a wrong answer explains itself and the learner goes on. */
-window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: safe, V, go, speak, makeWriter, $}) => {
+window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: safe, V, go, speak, makeWriter, $, keep, kept}) => {
   /* {for a woman|for a man} follows the hero, [..|..] follows Văn; the game swaps them where it swaps the name.
      A game that does not know them yet gets the first form. */
   const lead = s => s.replace(/[{\[]([^{}[\]|]*)\|[^{}[\]|]*[}\]]/g, '$1'), plainGame = !window.hero.text || window.hero.text('{1|2}') === '{1|2}';
@@ -41,14 +42,17 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
   let PY = false;
   const zw = w => PY && GLOSS[w] ? `<ruby>${w}<rt style="font:500 12px/1.3 'Be Vietnam Pro',sans-serif">${esc(GLOSS[w][0])}</rt></ruby>` : w;
   const opt = s => PY ? s.split(' ').map(w => esc(w).replace(/[一-鿿]+/, zw)).join(' ') : esc(join(s));
-  const words = s => s.split(' ').map((w, j) => w === 'B：' && j ? '<br>' + w : w).map(w => { if (w.startsWith('<br>')) return w; const m = w.match(/[一-鿿]+/); if (!m || !GLOSS[m[0]]) return esc(w); const [a, b] = w.split(m[0]); const s1 = `${esc(a)}<button data-w="${m[0]}">${zw(m[0])}</button>${esc(b)}`; return a || b ? `<span style="white-space:nowrap">${s1}</span>` : s1; }).join('');
+  const words = s => s.replace(/([，。？！；、])(?=[一-鿿])/g, '$1 ').split(' ').map((w, j) => w === 'B：' && j ? '<br>' + w : w).map(w => { if (w.startsWith('<br>')) return w; const m = w.match(/[一-鿿]+/); if (!m || !GLOSS[m[0]]) return esc(w); const [a, b] = w.split(m[0]); const s1 = `${esc(a)}<button data-w="${m[0]}">${zw(m[0])}</button>${esc(b)}`; return a || b ? `<span style="white-space:nowrap">${s1}</span>` : s1; }).join('');
   /* Chinese inside a Vietnamese explanation: drop the spaces between words, use the Chinese font */
   const HZ = /[一-鿿][一-鿿 ，。？！：“”]*[一-鿿。？！”]|[一-鿿]/g;
   const mixed = s => esc(s).replace(HZ, z => `<span class="han" style="font-weight:600;font-size:1.15em">${join(z)}</span>`);
   const EAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12H10L17 5V27L10 20H4Z" fill="var(--gold)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/><path d="M21 11Q25 16 21 21M25 7Q32 16 25 25" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round"/></svg>';
   const ear = i => `<button class="ear" data-i="${i}" aria-label="Nghe câu này">${EAR}</button>`;
   const panels = l => `<div class="tps n${l.length}">${l.map(V.panel).join('')}</div>`;
-  const hear = s => { const ok = speak(said(s)); if (!ok) tell('Máy này không đọc được tiếng Trung.'); return ok; };
+  /* speak() is false on a device without a Chinese voice; a step that needs the ear then shows the words instead */
+  const hear = (s, mute) => { const ok = speak(said(s)); if (!ok && mute) mute(); return ok; };
+  const spelt = z => { const was = PY; PY = true; const h = words(z); PY = was; return h; };
+  const NOVOICE = 'Máy chưa có giọng tiếng Trung, mình đọc chữ thay cho nghe nhé.';
   const HINT = 'Chạm vào một từ để xem cách đọc và nghĩa.';
   const lookUp = e => { const b = e.target.closest('[data-w]'); if (!b) return false; document.querySelectorAll('.zh .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const [p, m] = GLOSS[b.dataset.w]; $('#gl').innerHTML = `<b>${esc(b.dataset.w)}</b> ${esc(p)}: ${esc(m)}`; return true; };
 
@@ -116,6 +120,15 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     window.help.set({t, h: `<p>${HOW[s[0]]}</p>${gram ? `<p><b>Ngữ pháp liên quan:</b> ${mixed(o.g)}</p>${o.w.map(w => `<p>${mixed(w)}</p>`).join('')}` : ''}${why ? `<details><summary>Xem đáp án và giải thích</summary><p>${why}</p></details>` : ''}`});
   }
 
+  /* leaving half way: the game keeps {n: step, q: steps}; a step is stored by its place in the data, or whole when it is made on the spot */
+  const REF = {}, sign = s => [s[0], s[1], s[2]].join('|'); for (const o of L) for (const p of PARTS) o.st[p].forEach((s, j) => { REF[sign(s)] = REF[sign(s)] || [o.id, p, j]; });
+  const pack = q => q.map(([k, s]) => { const f = REF[sign(s)]; return f ? [k, ...f, ...(s[s.length - 1] === 'old' ? ['old'] : [])] : [k, s]; });
+  function unpack(x) {
+    if (!x || !Array.isArray(x.q) || !(x.n > 0 && x.n < x.q.length)) return null;
+    const q = x.q.map(([k, a, p, j, old]) => { if (Array.isArray(a)) return [k, a]; const o = L.find(l => l.id === a), s = o && o.st[p] && o.st[p][j]; return s ? [k, old ? [...s, old] : s] : null; });
+    return q.every(y => y && (y[1][0] !== 'tip' && y[1][0] !== 'tone' || meo[y[1][1]])) ? q : null;
+  }
+
   function open(id, part, back) {
     const e = L.find(x => x.id === id); PY = e.l === 1; const K = e.pl, who = WHO[K], exam = e.id.startsWith('de-') && !e.e.length, doc = !!e.p;
     const first = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(first[k] || []), ...e.st[k]].map(s => [k, s]);
@@ -131,15 +144,15 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       q.splice(Math.ceil(q.length / 2), 0, ['ke', ['mid']]);
       return [['ke', ['open']], ...(exam ? [] : [[doc ? 'doc' : 'ngu', [doc ? 'read' : 'teach']]]), ...q, ...last];
     };
-    const steps = part ? of(part) : whole();
-    const tot = steps.length + 1; let n = 0, now = '';
+    const was = !part && keep && kept ? kept(id) : null, again = unpack(was), steps = part ? of(part) : again || whole();
+    const tot = steps.length + 1, packed = pack(steps); let n = again ? was.n : 0, now = '';
     const end = () => {
-      mark(e, part); snd.play('done'); scrollTo(0, 0);
+      mark(e, part); if (!part && keep) keep(id, null); snd.play('done'); scrollTo(0, 0);
       const left = part && list.find(x => x.id === id).parts.find(x => !x.done);
       frame(K, 1, 1, `<div class="one">${left ? V.talk(who, `Xong phần ${NAME[part]}. Còn phần ${left.n}, học tiếp hay để lát nữa cũng được.`) : panels(e.z)}<div class="row">${left ? `<button class="gobtn" id="mo">Học tiếp phần ${left.n}</button>` : ''}<button class="${left ? 'b o' : 'gobtn'}" id="bk">Xong</button></div></div>`, back);
       if (left) $('#mo').onclick = () => open(id, left.k, back); $('#bk').onclick = () => go(back);
     };
-    const next = () => { if (n >= steps.length) { end(); return; } const [k, s] = steps[n]; now = k; ACT[s[0]](s, n + 1); guide(s, e, NAME[k]); scrollTo(0, 0); };
+    const next = () => { if (n >= steps.length) { end(); return; } if (!part && keep && n) keep(id, {n, q: packed}); const [k, s] = steps[n]; now = k; ACT[s[0]](s, n + 1); guide(s, e, NAME[k]); scrollTo(0, 0); };
     const on = () => { n++; next(); };
     const show = (k, html) => frame(K, k, tot, `<div class="desk one">${html}</div>`, back);
     const foot = (t = 'Tiếp') => { const g = $('#go'); if (!g || $('#nx')) return; g.innerHTML = `<button class="gobtn" id="nx">${t}</button>`; $('#nx').onclick = on; $('#nx').scrollIntoView({block: 'nearest'}); };
@@ -170,9 +183,10 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     /* saying it aloud: the browser's recogniser only where there is one and only for a fixed sentence, and never in the way */
     function say(k, title, top, prompt, z, v, fixed) {
       const R = fixed && (window.SpeechRecognition || window.webkitSpeechRecognition);
-      show(k, `${head(title)}${top}<div id="ans"></div>${V.talk(who, esc(prompt))}<div class="row"><button class="b" id="see">Xem và nghe mẫu</button>${R ? '<button class="b o" id="mic">Nói vào máy</button>' : ''}</div>${R ? '<p class="note">Nút “Nói vào máy” dùng bộ nhận giọng của trình duyệt, có thể gửi tiếng nói tới máy chủ của hãng làm trình duyệt.</p>' : ''}<p class="gloss" id="gl" aria-live="polite"></p><div class="row" id="go"></div>`);
-      const model = () => { $('#ans').innerHTML = `<div class="board" style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><span class="zh" id="zh">${words(z)}</span>${v ? `<span class="vi">${esc(v)}</span>` : ''}</div>${ear(0)}</div>`; $('#gl').textContent = HINT; $('#zh').onclick = lookUp; $('#ans .ear').onclick = () => hear(z); };
-      $('#see').onclick = () => { model(); if (hear(z)) tell('Nghe rồi nói theo, chú ý thanh điệu.'); $('#see').textContent = 'Nghe lại'; $('#see').onclick = () => hear(z); foot('Tôi đã nói rồi'); };
+      show(k, `${head(title)}${top}<div id="ans"></div>${V.talk(who, esc(prompt))}<div class="row"><button class="b" id="see">Xem và nghe mẫu</button>${R ? '<button class="b o" id="mic">Nói vào máy</button>' : ''}</div>${R ? '<p class="note">Nút “Nói vào máy” dùng bộ nhận giọng của trình duyệt, có thể gửi tiếng nói tới máy chủ của hãng làm trình duyệt.</p>' : ''}<p class="gloss" id="gl" aria-live="polite" hidden></p><div class="row" id="go"></div>`);
+      const model = mute => { $('#ans').innerHTML = `<div class="board" style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><span class="zh" id="zh">${mute ? spelt(z) : words(z)}</span>${v ? `<span class="vi">${esc(v)}</span>` : ''}</div>${ear(0)}</div>`; $('#gl').hidden = false; $('#gl').textContent = HINT; $('#zh').onclick = lookUp; $('#ans .ear').onclick = () => hear(z); };
+      const mute = () => { model(true); tell('Đọc to theo pinyin, chú ý dấu thanh.'); foot('Tôi đã nói rồi'); };
+      $('#see').onclick = () => { model(); if (hear(z, mute)) tell('Nghe rồi nói theo, chú ý thanh điệu.'); $('#see').textContent = 'Nghe lại'; $('#see').onclick = () => hear(z); foot('Tôi đã nói rồi'); };
       if (R) $('#mic').onclick = () => {
         const r = new R(), b = $('#mic'), plain = s => s.replace(/[^一-鿿]/g, ''); r.lang = 'zh-CN'; r.maxAlternatives = 3; b.disabled = true; tell('Đang nghe đây.');
         const mine = () => b.isConnected;
@@ -180,6 +194,7 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
         r.onerror = () => { if (mine()) { tell('Không dùng được micro. Cứ nói to rồi so với câu mẫu.'); foot('Tiếp'); } }; r.onend = () => { if (mine()) b.disabled = false; };
         try { r.start(); } catch (x) { r.onerror(); b.disabled = false; }
       };
+      return mute;
     }
 
     const ACT = {
@@ -234,18 +249,18 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       u([, z, q, r, a, b, why], k) {
         const opts = mix([r, a, b]);
         show(k, `${head(z ? 'nghe và phân biệt âm' : 'âm này đọc thế nào?')}<div class="board" style="display:flex;gap:12px;align-items:center">${z ? ear(0) : ''}<span style="font-size:19px">${mixed(q)}</span></div>${V.talk(who, z ? 'Nghe vài lần, nói theo rồi hãy chọn.' : 'Đọc to từng lựa chọn lên, rồi hãy chọn.')}${optHTML(opts, mixed)}${WHY}`);
-        if (z) { $('.ear').onclick = () => hear(z); soon(() => hear(z), 350); } choose(opts, r, note(mixed(why)));
+        if (z) { const mute = () => { $('.ear').outerHTML = `${zi(z)}`; tell('Máy chưa có giọng tiếng Trung. Nhìn chữ này, nhớ xem đọc thế nào.'); }; $('.ear').onclick = () => hear(z, mute); soon(() => hear(z, mute), 350); } choose(opts, r, note(mixed(why)));
       },
       n([, z, q, r, a, b, why], k) {
         const opts = mix([r, a, b]);
         show(k, `${head('nghe rồi trả lời')}<div class="board" style="display:flex;gap:12px;align-items:center">${ear(0)}<span>Nghe bao nhiêu lần cũng được.</span></div>${V.talk(who, esc(q))}${optHTML(opts, esc)}<div class="row" id="more"><button class="b o" id="txt">Hiện chữ</button></div>${WHY}`);
-        const text = () => { $('#more').innerHTML = `<div style="width:100%"><p class="zh" id="zh" style="margin:0">${words(z)}</p><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div>`; $('#zh').onclick = lookUp; };
-        $('.ear').onclick = () => hear(z); $('#txt').onclick = text; soon(() => hear(z), 350);
-        choose(opts, r, why ? note(mixed(why)) : '', text);
+        let spell = false; const text = mute => { if (mute === true) { tell(NOVOICE); spell = true; } $('#more').innerHTML = `<div style="width:100%"><p class="zh" id="zh" style="margin:0">${spell ? spelt(z) : words(z)}</p><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div>`; $('#zh').onclick = lookUp; };
+        const mute = () => { if (!spell) text(true); }; $('.ear').onclick = () => hear(z, mute); $('#txt').onclick = text; soon(() => hear(z, mute), 350);
+        choose(opts, r, why ? note(mixed(why)) : '', () => text());
       },
       h([, z, r, a, b], k) { ACT.n([0, z, 'Câu vừa nghe nghĩa là gì?', r, a, b], k); },
       v([, z, v], k) { say(k, 'nói câu này bằng tiếng Trung', `<p style="font-size:21px;font-weight:600;margin:0 0 10px">${esc(v)}</p>`, 'Nói trước đã, rồi hãy xem câu mẫu.', z, '', true); },
-      e([, z, v], k) { say(k, 'nghe rồi nhắc lại', `<div class="board" style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span id="lis">${ear(0)}</span><span>Nghe hết câu rồi nhắc lại, chưa nhìn chữ.</span></div>`, 'Nói to lên, đừng ngại.', z, v, true); $('#lis').onclick = () => hear(z); soon(() => hear(z), 350); },
+      e([, z, v], k) { const mute = say(k, 'nghe rồi nhắc lại', `<div class="board" style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><span id="lis">${ear(0)}</span><span>Nghe hết câu rồi nhắc lại, chưa nhìn chữ.</span></div>`, 'Nói to lên, đừng ngại.', z, v, true); $('#lis').onclick = () => hear(z, mute); soon(() => hear(z, mute), 350); },
       o([, p, z, v], k) { say(k, 'nhìn tranh, kể một hai câu', panels([p]), 'Ai ở đâu, đang làm gì? Nói gì cũng được, miễn hợp với tranh.', z, v); },
       a([, q, v, tip, z], k) { say(k, 'trả lời câu hỏi', `<div class="board" style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:10px"><div><p class="zh" id="qz" style="margin:0">${words(q)}</p><span class="vi">${esc(v)}</span></div><span id="lis">${ear(0)}</span></div>`, tip, z, 'Đây chỉ là một cách trả lời. Câu trả lời của bạn có thể khác.'); $('#lis').onclick = () => hear(q); $('#qz').onclick = lookUp; soon(() => hear(q), 350); },
       read(_, k) {
@@ -281,8 +296,8 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       },
       /* one sentence with a given word: compared with a model by the learner */
       s([, w, scene, z, v], k) {
-        show(k, `${head('viết một câu có từ cho sẵn')}<div class="board"><p style="margin:0">${zi(w)}</p><p style="margin:4px 0 0">Cảnh: ${esc(scene)}</p></div><textarea id="tx" lang="zh-CN" rows="2" style="font-size:20px;border:2.5px solid var(--pen);margin-top:10px" aria-label="Câu của bạn"></textarea><div id="ans"></div><p class="gloss" id="gl" aria-live="polite"></p>${V.talk(who, 'Viết xong rồi mới xem câu mẫu. Câu khác mẫu vẫn có thể đúng.')}<div class="row"><button class="b" id="see">Xem câu mẫu</button></div><div class="row" id="go"></div>`);
-        $('#see').onclick = () => { const miss = $('#tx').value.trim() && !join($('#tx').value).includes(w); $('#ans').innerHTML = `<div class="board" style="margin-top:10px"><p class="zh" id="zh" style="margin:0">${words(z)}</p><span class="vi">${esc(v)}</span></div>`; $('#gl').textContent = HINT; $('#zh').onclick = lookUp; $('#see').remove(); if (miss) tell(`Câu của bạn chưa có từ ${w}. Thêm vào thử xem.`); hear(z); foot(); };
+        show(k, `${head('viết một câu có từ cho sẵn')}<div class="board"><p style="margin:0">${zi(w)}</p><p style="margin:4px 0 0">Cảnh: ${esc(scene)}</p></div><textarea id="tx" lang="zh-CN" rows="2" style="font-size:20px;border:2.5px solid var(--pen);margin-top:10px" aria-label="Câu của bạn"></textarea><div id="ans"></div><p class="gloss" id="gl" aria-live="polite" hidden></p>${V.talk(who, 'Viết xong rồi mới xem câu mẫu. Câu khác mẫu vẫn có thể đúng.')}<div class="row"><button class="b" id="see">Xem câu mẫu</button></div><div class="row" id="go"></div>`);
+        $('#see').onclick = () => { const miss = $('#tx').value.trim() && !join($('#tx').value).includes(w); $('#ans').innerHTML = `<div class="board" style="margin-top:10px"><p class="zh" id="zh" style="margin:0">${words(z)}</p><span class="vi">${esc(v)}</span></div>`; $('#gl').hidden = false; $('#gl').textContent = HINT; $('#zh').onclick = lookUp; $('#see').remove(); if (miss) tell(`Câu của bạn chưa có từ ${w}. Thêm vào thử xem.`); hear(z); foot(); };
       },
       /* free writing: a page cannot judge it, so it goes to a person or to Claude */
       write([, topic], k) {

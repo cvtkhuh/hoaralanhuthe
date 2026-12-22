@@ -83,12 +83,12 @@ window.makeSea = api => {
   harbour.welcome = (done, elsewhere) => {
     const d = mount(), g = G(), I = T.intro; let shut = false;
     const ask = {title: 'Làng Cát Vàng', panels: I.slice(0, 1), button: 'Vào chuyện',
-      extra: `<form class="leaf naming" id="nm"><svg viewBox="-34 -44 68 88" aria-hidden="true">${tale.head('hai')}</svg><div><label for="nmi">Bạn là nhân vật chính của chuyện này. Cả làng gọi bạn là gì?</label><input id="nmi" maxlength="${window.hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${window.hero.OWN}"><p class="note">Để trống thì bạn tên ${window.hero.OWN}. Mọi lựa chọn đều đổi lại được ở Rương đồ.</p></div></form><div class="leaf who2">${tale.choose('me', 'Bạn là')}</div>${elsewhere ? '<button class="b o" id="els" style="margin-top:10px">Tôi đã chơi ở máy khác</button>' : ''}`,
+      extra: `<form class="leaf naming" id="nm"><svg viewBox="-34 -44 68 88" aria-hidden="true">${tale.head('hai')}</svg><div><label for="nmi">Bạn là nhân vật chính của chuyện này. Cả làng gọi bạn là gì?</label><input id="nmi" maxlength="${window.hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${window.hero.OWN}"><p class="note">Để trống thì bạn tên ${window.hero.OWN}. Mọi lựa chọn đều đổi lại được ở Rương đồ.</p></div></form><div class="leaf who2">${tale.choose('me', 'Bạn là')}</div>`, foot: elsewhere ? '<p class="els"><button id="els">Đã chơi ở máy khác?</button></p>' : '',
       after: el => { choice(el, () => { el.querySelector('#nm svg').innerHTML = tale.head('hai'); }); el.querySelector('#nm').onsubmit = e => { e.preventDefault(); el.querySelector('#nx').click(); }; const b = el.querySelector('#els'); if (b) b.onclick = () => { close(); elsewhere(); }; },
       leave: el => window.hero.use(el.querySelector('#nmi').value)};
     /* the choice is only tried on here; it is kept together with the name when the story closes */
     const mine = {me: window.hero.me, love: window.hero.love}, choice = (el, then) => { el.querySelector('.who2').onclick = e => { const b = e.target.closest('[data-as]'); if (!b) return; mine[b.parentNode.dataset.kind] = b.dataset.as; window.hero.as(mine); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); ring('page'); if (then) then(); }; };
-    const pages = [ask, {panels: [['shop', '', '', 'Trong làng có một tiệm sách nhỏ. Rồi sẽ có người ở đó làm tim bạn đập nhanh hơn một chút.']], extra: `<div class="leaf who2">${tale.choose('love', 'Người ấy là')}</div>`, after: el => choice(el)}]; for (let i = 1; i < I.length; i += 2) pages.push({panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
+    const pages = [ask, {foot: '', panels: [['shop', '', '', 'Trong làng có một tiệm sách nhỏ. Rồi sẽ có người ở đó làm tim bạn đập nhanh hơn một chút.']], extra: `<div class="leaf who2">${tale.choose('love', 'Người ấy là')}</div>`, after: el => choice(el)}]; for (let i = 1; i < I.length; i += 2) pages.push({foot: '', panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
     const close = () => { if (shut) return; shut = true; unmount(d); window.hero.load(g); };
     tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } if (mine.me === 'm' || mine.love === 'f') { g.me = mine.me; g.love = mine.love; g.meT = Date.now(); } g.vg.intro = ymd(); save(); close(); done(); }, true);
     return close;
@@ -147,10 +147,12 @@ window.makeSea = api => {
   /* ---- a trip ---- */
   const ASK = {ong: 'Ông nhớ có chữ', na: 'Na hỏi chữ', vu: 'Lâm Vũ nhắc chữ', tu: 'Bà Tư tìm chữ', den: 'Chú Đèn nhắc chữ'};
   function trip(due, rad, full) {
-    const g = G(), learn = rad && !S.mat.rad[rid(rad)], caught = [], missed = new Set(), seen = new Set();
+    const g = G(), left = full && g.at && g.at.khoi, back = left && left.d === api.today() && left.q.length ? left : null;
+    if (back) { rad = M.rad.find(r => rid(r) === back.r) || null; due = []; }
+    const learn = back ? back.learn : rad && !S.mat.rad[rid(rad)], caught = back ? [...back.caught] : [], missed = new Set(back ? back.missed : []), seen = new Set(back ? back.seen : []);
     const plain = full && !learn ? plainDay() : null, ep = learn ? T.rad[rid(rad)] : plain && plain[1];
     const folk = [...new Set((ep ? [...ep.a, ...ep.z] : []).flatMap(p => p[1].split(' ')).filter(k => ASK[k]))]; if (!folk.length) folk.push('ong');
-    let done = 0, keys = [], open = true;
+    let done = back ? back.done : 0, keys = [], open = true;
     const q = [];
     for (const c of due) {                        // known fish: rotate the three ways of recalling
       const n = (S.mat.c[c] || {n: 0}).n, x = M.ch[c], rg = radOf(c);
@@ -171,11 +173,12 @@ window.makeSea = api => {
         q.push({t: 'mark'});
       } else mix(rad.k).forEach((c, i) => q.push({t: i % 2 ? 'net' : 'cast', c, g: rad.g}));
     }
-    const total = Math.max(1, q.filter(x => x.c).length + (full ? 1 : 0));
+    if (back) q.splice(0, q.length, ...back.q);
+    const total = back ? back.total : Math.max(1, q.filter(x => x.c).length + (full ? 1 : 0));
     const big = full && !maiden ? M.conf[g.trips % M.conf.length] : null;
 
     const sea = mount();
-    sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button></div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
+    sea.innerHTML = `${scenery}<div class="top"><button class="tov" data-vil></button><button id="out" class="up1" aria-label="Về bến"><span>Về bến</span></button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button></div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
     const at = s => sea.querySelector(s), play = at('#play');
     const close = () => { if (!open) return; open = false; removeEventListener('keydown', onKey); removeEventListener('resize', rope); unmount(sea); go('khoi'); };
     function onKey(e) {
@@ -384,8 +387,9 @@ window.makeSea = api => {
     function step() {
       if (!open) return;
       play.innerHTML = '';
+      if (full && q.length) { g.at = g.at || {}; g.at.khoi = {d: api.today(), r: rad ? rid(rad) : '', learn: !!learn, q: q.map(x => ({...x})), done, total, caught, missed: [...missed], seen: [...seen]}; save(); }
       const k = q.shift();
-      if (!k) { big ? boss() : finish(); return; }
+      if (!k) { if (full && g.at) delete g.at.khoi; big ? boss() : finish(); return; }
       if (window.help) window.help.set(k.c ? {c: [k.c], w: M.ch[k.c].w, q: ASKS[k.t]} : null);
       ACT[k.t](k);
     }
@@ -393,7 +397,7 @@ window.makeSea = api => {
       if (!calm()) at('.boat').animate([{translate: '-75vw 0'}, {translate: '0 0'}], {duration: 1000, easing: 'cubic-bezier(.2,.7,.3,1)'});
       window.snd.scene('sea'); loop(); step();
     }
-    if (ep) tale.show(sea, [{title: ep.t, panels: ep.a, button: 'Ra khơi'}], start); else start();
+    if (ep && !back) tale.show(sea, [{title: ep.t, panels: ep.a, button: 'Ra khơi'}], start); else start();
   }
   harbour.kit = {O, L, cloud, tale, boat};
   return harbour;

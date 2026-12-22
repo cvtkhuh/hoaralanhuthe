@@ -31,14 +31,17 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     if (past.length) $('#ps').onclick = e => { const b = e.target.closest('button'); if (b) play(k, +b.dataset.i); };
   }
 
+  const held = {};                                   // where the dojo or the palm tree was left, while the page is open
   function play(k, i) {
     const e = PARTS[k][i];
     const end = () => {
+      delete held[e.t];
       if (i === at(k) && !seenToday(k)) { S.game.life[k] = [i + 1, today()]; save(); }
       snd.play('done');
       frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[PAGE[k]].in].n}</button></div></div>`, PAGE[k]);
       $('#bk').onclick = () => go(V.PLACE[PAGE[k]].in); scrollTo(0, 0);
     };
+    if (held[e.t]) { ({vo: train, dua: chat})[k](e, end); scrollTo(0, 0); return; }
     frame(k, 0, 1, `<div class="one"><h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}<div class="row"><button class="gobtn" id="nx">${{sach: 'Đọc thử', vo: 'Vào tập', dua: 'Nói chuyện'}[k]}</button></div></div>`, PAGE[k]);
     scrollTo(0, 0);
     if (e.a.some(p => p[1].includes('muc'))) soon(() => snd.play('meow'), 600);
@@ -63,9 +66,9 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   }
 
   function train(e, end) {
-    let n = 0;
+    let n = held[e.t] || 0;
     const next = () => {
-      if (n >= e.s.length) { end(); return; }
+      held[e.t] = n; if (n >= e.s.length) { end(); return; }
       const c = e.s[n]; let mem = false, w = null;
       frame('vo', n, e.s.length, `<div class="desk one"><p style="margin:0 0 8px"><b>${esc(e.w[0])}</b></p><div class="board"><div class="beats" id="bt" aria-hidden="true"></div><div class="boxes"><div class="tz cur" id="tz"></div></div>${V.talk('hanh', esc(e.w[1]))}<div class="row"><button class="b" id="sk">Bước tiếp</button><button class="b o" id="ag">Xem cô làm mẫu</button></div></div></div>`, 'net');
       const hit = i => { snd.play('drum'); const d = $('#bt').children[i]; if (d) d.className = 'on'; const f = document.querySelector('.talk .who'); if (f && !window.fx.calm()) f.animate([{translate: '0 0'}, {translate: '7px -4px'}, {translate: '0 0'}], {duration: 180}); };
@@ -95,9 +98,9 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   }
 
   function chat(e, end) {
-    let n = 0;
+    let n = held[e.t] || 0;
     const next = () => {
-      if (n >= e.s.length) { end(); return; }
+      held[e.t] = n; if (n >= e.s.length) { end(); return; }
       const [who, z, v, ...o] = e.s[n], opts = [0, 2, 4].map(i => [Math.random(), o[i], o[i + 1], i === 0]).sort((a, b) => a[0] - b[0]), bg = e.a[0][0];
       frame('dua', n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" ${low() ? '' : 'hidden'}>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
         <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${opt(x[1])}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, 'dua');

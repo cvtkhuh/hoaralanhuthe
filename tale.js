@@ -99,7 +99,7 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
     let i = 0; const el = document.createElement('div'); el.className = 'tale'; host.append(el);
     const draw = () => {
       const p = pages[i];
-      el.innerHTML = `<div class="page">${p.title ? `<h2>${esc(p.title)}</h2>` : ''}<div class="tps n${p.panels.length}">${p.panels.map(panel).join('')}</div>${p.extra || ''}<div class="row"><button class="gobtn" id="nx">${esc(p.button || 'Đọc tiếp')}</button>${skip && i < pages.length - 1 ? '<button class="b o" id="skip">Bỏ qua</button>' : ''}</div></div>`;
+      el.innerHTML = `${p.foot === undefined ? '<button class="tov" data-vil></button>' : ''}<div class="page">${p.title ? `<h2>${esc(p.title)}</h2>` : ''}<div class="tps n${p.panels.length}">${p.panels.map(panel).join('')}</div>${p.extra || ''}<div class="row"><button class="gobtn" id="nx">${esc(p.button || 'Đọc tiếp')}</button>${skip && i < pages.length - 1 ? '<button class="b o" id="skip">Bỏ qua</button>' : ''}</div>${p.foot || ''}</div>`;
       if (window.who && !p.quiet) window.who.greet(el); el.scrollTop = 0; if (p.after) p.after(el);
       if (p.panels.some(x => x[0] === 'storm')) window.snd.play('thunder');
       else if (p.panels.some(x => x[1].includes('muc')) && Math.random() < .5) setTimeout(() => el.isConnected && window.snd.play('meow'), 600);

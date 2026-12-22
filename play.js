@@ -29,16 +29,21 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
   const N = {ran: 6, song: 10, dinh: 5, rau: 3};
   const line = k => k === 'ran' && matDue().length ? `${Math.min(N.ran, matDue().length)} chữ sắp quên nằm dưới rạn` : {ran: 'Soi đèn tìm chữ dưới nước', song: 'Nhìn chữ, nghiêng ván', dinh: 'Ghép chữ giữa trời', rau: 'Hái chữ theo gốc cây cỏ'}[k];
 
+  /* a game left half way waits, for as long as the page is open */
+  const held = {}, hold = (k, make) => held[k] = held[k] || {list: make(), got: [], n: 0};
+
   function page(k) {
     const h = HOW[k];
-    $('#app').innerHTML = `<div class="two">${V.scene(k, h.hi)}<div class="card"><h2>${esc(line(k))}</h2><p>${h.about}</p><button class="gobtn" id="in">${h.go}</button><p class="note" style="margin:12px 0 0">Không tính điểm, không tính giờ. Nghỉ lúc nào cũng được.</p></div></div>`;
+    $('#app').innerHTML = `<div class="two">${V.scene(k, h.hi)}<div class="card"><h2>${esc(line(k))}</h2><p>${h.about}</p><button class="gobtn" id="in">${held[k] ? 'Tiếp chỗ đang dở' : h.go}</button><p class="note" style="margin:12px 0 0">Không tính điểm, không tính giờ. Nghỉ lúc nào cũng được.</p></div></div>`;
     $('#in').onclick = () => {
+      if (held[k]) { ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0); return; }
       const p = OPEN[k][Math.floor(Math.random() * 2)];
       frame(k, 0, 1, `<div class="one">${V.panel(p)}<div class="row"><button class="gobtn" id="nx">${h.go}</button></div></div>`, k); scrollTo(0, 0);
       $('#nx').onclick = () => { snd.play(k === 'rau' ? 'page' : k === 'dinh' ? 'wave' : 'splash'); ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0); };
     };
   }
   function end(k, got) {
+    delete held[k];
     snd.play('done'); played(k);
     frame(k, 1, 1, `<div class="one">${V.panel(CLOSE[k])}${got.length ? `<div class="leaf"><p class="note" style="margin:0">Mang về hôm nay</p><p class="han">${[...new Set(got)].map((w, i) => `<i class="home" style="--n:${i}">${esc(w)}</i>`).join(' ')}</p></div>` : ''}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[k].in].n}</button><button class="b o" id="mo">Thêm một lượt</button></div></div>`, k);
     $('#bk').onclick = () => go(V.PLACE[k].in); $('#mo').onclick = () => ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0);
@@ -50,10 +55,10 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
 
   /* ---- the reef ---- */
   function dive() {
-    const due = matDue().slice(0, N.ran), list = [...due, ...take(known().filter(c => !due.includes(c)), N.ran - due.length)], got = []; let n = 0;
+    const due = matDue().slice(0, N.ran), h = hold('ran', () => [...due, ...take(known().filter(c => !due.includes(c)), N.ran - due.length)]), {list, got} = h; let n = h.n;
     const SPOTS = [[20, 34], [48, 42], [80, 38], [30, 64], [62, 58], [84, 76], [12, 84], [48, 86]];
     const one = () => {
-      if (n >= list.length) { end('ran', got); return; }
+      h.n = n; if (n >= list.length) { end('ran', got); return; }
       const c = list[n], graded = due.includes(c), spots = take(SPOTS, 6), o = [c, ...take([...new Set([...rivals(c), ...known()])].filter(z => z !== c && M.ch[z].m !== M.ch[c].m), 5)], cs = mix(o); let first = true;
       frame('ran', n, list.length, stage('ran', 'reef', `<small>Tìm con trai mang chữ</small>${meaning(c)}${py(c)}`, `<div class="diver">${V.pose('dive')}</div>${cs.map((z, i) => `<button class="shell" data-c="${esc(z)}" style="left:${spots[i][0]}%;top:${spots[i][1]}%" aria-label="Con trai mang chữ ${esc(z)}">${SHELL}${cs.some(fresh) ? `<i>${esc(M.ch[z].p)}</i>` : ''}<b class="han">${esc(z)}</b></button>`).join('')}<div class="torch" aria-hidden="true"></div>`, 'phong', n ? 'Tao vẫn giữ dây đây. Soi tiếp đi.' : 'Rê đèn đi mày. Thấy đúng chữ thì chạm vào.'), 'ran');
       hint(c, 'Đọc nghĩa ở trên, nghĩ xem bộ thủ nào hợp, rồi rê đèn tìm chữ có bộ ấy.');
@@ -79,9 +84,9 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
 
   /* ---- the surf ---- */
   function surf() {
-    const list = take(known(), N.song), got = []; let n = 0;
+    const h = hold('song', () => take(known(), N.song)), {list, got} = h; let n = h.n;
     const one = () => {
-      if (n >= list.length) { end('song', got); return; }
+      h.n = n; if (n >= list.length) { end('song', got); return; }
       const c = list[n], x = M.ch[c], sound = n % 2 === 0 && !fresh(c), val = z => sound ? M.ch[z].p : M.ch[z].m, foe = mix([...rivals(c), ...known()]).find(z => z !== c && val(z) !== val(c)), o = mix([c, foe]);
       frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest"><span class="han">${esc(c)}</span>${sound ? '' : py(c)}</div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa {chị|anh}!' : '{Chị|Anh} nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
       hint(c, sound ? 'Nhìn phần gợi âm của chữ: nó thường đọc gần giống cả chữ.' : 'Nhìn bộ thủ: nó cho biết chữ nói về chuyện gì.');
@@ -101,10 +106,10 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
   /* ---- the peak ---- */
   const parts = c => { const x = M.ch[c]; return x.s && x.ph && /[gs]/.test(x.t) ? [x.s, x.ph.split(' ')[0]] : null; };
   function fall() {
-    const k = known().filter(parts), list = take(k.length >= N.dinh ? k : Object.keys(M.ch).filter(parts), N.dinh), got = [], all = Object.keys(M.ch).filter(parts); let n = 0;
+    const k = known().filter(parts), h = hold('dinh', () => take(k.length >= N.dinh ? k : Object.keys(M.ch).filter(parts), N.dinh)), {list, got} = h, all = Object.keys(M.ch).filter(parts); let n = h.n;
     const AIR = [[18, 24], [80, 20], [14, 58], [84, 56], [12, 85], [88, 85]];
     const one = () => {
-      if (n >= list.length) { end('dinh', got); return; }
+      h.n = n; if (n >= list.length) { end('dinh', got); return; }
       const c = list[n], [s, p] = parts(c), others = mix(all.filter(z => z !== c && M.ch[z].h !== M.ch[c].h).map(parts)), sig = [...new Set(others.map(o => o[0]))].filter(g => g !== s && !clashSig(g, s)).slice(0, 2), pho = [...new Set(others.map(o => o[1]))].filter(g => g !== p && !all.some(z => { const q = parts(z); return q[0] === s && q[1] === g; })).slice(0, 2);
       const cs = mix([s, p, ...sig, ...pho].filter((z, i, a) => a.indexOf(z) === i)); let have = 0;
       frame('dinh', n, list.length, stage('dinh', 'peak', `<small>Ghép chữ</small>${meaning(c)}${fresh(c) ? `<span class="han">${esc(c)}</span>${py(c)}` : ''}`, `<div class="chute">${V.pose('chute')}</div><div class="join2" id="jn"><i></i><em>+</em><i></i></div>${cs.map((z, i) => `<button class="bit han" data-c="${esc(z)}" style="left:${AIR[i][0]}%;top:${AIR[i][1]}%;animation-delay:-${i * .9}s">${esc(z)}</button>`).join('')}`, 'van', 'Bắt phần gợi nghĩa trước. Nghĩ xem chữ này nói về chuyện gì.'), 'dinh');
@@ -125,10 +130,10 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
   /* ---- the hill garden ---- */
   const LEAF = '<svg viewBox="0 0 76 82" aria-hidden="true"><path d="M38 80Q8 76 6 46Q28 48 36 66Q30 40 40 32Q50 42 42 66Q50 50 70 46Q70 74 38 80Z" fill="var(--grass)" stroke="var(--pen)" stroke-width="2.2" stroke-linejoin="round"/></svg>';
   function pick() {
-    const plants = M.rad.filter(r => '艹木禾⺮米'.includes(r.g)), list = take(plants, N.rau), got = []; let n = 0;
+    const plants = M.rad.filter(r => '艹木禾⺮米'.includes(r.g)), h = hold('rau', () => take(plants, N.rau)), {list, got} = h; let n = h.n;
     const SPOT9 = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => [18 + (i % 3) * 32, 31 + Math.floor(i / 3) * 26]);
     const one = () => {
-      if (n >= list.length) { end('rau', got); return; }
+      h.n = n; if (n >= list.length) { end('rau', got); return; }
       const r = list[n], mine = take(r.k.filter(c => M.ch[c]), 4), rest = take(plants.concat(take(M.rad, 12)).filter(q => q !== r).flatMap(q => q.k).filter((c, i, a) => a.indexOf(c) === i && M.ch[c] && !r.k.includes(c) && !((M.ch[c].r || {})[r.g]) && M.ch[c].s !== r.g && !'茶蓝菜草花药节'.includes(c) && !/[木禾米竹]/.test(M.ch[c].ph || '')), 9 - mine.length), cs = mix([...mine, ...rest]); let left = mine.length, order = null;
       frame('rau', n, list.length, stage('rau', 'field', `<small id="ck">Hái ${mine.length} cây có gốc</small><b><span class="han hot">${esc(r.g)}</span> ${esc(r.m)}</b>`, cs.map((c, i) => `<button class="plant p${i % 3}" data-c="${esc(c)}" style="left:${SPOT9[i][0]}%;top:${SPOT9[i][1]}%">${LEAF}<b class="han">${esc(c)}</b></button>`).join(''), 'tu', esc(r.n)), 'rau');
       if (window.help) window.help.set({t: `Gốc ${r.g}`, h: `<p>${esc(r.n)}</p><details><summary>Xem các cây có gốc này</summary>${mine.map(c => `<p>${read(c)}</p>`).join('')}</details>`});
