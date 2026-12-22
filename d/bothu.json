@@ -1,0 +1,7938 @@
+{
+"rad": [
+{
+"g": "亻",
+"o": "人",
+"h": "nhân",
+"m": "người",
+"pos": "bên trái",
+"n": "Hình một người đứng nghiêng. Đứng bên trái thì 人 thu lại thành 亻.",
+"k": [
+"你",
+"他",
+"们",
+"住",
+"作",
+"休",
+"体",
+"何"
+]
+},
+{
+"g": "口",
+"o": "口",
+"h": "khẩu",
+"m": "miệng",
+"pos": "bên trái",
+"n": "Hình cái miệng mở. Có bộ này thì thường là ăn, uống, nói, hoặc từ chỉ tiếng.",
+"k": [
+"吃",
+"喝",
+"吗",
+"吧",
+"问",
+"唱",
+"叫",
+"吸"
+]
+},
+{
+"g": "女",
+"o": "女",
+"h": "nữ",
+"m": "phụ nữ",
+"pos": "bên trái",
+"n": "Hình người phụ nữ ngồi, tay đặt trước mình.",
+"k": [
+"好",
+"妈",
+"她",
+"姐",
+"妹",
+"姓",
+"姑"
+]
+},
+{
+"g": "氵",
+"o": "水",
+"h": "thuỷ",
+"m": "nước",
+"pos": "bên trái",
+"n": "Hình dòng nước chảy. Đứng bên trái thì 水 rút thành ba giọt 氵.",
+"k": [
+"河",
+"洗",
+"海",
+"渴",
+"清",
+"湖",
+"江",
+"泡",
+"浪"
+]
+},
+{
+"g": "讠",
+"o": "言",
+"h": "ngôn",
+"m": "lời nói",
+"pos": "bên trái",
+"n": "言 là lời từ miệng 口 nói ra. Giản thể rút bên trái thành 讠.",
+"k": [
+"说",
+"请",
+"话",
+"语",
+"记",
+"课",
+"诗",
+"访"
+]
+},
+{
+"g": "扌",
+"o": "手",
+"h": "thủ",
+"m": "tay",
+"pos": "bên trái",
+"n": "Hình bàn tay xoè. Đứng bên trái thì 手 thành 扌. Có bộ này thường là động từ làm bằng tay.",
+"k": [
+"打",
+"把",
+"找",
+"抱",
+"拍",
+"招",
+"持"
+]
+},
+{
+"g": "忄",
+"o": "心",
+"h": "tâm",
+"m": "tim, lòng",
+"pos": "bên trái",
+"n": "Hình quả tim. Đứng bên trái thành 忄, nằm bên dưới thì vẫn viết 心. Có bộ này là cảm xúc, suy nghĩ.",
+"k": [
+"快",
+"忙",
+"怕",
+"情",
+"性",
+"惊"
+]
+},
+{
+"g": "心",
+"o": "心",
+"h": "tâm",
+"m": "tim, lòng (nằm dưới)",
+"pos": "bên dưới",
+"n": "Vẫn là trái tim, nhưng nằm dưới nên giữ nguyên dạng 心. Gặp 心 ở đáy chữ thì nghĩ ngay tới suy nghĩ, tình cảm.",
+"k": [
+"想",
+"怎",
+"您",
+"忘",
+"意"
+]
+},
+{
+"g": "日",
+"o": "日",
+"h": "nhật",
+"m": "mặt trời, ngày",
+"pos": "bên trái hoặc trên",
+"n": "Hình mặt trời. Có bộ này thường là ánh sáng hoặc thời gian.",
+"k": [
+"明",
+"时",
+"昨",
+"晚",
+"早",
+"晴",
+"星",
+"景"
+]
+},
+{
+"g": "木",
+"o": "木",
+"h": "mộc",
+"m": "cây, gỗ",
+"pos": "bên trái hoặc dưới",
+"n": "Hình cái cây có cành và rễ. Có bộ này là cây cối hoặc đồ bằng gỗ.",
+"k": [
+"树",
+"机",
+"本",
+"校",
+"板",
+"棵",
+"格",
+"植"
+]
+},
+{
+"g": "宀",
+"o": "宀",
+"h": "miên",
+"m": "mái nhà",
+"pos": "trên đầu",
+"n": "Hình mái nhà. Cái gì nằm dưới 宀 thì liên quan tới nhà cửa.",
+"k": [
+"家",
+"安",
+"字",
+"客",
+"室",
+"完"
+]
+},
+{
+"g": "辶",
+"o": "辵",
+"h": "sước",
+"m": "đi, đường đi",
+"pos": "ôm bên trái và dưới",
+"n": "Gốc là chữ 辵: bước chân đi trên đường. Viết sau cùng, ôm lấy phần còn lại.",
+"k": [
+"远",
+"近",
+"进",
+"过",
+"送",
+"遍",
+"返"
+]
+},
+{
+"g": "饣",
+"o": "食",
+"h": "thực",
+"m": "đồ ăn",
+"pos": "bên trái",
+"n": "食 là ăn, hình bát đồ ăn có nắp đậy. Giản thể rút bên trái thành 饣.",
+"k": [
+"饭",
+"饿",
+"馆",
+"饱",
+"饺"
+]
+},
+{
+"g": "目",
+"o": "目",
+"h": "mục",
+"m": "mắt",
+"pos": "bên trái hoặc dưới",
+"n": "Hình con mắt dựng đứng, hai vạch giữa là con ngươi.",
+"k": [
+"看",
+"眼",
+"睡",
+"睛",
+"盼"
+]
+},
+{
+"g": "月",
+"o": "肉",
+"h": "nhục",
+"m": "thịt, cơ thể",
+"pos": "bên trái hoặc dưới",
+"n": "Trông giống mặt trăng nhưng ở đa số chữ chỉ bộ phận cơ thể, nó là chữ 肉 (thịt) viết gọn.",
+"k": [
+"脸",
+"脚",
+"肚",
+"胖",
+"脱"
+]
+},
+{
+"g": "足",
+"o": "足",
+"h": "túc",
+"m": "chân",
+"pos": "bên trái",
+"n": "Hình ống chân và bàn chân. Đứng bên trái thì hai nét cuối viết gọn lại.",
+"k": [
+"跑",
+"路",
+"跟",
+"跳"
+]
+},
+{
+"g": "火",
+"o": "火",
+"h": "hoả",
+"m": "lửa",
+"pos": "bên trái",
+"n": "Hình ngọn lửa. Đứng bên trái vẫn viết 火.",
+"k": [
+"灯",
+"炸",
+"烧",
+"烟"
+]
+},
+{
+"g": "灬",
+"o": "火",
+"h": "hoả",
+"m": "lửa (nằm dưới)",
+"pos": "bên dưới",
+"n": "Vẫn là 火, nằm dưới thì thành bốn chấm. Vài chữ có bốn chấm nhưng không phải lửa, như 点.",
+"k": [
+"热",
+"点",
+"照",
+"黑"
+]
+},
+{
+"g": "土",
+"o": "土",
+"h": "thổ",
+"m": "đất",
+"pos": "bên trái hoặc dưới",
+"n": "Hình ụ đất nhô lên trên mặt đất.",
+"k": [
+"地",
+"坐",
+"场",
+"块",
+"堂"
+]
+},
+{
+"g": "钅",
+"o": "金",
+"h": "kim",
+"m": "kim loại",
+"pos": "bên trái",
+"n": "金 là vàng, kim loại. Giản thể rút bên trái thành 钅.",
+"k": [
+"钱",
+"错",
+"银",
+"铁",
+"钟"
+]
+},
+{
+"g": "纟",
+"o": "糸",
+"h": "mịch",
+"m": "sợi tơ",
+"pos": "bên trái",
+"n": "Hình cuộn tơ. Có bộ này là sợi, vải, màu nhuộm, hoặc nối kết. Giản thể rút thành 纟.",
+"k": [
+"红",
+"给",
+"绿",
+"纸",
+"级",
+"绍",
+"编"
+]
+},
+{
+"g": "艹",
+"o": "艸",
+"h": "thảo",
+"m": "cỏ, cây cối",
+"pos": "trên đầu",
+"n": "Hình hai ngọn cỏ. Luôn nằm trên đầu chữ.",
+"k": [
+"花",
+"茶",
+"菜",
+"草",
+"苹",
+"苦"
+]
+},
+{
+"g": "阝",
+"o": "阜",
+"h": "phụ",
+"m": "gò đất",
+"pos": "bên trái",
+"n": "Đứng bên trái, 阝 là 阜: gò đất, bậc, chỗ cao. Nhớ: trái là gò đất, phải là vùng dân ở.",
+"k": [
+"院",
+"险",
+"防",
+"阳"
+]
+},
+{
+"g": "阝",
+"o": "邑",
+"h": "ấp",
+"m": "vùng dân ở",
+"pos": "bên phải",
+"n": "Đứng bên phải, 阝 là 邑: thành ấp, nơi dân ở. Cùng hình với bộ gò đất, khác nhau ở vị trí.",
+"k": [
+"都",
+"郎",
+"部",
+"那"
+]
+},
+{
+"g": "门",
+"o": "门",
+"h": "môn",
+"m": "cửa",
+"pos": "bao bên ngoài",
+"n": "Phồn thể 門 là hình cánh cửa hai bên.",
+"k": [
+"间",
+"闻",
+"阅",
+"闭"
+]
+},
+{
+"g": "囗",
+"o": "囗",
+"h": "vi",
+"m": "vây quanh",
+"pos": "bao bốn phía",
+"n": "Một vòng rào khép kín. Khác 口 (miệng): 囗 luôn bao thứ khác ở trong.",
+"k": [
+"国",
+"园",
+"图",
+"围",
+"回"
+]
+},
+{
+"g": "冫",
+"o": "冰",
+"h": "băng",
+"m": "băng giá",
+"pos": "bên trái",
+"n": "Hai giọt, ít hơn 氵 một chấm: nước đóng băng. Có bộ này thường là lạnh.",
+"k": [
+"冷",
+"冰",
+"凉",
+"决"
+]
+},
+{
+"g": "彳",
+"o": "彳",
+"h": "xích",
+"m": "bước đi",
+"pos": "bên trái",
+"n": "Nửa trái của 行 (ngã tư đường): bước chân trên đường.",
+"k": [
+"很",
+"得",
+"往",
+"待"
+]
+},
+{
+"g": "走",
+"o": "走",
+"h": "tẩu",
+"m": "đi, chạy",
+"pos": "ôm bên trái và dưới",
+"n": "Hình người vung tay, bên dưới là bàn chân.",
+"k": [
+"起",
+"超",
+"越",
+"赶"
+]
+},
+{
+"g": "贝",
+"o": "贝",
+"h": "bối",
+"m": "vỏ sò, tiền",
+"pos": "bên dưới hoặc trái",
+"n": "Hình vỏ sò. Thời xưa vỏ sò dùng làm tiền, nên chữ có 贝 dính tới tiền của.",
+"k": [
+"贵",
+"费",
+"货",
+"购",
+"赏"
+]
+},
+{
+"g": "力",
+"o": "力",
+"h": "lực",
+"m": "sức",
+"pos": "bên phải hoặc dưới",
+"n": "Hình cái cày thời xưa: cày thì phải dùng sức.",
+"k": [
+"动",
+"男",
+"助",
+"努",
+"功"
+]
+},
+{
+"g": "刂",
+"o": "刀",
+"h": "đao",
+"m": "dao",
+"pos": "bên phải",
+"n": "Hình con dao. Đứng bên phải thì 刀 thành 刂.",
+"k": [
+"别",
+"到",
+"刻",
+"利"
+]
+},
+{
+"g": "攵",
+"o": "攴",
+"h": "phộc",
+"m": "tay cầm gậy",
+"pos": "bên phải",
+"n": "Hình bàn tay cầm que. Có bộ này thường là hành động tác động lên thứ khác.",
+"k": [
+"放",
+"教",
+"改",
+"数",
+"故",
+"效"
+]
+},
+{
+"g": "⺮",
+"o": "竹",
+"h": "trúc",
+"m": "tre",
+"pos": "trên đầu",
+"n": "Hình hai nhánh lá tre. Có bộ này là đồ bằng tre, hoặc sách vở vì xưa viết trên thẻ tre.",
+"k": [
+"笔",
+"第",
+"筷",
+"篇",
+"等",
+"笑"
+]
+},
+{
+"g": "禾",
+"o": "禾",
+"h": "hoà",
+"m": "cây lúa",
+"pos": "bên trái",
+"n": "Hình cây lúa có bông trĩu xuống, là 木 thêm nét phẩy trên đầu.",
+"k": [
+"种",
+"秋",
+"租",
+"税",
+"和"
+]
+},
+{
+"g": "页",
+"o": "页",
+"h": "hiệt",
+"m": "đầu người",
+"pos": "bên phải",
+"n": "Phồn thể 頁 là hình người có cái đầu to. Có bộ này là đầu, mặt, cổ.",
+"k": [
+"题",
+"颜",
+"顺",
+"领",
+"颗"
+]
+},
+{
+"g": "衤",
+"o": "衣",
+"h": "y",
+"m": "quần áo",
+"pos": "bên trái",
+"n": "Hình cái áo có cổ và tay. Bên trái thành 衤, có hai chấm; bộ thần 礻 chỉ có một chấm.",
+"k": [
+"裤",
+"被",
+"衬",
+"衫"
+]
+},
+{
+"g": "礻",
+"o": "示",
+"h": "kỳ",
+"m": "thần, cúng lễ",
+"pos": "bên trái",
+"n": "示 là hình bàn thờ. Bên trái thành 礻, chỉ có một chấm.",
+"k": [
+"视",
+"礼",
+"神",
+"祝",
+"福"
+]
+},
+{
+"g": "犭",
+"o": "犬",
+"h": "khuyển",
+"m": "chó, thú",
+"pos": "bên trái",
+"n": "犬 là con chó. Đứng bên trái thành 犭, dùng cho nhiều loài thú.",
+"k": [
+"狗",
+"猫",
+"猪"
+]
+},
+{
+"g": "王",
+"o": "玉",
+"h": "ngọc",
+"m": "ngọc",
+"pos": "bên trái",
+"n": "Trông như 王 (vua) nhưng gốc là 玉 (ngọc): hình chuỗi ngọc xâu lại.",
+"k": [
+"玩",
+"球",
+"理",
+"现"
+]
+},
+{
+"g": "广",
+"o": "广",
+"h": "nghiễm",
+"m": "mái nhà lớn",
+"pos": "trùm trên và trái",
+"n": "Hình mái nhà dựa vào vách, thường là nhà rộng.",
+"k": [
+"店",
+"床",
+"座",
+"应"
+]
+},
+{
+"g": "疒",
+"o": "疒",
+"h": "nạch",
+"m": "bệnh",
+"pos": "trùm trên và trái",
+"n": "Hình người bệnh nằm trên giường. Nhìn thấy 疒 là biết đau ốm.",
+"k": [
+"病",
+"疼",
+"痛",
+"疗"
+]
+},
+{
+"g": "雨",
+"o": "雨",
+"h": "vũ",
+"m": "mưa",
+"pos": "trên đầu",
+"n": "Hình trời và những giọt mưa rơi xuống. Có bộ này là thời tiết.",
+"k": [
+"雪",
+"零",
+"雷",
+"需"
+]
+},
+{
+"g": "穴",
+"o": "穴",
+"h": "huyệt",
+"m": "hang, lỗ",
+"pos": "trên đầu",
+"n": "Hình cái hang. Là 宀 thêm hai nét ở dưới.",
+"k": [
+"空",
+"穿",
+"窗",
+"突"
+]
+},
+{
+"g": "石",
+"o": "石",
+"h": "thạch",
+"m": "đá",
+"pos": "bên trái",
+"n": "Hình tảng đá dưới vách núi.",
+"k": [
+"碗",
+"破",
+"码",
+"硬"
+]
+},
+{
+"g": "米",
+"o": "米",
+"h": "mễ",
+"m": "gạo",
+"pos": "bên trái",
+"n": "Hình những hạt gạo rời.",
+"k": [
+"糖",
+"粉",
+"精",
+"粮"
+]
+},
+{
+"g": "子",
+"o": "子",
+"h": "tử",
+"m": "đứa trẻ",
+"pos": "bên trái hoặc dưới",
+"n": "Hình đứa bé quấn tã, hai tay giơ ra.",
+"k": [
+"孩",
+"学",
+"存"
+]
+},
+{
+"g": "车",
+"o": "车",
+"h": "xa",
+"m": "xe",
+"pos": "bên trái",
+"n": "Phồn thể 車 là hình cỗ xe nhìn từ trên: hai bánh và trục.",
+"k": [
+"辆",
+"轻",
+"较",
+"输"
+]
+},
+{
+"g": "马",
+"o": "马",
+"h": "mã",
+"m": "ngựa",
+"pos": "bên trái",
+"n": "Phồn thể 馬 là hình con ngựa có bờm và bốn chân.",
+"k": [
+"骑",
+"验",
+"骗",
+"驾"
+]
+}
+],
+"fam": [
+{
+"c": "青",
+"p": "qīng",
+"h": "thanh",
+"m": "xanh",
+"n": "Vần “inh/anh” chạy suốt họ này: thanh, thỉnh, tình, tinh.",
+"k": [
+"请",
+"清",
+"情",
+"晴",
+"睛",
+"精"
+]
+},
+{
+"c": "马",
+"p": "mǎ",
+"h": "mã",
+"m": "con ngựa",
+"n": "Cả họ đọc “ma”, chỉ khác thanh điệu.",
+"k": [
+"妈",
+"吗",
+"码",
+"骂"
+]
+},
+{
+"c": "门",
+"p": "mén",
+"h": "môn",
+"m": "cánh cửa",
+"n": "Cửa ở ngoài, nghĩa ở bên trong cửa.",
+"k": [
+"们",
+"问",
+"闻",
+"间"
+]
+},
+{
+"c": "包",
+"p": "bāo",
+"h": "bao",
+"m": "bọc, gói",
+"n": "Cả họ là “ao”: bao, bão, phao.",
+"k": [
+"跑",
+"饱",
+"抱",
+"泡"
+]
+},
+{
+"c": "方",
+"p": "fāng",
+"h": "phương",
+"m": "vuông, phương hướng",
+"n": "Cả họ giữ vần “ang/ong”: phương, phòng, phóng.",
+"k": [
+"房",
+"放",
+"访",
+"防"
+]
+},
+{
+"c": "巴",
+"p": "bā",
+"h": "ba",
+"m": "ba (dùng ghi âm)",
+"n": "Cả họ đọc “ba” hoặc “pa”.",
+"k": [
+"爸",
+"吧",
+"把",
+"爬"
+]
+},
+{
+"c": "占",
+"p": "zhàn",
+"h": "chiêm",
+"m": "chiếm; bói",
+"n": "Hán Việt nghe rất gần nhau: chiêm, trạm, điếm, điểm.",
+"k": [
+"站",
+"店",
+"点",
+"战"
+]
+},
+{
+"c": "己",
+"p": "jǐ",
+"h": "kỷ",
+"m": "bản thân",
+"n": "Âm đầu k: kỷ, ký, khởi, cải.",
+"k": [
+"记",
+"起",
+"纪",
+"改"
+]
+},
+{
+"c": "元",
+"p": "yuán",
+"h": "nguyên",
+"m": "đầu, khởi đầu; đồng (tiền)",
+"n": "Các chữ đọc yuan/wan: nguyên, viên, viễn, hoàn, ngoạn.",
+"k": [
+"远",
+"园",
+"玩",
+"完",
+"院"
+]
+},
+{
+"c": "反",
+"p": "fǎn",
+"h": "phản",
+"m": "ngược lại",
+"n": "Cả họ là vần “an”: phản, phạn, bản.",
+"k": [
+"饭",
+"板",
+"返",
+"版"
+]
+},
+{
+"c": "乍",
+"p": "zhà",
+"h": "sạ",
+"m": "thoạt, chợt",
+"n": "Vần “uo/a”: tác, tạc.",
+"k": [
+"作",
+"昨",
+"怎",
+"炸"
+]
+},
+{
+"c": "可",
+"p": "kě",
+"h": "khả",
+"m": "có thể",
+"n": "Vần “e” của tiếng Trung, Hán Việt là “a”: khả, ca, hà.",
+"k": [
+"哥",
+"歌",
+"河",
+"何"
+]
+},
+{
+"c": "白",
+"p": "bái",
+"h": "bạch",
+"m": "trắng",
+"n": "Âm đầu b/p, vần Hán Việt “ach”: bạch, bách, phách.",
+"k": [
+"百",
+"怕",
+"拍",
+"迫"
+]
+},
+{
+"c": "交",
+"p": "jiāo",
+"h": "giao",
+"m": "giao nhau, nộp",
+"n": "Vần “iao”: giao, hiệu, giảo.",
+"k": [
+"校",
+"较",
+"饺",
+"效"
+]
+},
+{
+"c": "果",
+"p": "guǒ",
+"h": "quả",
+"m": "quả, trái cây",
+"n": "Vần “uo/e”: quả, khoá, khoả.",
+"k": [
+"课",
+"棵",
+"颗"
+]
+},
+{
+"c": "生",
+"p": "shēng",
+"h": "sinh",
+"m": "sinh ra, sống",
+"n": "Vần “inh/eng”: sinh, tính, tinh.",
+"k": [
+"姓",
+"星",
+"性",
+"胜"
+]
+},
+{
+"c": "主",
+"p": "zhǔ",
+"h": "chủ",
+"m": "chủ",
+"n": "Ba chữ đầu cùng đọc zhu: chủ, trú, chú. Chữ 往 là bẫy.",
+"k": [
+"住",
+"注",
+"柱",
+"往"
+]
+},
+{
+"c": "及",
+"p": "jí",
+"h": "cập",
+"m": "kịp, đến",
+"n": "Hán Việt đều đóng bằng p: cập, cấp, hấp. Riêng 极 là chữ giản thể.",
+"k": [
+"级",
+"极",
+"吸"
+]
+},
+{
+"c": "各",
+"p": "gè",
+"h": "các",
+"m": "mỗi, các",
+"n": "Vần Hán Việt “ac/ach/ô”: các, khách, cách, lạc, lộ.",
+"k": [
+"客",
+"路",
+"格",
+"络"
+]
+},
+{
+"c": "亥",
+"p": "hài",
+"h": "hợi",
+"m": "giờ Hợi, con lợn",
+"n": "Hán Việt mở đầu bằng h/k/c: hợi, hài, cai, khắc.",
+"k": [
+"孩",
+"该",
+"刻",
+"咳"
+]
+},
+{
+"c": "夬",
+"p": "guài",
+"h": "quái",
+"m": "(chỉ dùng làm thành phần)",
+"n": "Âm đầu k/q: khoái, khối, quyết, khuyết.",
+"k": [
+"快",
+"块",
+"决",
+"缺"
+]
+},
+{
+"c": "中",
+"p": "zhōng",
+"h": "trung",
+"m": "giữa",
+"n": "Họ này do giản thể tạo ra: 中 thay cho phần âm phức tạp cũ.",
+"k": [
+"钟",
+"种",
+"冲"
+]
+},
+{
+"c": "令",
+"p": "lìng",
+"h": "lệnh",
+"m": "ra lệnh",
+"n": "Âm đầu l: lệnh, lãnh, linh.",
+"k": [
+"冷",
+"零",
+"领",
+"龄"
+]
+},
+{
+"c": "工",
+"p": "gōng",
+"h": "công",
+"m": "thợ, công việc",
+"n": "Vần “ông/ang”: công, không, hồng, giang.",
+"k": [
+"空",
+"红",
+"功",
+"江"
+]
+},
+{
+"c": "寺",
+"p": "sì",
+"h": "tự",
+"m": "chùa",
+"n": "Âm biến nhiều, nên nhìn kỹ phần gợi nghĩa: lời, tay, bước chân, con bò, tre.",
+"k": [
+"诗",
+"持",
+"待",
+"特",
+"等"
+]
+},
+{
+"c": "直",
+"p": "zhí",
+"h": "trực",
+"m": "thẳng",
+"n": "Vần Hán Việt “ưc/i”: trực, trị, thực, trí.",
+"k": [
+"值",
+"植",
+"置"
+]
+},
+{
+"c": "佥",
+"p": "qiān",
+"h": "thiêm",
+"m": "(chỉ dùng làm thành phần)",
+"n": "Vần “iêm”: kiểm, hiểm, nghiệm.",
+"k": [
+"脸",
+"检",
+"险",
+"验"
+]
+},
+{
+"c": "古",
+"p": "gǔ",
+"h": "cổ",
+"m": "xưa",
+"n": "Vần “u/ô”: cổ, cố, cô, khổ, hồ.",
+"k": [
+"故",
+"姑",
+"苦",
+"湖"
+]
+},
+{
+"c": "京",
+"p": "jīng",
+"h": "kinh",
+"m": "kinh đô",
+"n": "Vần “inh/anh/ương”: kinh, cảnh, ảnh, lương.",
+"k": [
+"景",
+"影",
+"凉",
+"惊"
+]
+},
+{
+"c": "扁",
+"p": "biǎn",
+"h": "biển",
+"m": "dẹt",
+"n": "Vần “iên”: biển, biến, thiên, biên.",
+"k": [
+"遍",
+"篇",
+"编",
+"骗"
+]
+},
+{
+"c": "召",
+"p": "zhào",
+"h": "triệu",
+"m": "gọi đến",
+"n": "Vần “iêu”: triệu, thiệu, chiếu, chiêu, siêu.",
+"k": [
+"绍",
+"照",
+"超",
+"招"
+]
+},
+{
+"c": "尚",
+"p": "shàng",
+"h": "thượng",
+"m": "chuộng; còn",
+"n": "Vần “ương”: thượng, thường, đường, thưởng. Phần trên viết gọn thành 龸.",
+"k": [
+"常",
+"堂",
+"躺",
+"赏"
+]
+},
+{
+"c": "良",
+"p": "liáng",
+"h": "lương",
+"m": "tốt",
+"n": "Vần “ang/ương”: lương, lãng, nương, lang.",
+"k": [
+"娘",
+"浪",
+"郎",
+"朗"
+]
+},
+{
+"c": "兑",
+"p": "duì",
+"h": "đoái",
+"m": "đổi",
+"n": "Vần Hán Việt “uyêt/oat/uê”: thuyết, thoát, duyệt, thuế.",
+"k": [
+"说",
+"脱",
+"阅",
+"税"
+]
+},
+{
+"c": "分",
+"p": "fēn",
+"h": "phân",
+"m": "chia",
+"n": "Vần “ân”: phân, phần, phấn.",
+"k": [
+"份",
+"粉",
+"纷",
+"盼"
+]
+}
+],
+"conf": [
+{
+"k": [
+"买",
+"卖"
+],
+"n": "Mua chưa có gì, bán thì có thêm 十 ở trên. Mẹo: có thêm hàng trên đầu thì mới bán được."
+},
+{
+"k": [
+"己",
+"已"
+],
+"n": "己 hở hẳn góc trái, 已 nhô lên nửa chừng. Mẹo: “đã” (已) thì đã khép được một nửa."
+},
+{
+"k": [
+"人",
+"入",
+"八"
+],
+"n": "人 nét trái dài ở trên, 入 nét phải vắt qua trên, 八 hai nét tách rời."
+},
+{
+"k": [
+"大",
+"太",
+"天",
+"夫"
+],
+"n": "大 là người dang tay. 太 thêm chấm dưới, 天 có nét ngang trên đầu (trời), 夫 thì đầu nhô qua nét ngang."
+},
+{
+"k": [
+"日",
+"目",
+"白"
+],
+"n": "日 một nét ngang giữa, 目 hai nét ngang giữa (con mắt dựng đứng), 白 có nét phẩy trên đầu."
+},
+{
+"k": [
+"末",
+"未"
+],
+"n": "未 nét trên ngắn (chưa mọc hết), 末 nét trên dài (đã tới ngọn, tới cuối)."
+},
+{
+"k": [
+"千",
+"干",
+"午",
+"牛"
+],
+"n": "千 nét trên là phẩy xiên, 干 nét trên nằm ngang, 午 đầu không nhô lên, 牛 đầu nhô lên như cái sừng."
+},
+{
+"k": [
+"我",
+"找"
+],
+"n": "找 bên trái là tay 扌 tách rời với 戈. 我 thì nét ngang nối liền hai bên."
+},
+{
+"k": [
+"问",
+"间",
+"闻"
+],
+"n": "Nhìn vào trong cửa: miệng 口 thì hỏi, mặt trời 日 thì khoảng giữa, tai 耳 thì nghe."
+},
+{
+"k": [
+"住",
+"往",
+"注"
+],
+"n": "Nhìn bên trái: người 亻 thì ở, bước đi 彳 thì đi về phía, nước 氵 thì rót."
+},
+{
+"k": [
+"体",
+"休"
+],
+"n": "休 là người tựa gốc cây 木 để nghỉ. 体 thêm nét ngang thành 本 (gốc rễ): cái gốc của người là thân thể."
+},
+{
+"k": [
+"左",
+"右"
+],
+"n": "Phần trên của hai chữ là hình bàn tay. Dưới tay trái là 工 (thước thợ), dưới tay phải là 口 (tay phải đưa cơm vào miệng, đây là mẹo)."
+},
+{
+"k": [
+"见",
+"贝"
+],
+"n": "见 có hai chân, chân phải móc lên (người đi nhìn). 贝 là vỏ sò, chân phải chỉ là một chấm."
+},
+{
+"k": [
+"名",
+"各"
+],
+"n": "名 là 夕 (tối) và 口: trời tối phải xưng tên. 各 trên là 夂, có nét kéo dài ra ngoài."
+},
+{
+"k": [
+"晴",
+"睛",
+"情",
+"请",
+"清"
+],
+"n": "Âm giống nhau nên chỉ nhìn bên trái: 日 nắng, 目 mắt, 忄 tình, 讠 mời, 氵 trong."
+},
+{
+"k": [
+"特",
+"持",
+"待",
+"诗"
+],
+"n": "Cùng có 寺, nhìn bên trái: bò 牛 đặc biệt, tay 扌 cầm giữ, bước 彳 đợi, lời 讠 thơ."
+},
+{
+"k": [
+"快",
+"块",
+"决"
+],
+"n": "Cùng có 夬: tim 忄 thì vui, nhanh; đất 土 thì cục, tệ; 冫 thì quyết."
+}
+],
+"ch": {
+"请": {
+"p": "qǐng",
+"h": "thỉnh",
+"m": "mời, xin",
+"s": "讠",
+"t": "g",
+"d": "Mời thì phải dùng lời nói.",
+"w": "请问",
+"wp": "qǐngwèn",
+"wm": "xin hỏi",
+"x": "请坐，喝点儿茶。",
+"xv": "Mời ngồi, uống chút trà.",
+"f": "青",
+"l": 1,
+"ph": "青 thanh",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"清": {
+"p": "qīng",
+"h": "thanh",
+"m": "trong, rõ",
+"s": "氵",
+"t": "g",
+"d": "Nước trong thì nhìn rõ tận đáy.",
+"w": "清楚",
+"wp": "qīngchu",
+"wm": "rõ ràng",
+"x": "我听不清你说什么。",
+"xv": "Tôi nghe không rõ bạn nói gì.",
+"f": "青",
+"l": 2,
+"ph": "青 thanh",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"情": {
+"p": "qíng",
+"h": "tình",
+"m": "tình cảm, sự tình",
+"s": "忄",
+"t": "g",
+"d": "Tình cảm nằm trong tim.",
+"w": "事情",
+"wp": "shìqing",
+"wm": "sự việc",
+"x": "这件事情很重要。",
+"xv": "Việc này rất quan trọng.",
+"f": "青",
+"l": 2,
+"ph": "青 thanh",
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"晴": {
+"p": "qíng",
+"h": "tình",
+"m": "trời nắng, quang mây",
+"s": "日",
+"t": "g",
+"d": "Có mặt trời là trời nắng.",
+"w": "晴天",
+"wp": "qíngtiān",
+"wm": "ngày nắng",
+"x": "今天是晴天。",
+"xv": "Hôm nay là ngày nắng.",
+"f": "青",
+"l": 2,
+"ph": "青 thanh",
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"睛": {
+"p": "jīng",
+"h": "tinh",
+"m": "con ngươi, mắt",
+"s": "目",
+"t": "g",
+"d": "目 là con mắt, nên đây là chữ trong 眼睛.",
+"w": "眼睛",
+"wp": "yǎnjing",
+"wm": "mắt",
+"x": "她的眼睛很大。",
+"xv": "Mắt cô ấy rất to.",
+"f": "青",
+"l": 2,
+"ph": "青 thanh",
+"r": {
+"目": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"精": {
+"p": "jīng",
+"h": "tinh",
+"m": "tinh, tinh tuý",
+"s": "米",
+"t": "g",
+"d": "Nghĩa gốc là gạo đã giã, chọn kỹ.",
+"w": "精彩",
+"wp": "jīngcǎi",
+"wm": "đặc sắc",
+"x": "这个电影很精彩。",
+"xv": "Bộ phim này rất đặc sắc.",
+"f": "青",
+"l": 3,
+"ph": "青 thanh",
+"r": {
+"米": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"妈": {
+"p": "mā",
+"h": "ma",
+"m": "mẹ",
+"s": "女",
+"t": "g",
+"d": "Mẹ là phụ nữ.",
+"w": "妈妈",
+"wp": "māma",
+"wm": "mẹ",
+"x": "妈妈在做饭。",
+"xv": "Mẹ đang nấu cơm.",
+"f": "马",
+"l": 1,
+"ph": "马 mã",
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"吗": {
+"p": "ma",
+"h": "-",
+"m": "trợ từ hỏi: … không?",
+"s": "口",
+"t": "g",
+"d": "Tiếng phát ra từ miệng ở cuối câu hỏi.",
+"w": "好吗",
+"wp": "hǎo ma",
+"wm": "được không",
+"x": "你是学生吗？",
+"xv": "Bạn là học sinh à?",
+"f": "马",
+"l": 1,
+"ph": "马 mã",
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"码": {
+"p": "mǎ",
+"h": "mã",
+"m": "mã số",
+"s": "石",
+"t": "g",
+"d": "Nghĩa gốc 码瑙 (mã não) là đá quý, sau mượn chỉ số hiệu.",
+"w": "号码",
+"wp": "hàomǎ",
+"wm": "số (điện thoại…)",
+"x": "你的手机号码是多少？",
+"xv": "Số điện thoại của bạn là bao nhiêu?",
+"f": "马",
+"l": 4,
+"ph": "马 mã",
+"r": {
+"石": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"骂": {
+"p": "mà",
+"h": "mạ",
+"m": "mắng, chửi",
+"s": "口",
+"t": "m",
+"d": "Hai cái miệng 口口 thi nhau mắng.",
+"w": "骂人",
+"wp": "mà rén",
+"wm": "chửi người",
+"x": "别骂孩子。",
+"xv": "Đừng mắng con.",
+"f": "马",
+"l": 5,
+"ph": "马 mã"
+},
+"们": {
+"p": "men",
+"h": "môn",
+"m": "số nhiều của người",
+"s": "亻",
+"t": "g",
+"d": "Nhiều người thì có bộ người.",
+"w": "我们",
+"wp": "wǒmen",
+"wm": "chúng tôi",
+"x": "我们都是朋友。",
+"xv": "Chúng tôi đều là bạn.",
+"f": "门",
+"l": 1,
+"ph": "门 môn",
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"问": {
+"p": "wèn",
+"h": "vấn",
+"m": "hỏi",
+"s": "口",
+"t": "g",
+"d": "Muốn hỏi thì phải mở miệng.",
+"w": "问题",
+"wp": "wèntí",
+"wm": "câu hỏi",
+"x": "我想问一个问题。",
+"xv": "Tôi muốn hỏi một câu.",
+"f": "门",
+"l": 1,
+"ph": "门 môn",
+"r": {
+"口": [
+3,
+4,
+5
+]
+}
+},
+"闻": {
+"p": "wén",
+"h": "văn",
+"m": "nghe; ngửi",
+"s": "耳",
+"t": "g",
+"d": "Nghĩa gốc là nghe, nên có cái tai.",
+"w": "新闻",
+"wp": "xīnwén",
+"wm": "tin tức",
+"x": "爸爸每天看新闻。",
+"xv": "Bố xem tin tức mỗi ngày.",
+"f": "门",
+"l": 2,
+"ph": "门 môn",
+"r": {
+"门": [
+0,
+1,
+2
+]
+}
+},
+"间": {
+"p": "jiān",
+"h": "gian",
+"m": "khoảng giữa, gian phòng",
+"s": "日",
+"t": "x",
+"d": "门 ở đây không gợi âm. Ánh sáng lọt qua khe cửa, nên là “khoảng giữa”.",
+"w": "时间",
+"wp": "shíjiān",
+"wm": "thời gian",
+"x": "你有时间吗？",
+"xv": "Bạn có thời gian không?",
+"f": "门",
+"l": 1,
+"ph": "",
+"r": {
+"门": [
+0,
+1,
+2
+]
+}
+},
+"跑": {
+"p": "pǎo",
+"h": "bào",
+"m": "chạy",
+"s": "足",
+"t": "g",
+"d": "Chạy bằng chân.",
+"w": "跑步",
+"wp": "pǎobù",
+"wm": "chạy bộ",
+"x": "他每天早上跑步。",
+"xv": "Sáng nào anh ấy cũng chạy bộ.",
+"f": "包",
+"l": 1,
+"ph": "包 bao",
+"r": {
+"足": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"饱": {
+"p": "bǎo",
+"h": "bão",
+"m": "no",
+"s": "饣",
+"t": "g",
+"d": "Ăn thì mới no.",
+"w": "吃饱",
+"wp": "chībǎo",
+"wm": "ăn no",
+"x": "我吃饱了。",
+"xv": "Tôi ăn no rồi.",
+"f": "包",
+"l": 2,
+"ph": "包 bao",
+"r": {
+"饣": [
+0,
+1,
+2
+]
+}
+},
+"抱": {
+"p": "bào",
+"h": "bão",
+"m": "ôm",
+"s": "扌",
+"t": "g",
+"d": "Ôm bằng tay.",
+"w": "抱歉",
+"wp": "bàoqiàn",
+"wm": "xin lỗi",
+"x": "妈妈抱着孩子。",
+"xv": "Mẹ đang ôm con.",
+"f": "包",
+"l": 4,
+"ph": "包 bao",
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"泡": {
+"p": "pào",
+"h": "phao",
+"m": "ngâm; bong bóng",
+"s": "氵",
+"t": "g",
+"d": "Ngâm thì phải có nước.",
+"w": "泡茶",
+"wp": "pào chá",
+"wm": "pha trà",
+"x": "我给你泡茶。",
+"xv": "Tôi pha trà cho bạn.",
+"f": "包",
+"l": 6,
+"ph": "包 bao",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"房": {
+"p": "fáng",
+"h": "phòng",
+"m": "nhà, phòng",
+"s": "户",
+"t": "g",
+"d": "户 là cửa một cánh, thuộc về ngôi nhà.",
+"w": "房间",
+"wp": "fángjiān",
+"wm": "căn phòng",
+"x": "他的房间很干净。",
+"xv": "Phòng của anh ấy rất sạch.",
+"f": "方",
+"l": 1,
+"ph": "方 phương"
+},
+"放": {
+"p": "fàng",
+"h": "phóng",
+"m": "thả, đặt",
+"s": "攵",
+"t": "g",
+"d": "攵 là tay cầm roi, chỉ hành động: xua ra, thả ra.",
+"w": "放假",
+"wp": "fàngjià",
+"wm": "nghỉ lễ",
+"x": "请把书放在桌子上。",
+"xv": "Hãy đặt sách lên bàn.",
+"f": "方",
+"l": 1,
+"ph": "方 phương",
+"r": {
+"攵": [
+4,
+5,
+6,
+7
+]
+}
+},
+"访": {
+"p": "fǎng",
+"h": "phỏng",
+"m": "thăm hỏi",
+"s": "讠",
+"t": "g",
+"d": "Đi thăm thì phải hỏi chuyện.",
+"w": "访问",
+"wp": "fǎngwèn",
+"wm": "thăm",
+"x": "他去中国访问。",
+"xv": "Ông ấy sang thăm Trung Quốc.",
+"f": "方",
+"l": 3,
+"ph": "方 phương",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"防": {
+"p": "fáng",
+"h": "phòng",
+"m": "phòng ngừa",
+"s": "阝",
+"t": "g",
+"d": "阝 bên trái là gò đất; nghĩa gốc là con đê ngăn nước.",
+"w": "防止",
+"wp": "fángzhǐ",
+"wm": "ngăn ngừa",
+"x": "多洗手可以防病。",
+"xv": "Rửa tay nhiều có thể phòng bệnh.",
+"f": "方",
+"l": 3,
+"ph": "方 phương",
+"r": {
+"阝": [
+0,
+1
+]
+}
+},
+"爸": {
+"p": "bà",
+"h": "ba",
+"m": "bố",
+"s": "父",
+"t": "g",
+"d": "父 là cha.",
+"w": "爸爸",
+"wp": "bàba",
+"wm": "bố",
+"x": "爸爸去上班了。",
+"xv": "Bố đi làm rồi.",
+"f": "巴",
+"l": 1,
+"ph": "巴 ba"
+},
+"吧": {
+"p": "ba",
+"h": "-",
+"m": "trợ từ: nhé, đi",
+"s": "口",
+"t": "g",
+"d": "Tiếng đệm phát ra từ miệng.",
+"w": "走吧",
+"wp": "zǒu ba",
+"wm": "đi thôi",
+"x": "我们回家吧。",
+"xv": "Chúng ta về nhà đi.",
+"f": "巴",
+"l": 1,
+"ph": "巴 ba",
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"把": {
+"p": "bǎ",
+"h": "bả",
+"m": "cầm; (câu chữ 把)",
+"s": "扌",
+"t": "g",
+"d": "Nghĩa gốc là nắm bằng tay.",
+"w": "把",
+"wp": "bǎ",
+"wm": "đem, lấy",
+"x": "请把门关上。",
+"xv": "Hãy đóng cửa lại.",
+"f": "巴",
+"l": 3,
+"ph": "巴 ba",
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"爬": {
+"p": "pá",
+"h": "ba",
+"m": "leo, bò",
+"s": "爪",
+"t": "g",
+"d": "爪 là móng vuốt: bám vào mà leo.",
+"w": "爬山",
+"wp": "páshān",
+"wm": "leo núi",
+"x": "周末我们去爬山。",
+"xv": "Cuối tuần chúng tôi đi leo núi.",
+"f": "巴",
+"l": 2,
+"ph": "巴 ba"
+},
+"站": {
+"p": "zhàn",
+"h": "trạm",
+"m": "đứng; bến, trạm",
+"s": "立",
+"t": "g",
+"d": "立 là đứng.",
+"w": "车站",
+"wp": "chēzhàn",
+"wm": "bến xe",
+"x": "他站在门口。",
+"xv": "Anh ấy đứng ở cửa.",
+"f": "占",
+"l": 1,
+"ph": "占 chiêm"
+},
+"店": {
+"p": "diàn",
+"h": "điếm",
+"m": "cửa hàng",
+"s": "广",
+"t": "g",
+"d": "广 là mái nhà: ngôi nhà để bán hàng.",
+"w": "商店",
+"wp": "shāngdiàn",
+"wm": "cửa hàng",
+"x": "这家店的衣服很便宜。",
+"xv": "Quần áo tiệm này rất rẻ.",
+"f": "占",
+"l": 1,
+"ph": "占 chiêm",
+"r": {
+"广": [
+0,
+1,
+2
+]
+}
+},
+"点": {
+"p": "diǎn",
+"h": "điểm",
+"m": "chấm; giờ",
+"s": "灬",
+"t": "k",
+"d": "Phồn thể 點 có bộ 黑 (đen): cái chấm đen. Bốn chấm 灬 còn lại từ chữ 黑.",
+"w": "几点",
+"wp": "jǐ diǎn",
+"wm": "mấy giờ",
+"x": "现在八点。",
+"xv": "Bây giờ là 8 giờ.",
+"f": "占",
+"l": 1,
+"ph": "占 chiêm",
+"r": {
+"灬": [
+5,
+6,
+7,
+8
+]
+}
+},
+"战": {
+"p": "zhàn",
+"h": "chiến",
+"m": "chiến đấu",
+"s": "戈",
+"t": "g",
+"d": "戈 là cây giáo.",
+"w": "战争",
+"wp": "zhànzhēng",
+"wm": "chiến tranh",
+"x": "这是一个战争故事。",
+"xv": "Đây là một câu chuyện chiến tranh.",
+"f": "占",
+"l": 4,
+"ph": "占 chiêm"
+},
+"记": {
+"p": "jì",
+"h": "ký",
+"m": "ghi, nhớ",
+"s": "讠",
+"t": "g",
+"d": "Ghi lại lời nói.",
+"w": "记得",
+"wp": "jìde",
+"wm": "nhớ",
+"x": "我不记得他的名字。",
+"xv": "Tôi không nhớ tên anh ấy.",
+"f": "己",
+"l": 1,
+"ph": "己 kỷ",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"起": {
+"p": "qǐ",
+"h": "khởi",
+"m": "dậy, bắt đầu",
+"s": "走",
+"t": "g",
+"d": "走 là đi: đứng dậy để đi. Sách cổ viết phần âm là 巳, nay viết 己.",
+"w": "起床",
+"wp": "qǐchuáng",
+"wm": "dậy",
+"x": "我六点起床。",
+"xv": "Tôi dậy lúc 6 giờ.",
+"f": "己",
+"l": 1,
+"ph": "己 kỷ",
+"r": {
+"走": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"纪": {
+"p": "jì",
+"h": "kỷ",
+"m": "kỷ, ghi chép",
+"s": "纟",
+"t": "g",
+"d": "Nghĩa gốc là đầu mối sợi tơ.",
+"w": "年纪",
+"wp": "niánjì",
+"wm": "tuổi tác",
+"x": "您多大年纪？",
+"xv": "Bác bao nhiêu tuổi ạ?",
+"f": "己",
+"l": 3,
+"ph": "己 kỷ"
+},
+"改": {
+"p": "gǎi",
+"h": "cải",
+"m": "sửa, đổi",
+"s": "攵",
+"t": "g",
+"d": "攵 chỉ hành động tác động vào: sửa.",
+"w": "改变",
+"wp": "gǎibiàn",
+"wm": "thay đổi",
+"x": "这个字错了，请改一下。",
+"xv": "Chữ này sai rồi, hãy sửa lại.",
+"f": "己",
+"l": 2,
+"ph": "己 kỷ",
+"r": {
+"攵": [
+3,
+4,
+5,
+6
+]
+}
+},
+"远": {
+"p": "yuǎn",
+"h": "viễn",
+"m": "xa",
+"s": "辶",
+"t": "s",
+"d": "辶 là đường đi: đường còn xa.",
+"w": "很远",
+"wp": "hěn yuǎn",
+"wm": "rất xa",
+"x": "我家离学校很远。",
+"xv": "Nhà tôi cách trường rất xa.",
+"f": "元",
+"l": 1,
+"ph": "元 nguyên",
+"r": {
+"辶": [
+4,
+5,
+6
+]
+}
+},
+"园": {
+"p": "yuán",
+"h": "viên",
+"m": "vườn",
+"s": "囗",
+"t": "s",
+"d": "囗 là hàng rào bao quanh khu vườn.",
+"w": "公园",
+"wp": "gōngyuán",
+"wm": "công viên",
+"x": "我们去公园走走吧。",
+"xv": "Chúng ta ra công viên đi dạo đi.",
+"f": "元",
+"l": 2,
+"ph": "元 nguyên",
+"r": {
+"囗": [
+0,
+1,
+6
+]
+}
+},
+"玩": {
+"p": "wán",
+"h": "ngoạn",
+"m": "chơi",
+"s": "王",
+"t": "g",
+"d": "王 bên trái là 玉 (ngọc): nghĩa gốc là ngắm nghía viên ngọc.",
+"w": "玩儿",
+"wp": "wánr",
+"wm": "chơi",
+"x": "孩子们在外面玩。",
+"xv": "Bọn trẻ đang chơi bên ngoài.",
+"f": "元",
+"l": 1,
+"ph": "元 nguyên",
+"r": {
+"王": [
+0,
+1,
+2,
+3
+]
+}
+},
+"完": {
+"p": "wán",
+"h": "hoàn",
+"m": "xong, trọn vẹn",
+"s": "宀",
+"t": "g",
+"d": "宀 là mái nhà. Mẹo: lợp xong mái là xong nhà.",
+"w": "做完",
+"wp": "zuòwán",
+"wm": "làm xong",
+"x": "作业做完了。",
+"xv": "Bài tập làm xong rồi.",
+"f": "元",
+"l": 2,
+"ph": "元 nguyên",
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"院": {
+"p": "yuàn",
+"h": "viện",
+"m": "sân, viện",
+"s": "阝",
+"t": "g",
+"d": "Phần âm là 完, mà 完 lại lấy âm từ 元.",
+"w": "医院",
+"wp": "yīyuàn",
+"wm": "bệnh viện",
+"x": "他在医院工作。",
+"xv": "Anh ấy làm việc ở bệnh viện.",
+"f": "元",
+"l": 1,
+"ph": "完 hoàn",
+"r": {
+"阝": [
+0,
+1
+]
+}
+},
+"饭": {
+"p": "fàn",
+"h": "phạn",
+"m": "cơm",
+"s": "饣",
+"t": "g",
+"d": "Cơm là đồ ăn.",
+"w": "吃饭",
+"wp": "chīfàn",
+"wm": "ăn cơm",
+"x": "我们一起吃饭吧。",
+"xv": "Chúng ta cùng ăn cơm đi.",
+"f": "反",
+"l": 1,
+"ph": "反 phản",
+"r": {
+"饣": [
+0,
+1,
+2
+]
+}
+},
+"板": {
+"p": "bǎn",
+"h": "bản",
+"m": "tấm ván",
+"s": "木",
+"t": "g",
+"d": "Tấm ván làm từ gỗ.",
+"w": "黑板",
+"wp": "hēibǎn",
+"wm": "bảng đen",
+"x": "老师在黑板上写字。",
+"xv": "Thầy viết chữ lên bảng đen.",
+"f": "反",
+"l": 2,
+"ph": "反 phản",
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"返": {
+"p": "fǎn",
+"h": "phản",
+"m": "quay về",
+"s": "辶",
+"t": "g",
+"d": "Đi đường ngược lại là quay về. 反 vừa gợi âm vừa gợi nghĩa.",
+"w": "返回",
+"wp": "fǎnhuí",
+"wm": "quay về",
+"x": "他明天返回北京。",
+"xv": "Mai anh ấy quay về Bắc Kinh.",
+"f": "反",
+"l": 5,
+"ph": "反 phản",
+"r": {
+"辶": [
+4,
+5,
+6
+]
+}
+},
+"版": {
+"p": "bǎn",
+"h": "bản",
+"m": "bản in",
+"s": "片",
+"t": "g",
+"d": "片 là mảnh gỗ mỏng: ván khắc để in.",
+"w": "出版",
+"wp": "chūbǎn",
+"wm": "xuất bản",
+"x": "这本书是新版。",
+"xv": "Cuốn sách này là bản mới.",
+"f": "反",
+"l": 5,
+"ph": "反 phản"
+},
+"作": {
+"p": "zuò",
+"h": "tác",
+"m": "làm",
+"s": "亻",
+"t": "g",
+"d": "Người thì làm việc.",
+"w": "工作",
+"wp": "gōngzuò",
+"wm": "công việc",
+"x": "你在哪儿工作？",
+"xv": "Bạn làm việc ở đâu?",
+"f": "乍",
+"l": 1,
+"ph": "乍 sạ",
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"昨": {
+"p": "zuó",
+"h": "tạc",
+"m": "hôm qua",
+"s": "日",
+"t": "g",
+"d": "日 chỉ ngày.",
+"w": "昨天",
+"wp": "zuótiān",
+"wm": "hôm qua",
+"x": "昨天下雨了。",
+"xv": "Hôm qua trời mưa.",
+"f": "乍",
+"l": 1,
+"ph": "乍 sạ",
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"怎": {
+"p": "zěn",
+"h": "chẩm",
+"m": "thế nào, sao",
+"s": "心",
+"t": "g",
+"d": "心 là lòng: trong lòng tự hỏi “sao thế?”.",
+"w": "怎么",
+"wp": "zěnme",
+"wm": "thế nào",
+"x": "这个字怎么写？",
+"xv": "Chữ này viết thế nào?",
+"f": "乍",
+"l": 1,
+"ph": "乍 sạ",
+"r": {
+"心": [
+5,
+6,
+7,
+8
+]
+}
+},
+"炸": {
+"p": "zhà",
+"h": "tạc",
+"m": "nổ",
+"s": "火",
+"t": "g",
+"d": "Nổ thì có lửa. Khi nghĩa là “chiên” thì đọc zhá.",
+"w": "爆炸",
+"wp": "bàozhà",
+"wm": "nổ",
+"x": "手机突然爆炸了。",
+"xv": "Điện thoại đột nhiên phát nổ.",
+"f": "乍",
+"l": 6,
+"ph": "乍 sạ",
+"r": {
+"火": [
+0,
+1,
+2,
+3
+]
+}
+},
+"哥": {
+"p": "gē",
+"h": "ca",
+"m": "anh trai",
+"s": "可",
+"t": "h",
+"d": "Hai chữ 可 chồng lên nhau. Nghĩa gốc là ca hát, sau mượn chỉ anh trai.",
+"w": "哥哥",
+"wp": "gēge",
+"wm": "anh trai",
+"x": "我哥哥比我高。",
+"xv": "Anh trai tôi cao hơn tôi.",
+"f": "可",
+"l": 1,
+"ph": "可 khả"
+},
+"歌": {
+"p": "gē",
+"h": "ca",
+"m": "bài hát",
+"s": "欠",
+"t": "g",
+"d": "欠 là người há miệng: há miệng hát. Phần âm là 哥.",
+"w": "唱歌",
+"wp": "chànggē",
+"wm": "hát",
+"x": "她喜欢唱歌。",
+"xv": "Cô ấy thích hát.",
+"f": "可",
+"l": 1,
+"ph": "哥 ca"
+},
+"河": {
+"p": "hé",
+"h": "hà",
+"m": "sông",
+"s": "氵",
+"t": "g",
+"d": "Sông có nước.",
+"w": "河边",
+"wp": "hébiān",
+"wm": "bờ sông",
+"x": "河里有很多鱼。",
+"xv": "Dưới sông có rất nhiều cá.",
+"f": "可",
+"l": 2,
+"ph": "可 khả",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"何": {
+"p": "hé",
+"h": "hà",
+"m": "nào, gì",
+"s": "亻",
+"t": "g",
+"d": "Nghĩa gốc là người vác đồ, sau mượn làm từ để hỏi.",
+"w": "任何",
+"wp": "rènhé",
+"wm": "bất kỳ",
+"x": "任何人都可以来。",
+"xv": "Bất kỳ ai cũng có thể đến.",
+"f": "可",
+"l": 3,
+"ph": "可 khả",
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"百": {
+"p": "bǎi",
+"h": "bách",
+"m": "một trăm",
+"s": "一",
+"t": "g",
+"d": "Một nét ngang 一 đặt trên 白.",
+"w": "一百",
+"wp": "yìbǎi",
+"wm": "một trăm",
+"x": "这本书一百块。",
+"xv": "Cuốn sách này một trăm tệ.",
+"f": "白",
+"l": 1,
+"ph": "白 bạch"
+},
+"怕": {
+"p": "pà",
+"h": "phạ",
+"m": "sợ",
+"s": "忄",
+"t": "g",
+"d": "Sợ là cảm xúc trong tim. Mẹo: sợ đến trắng bệch.",
+"w": "害怕",
+"wp": "hàipà",
+"wm": "sợ hãi",
+"x": "我不怕冷。",
+"xv": "Tôi không sợ lạnh.",
+"f": "白",
+"l": 2,
+"ph": "白 bạch",
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"拍": {
+"p": "pāi",
+"h": "phách",
+"m": "vỗ; chụp",
+"s": "扌",
+"t": "g",
+"d": "Vỗ bằng tay.",
+"w": "拍照",
+"wp": "pāizhào",
+"wm": "chụp ảnh",
+"x": "请帮我拍一张照片。",
+"xv": "Chụp giúp tôi một tấm ảnh.",
+"f": "白",
+"l": 3,
+"ph": "白 bạch",
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"迫": {
+"p": "pò",
+"h": "bách",
+"m": "ép, gấp",
+"s": "辶",
+"t": "g",
+"d": "辶 là đi tới: tiến sát lại mà ép.",
+"w": "迫切",
+"wp": "pòqiè",
+"wm": "cấp bách",
+"x": "没有人强迫你。",
+"xv": "Không ai ép bạn cả.",
+"f": "白",
+"l": 4,
+"ph": "白 bạch"
+},
+"校": {
+"p": "xiào",
+"h": "hiệu",
+"m": "trường",
+"s": "木",
+"t": "m",
+"d": "Trường làng dựng bằng gỗ 木, là nơi thầy trò giao 交 lưu.",
+"w": "学校",
+"wp": "xuéxiào",
+"wm": "trường học",
+"x": "学校在我家旁边。",
+"xv": "Trường ở cạnh nhà tôi.",
+"f": "交",
+"l": 1,
+"ph": "交 giao",
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"较": {
+"p": "jiào",
+"h": "giảo",
+"m": "so sánh",
+"s": "车",
+"t": "m",
+"d": "Hai chiếc xe 车 so xem xe nào nhanh hơn.",
+"w": "比较",
+"wp": "bǐjiào",
+"wm": "so sánh, khá",
+"x": "今天比较冷。",
+"xv": "Hôm nay khá lạnh.",
+"f": "交",
+"l": 3,
+"ph": "交 giao",
+"r": {
+"车": [
+0,
+1,
+2,
+3
+]
+}
+},
+"饺": {
+"p": "jiǎo",
+"h": "giảo",
+"m": "sủi cảo",
+"s": "饣",
+"t": "g",
+"d": "Sủi cảo là đồ ăn.",
+"w": "饺子",
+"wp": "jiǎozi",
+"wm": "sủi cảo",
+"x": "我会包饺子。",
+"xv": "Tôi biết gói sủi cảo.",
+"f": "交",
+"l": 2,
+"ph": "交 giao",
+"r": {
+"饣": [
+0,
+1,
+2
+]
+}
+},
+"效": {
+"p": "xiào",
+"h": "hiệu",
+"m": "hiệu quả",
+"s": "攵",
+"t": "g",
+"d": "攵 chỉ hành động: làm thì có hiệu quả.",
+"w": "效果",
+"wp": "xiàoguǒ",
+"wm": "hiệu quả",
+"x": "这个药很有效。",
+"xv": "Thuốc này rất hiệu quả.",
+"f": "交",
+"l": 3,
+"ph": "交 giao",
+"r": {
+"攵": [
+6,
+7,
+8,
+9
+]
+}
+},
+"课": {
+"p": "kè",
+"h": "khoá",
+"m": "bài học, tiết học",
+"s": "讠",
+"t": "g",
+"d": "Lên lớp thì thầy giảng bằng lời.",
+"w": "上课",
+"wp": "shàngkè",
+"wm": "lên lớp",
+"x": "我们九点上课。",
+"xv": "Chúng tôi vào học lúc 9 giờ.",
+"f": "果",
+"l": 1,
+"ph": "果 quả",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"棵": {
+"p": "kē",
+"h": "khoả",
+"m": "(lượng từ) cây",
+"s": "木",
+"t": "g",
+"d": "Đếm cây cối nên có 木.",
+"w": "一棵树",
+"wp": "yì kē shù",
+"wm": "một cái cây",
+"x": "门前有一棵树。",
+"xv": "Trước cửa có một cái cây.",
+"f": "果",
+"l": 4,
+"ph": "果 quả",
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"颗": {
+"p": "kē",
+"h": "khoả",
+"m": "(lượng từ) hạt, viên",
+"s": "页",
+"t": "g",
+"d": "页 là cái đầu: vật tròn nhỏ như cái đầu.",
+"w": "一颗星",
+"wp": "yì kē xīng",
+"wm": "một ngôi sao",
+"x": "天上有一颗星星。",
+"xv": "Trên trời có một ngôi sao.",
+"f": "果",
+"l": 5,
+"ph": "果 quả",
+"r": {
+"页": [
+8,
+9,
+10,
+11,
+12,
+13
+]
+}
+},
+"姓": {
+"p": "xìng",
+"h": "tính",
+"m": "họ",
+"s": "女",
+"t": "g",
+"d": "Người do mẹ 女 sinh 生 ra thì có họ. 生 vừa gợi âm vừa gợi nghĩa.",
+"w": "姓名",
+"wp": "xìngmíng",
+"wm": "họ tên",
+"x": "您贵姓？",
+"xv": "Xin hỏi quý danh?",
+"f": "生",
+"l": 2,
+"ph": "生 sinh",
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"星": {
+"p": "xīng",
+"h": "tinh",
+"m": "ngôi sao",
+"s": "日",
+"t": "g",
+"d": "日 ở đây là vật sáng trên trời.",
+"w": "星期",
+"wp": "xīngqī",
+"wm": "tuần",
+"x": "今天星期三。",
+"xv": "Hôm nay là thứ Tư.",
+"f": "生",
+"l": 1,
+"ph": "生 sinh",
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"性": {
+"p": "xìng",
+"h": "tính",
+"m": "tính chất, tính cách",
+"s": "忄",
+"t": "g",
+"d": "Tính là cái lòng 忄 sinh 生 ra đã có.",
+"w": "性格",
+"wp": "xìnggé",
+"wm": "tính cách",
+"x": "他的性格很好。",
+"xv": "Tính anh ấy rất tốt.",
+"f": "生",
+"l": 3,
+"ph": "生 sinh",
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"胜": {
+"p": "shèng",
+"h": "thắng",
+"m": "thắng",
+"s": "月",
+"t": "s",
+"d": "Giản thể của 勝, dùng 生 để ghi âm.",
+"w": "胜利",
+"wp": "shènglì",
+"wm": "thắng lợi",
+"x": "我们胜利了！",
+"xv": "Chúng ta thắng rồi!",
+"f": "生",
+"l": 3,
+"ph": "生 sinh"
+},
+"住": {
+"p": "zhù",
+"h": "trú",
+"m": "ở",
+"s": "亻",
+"t": "g",
+"d": "Có người thì mới là chỗ ở.",
+"w": "住在",
+"wp": "zhù zài",
+"wm": "ở tại",
+"x": "你住在哪儿？",
+"xv": "Bạn sống ở đâu?",
+"f": "主",
+"l": 1,
+"ph": "主 chủ",
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"注": {
+"p": "zhù",
+"h": "chú",
+"m": "rót; chú ý",
+"s": "氵",
+"t": "g",
+"d": "Nghĩa gốc là rót nước; “chú ý” là rót tâm trí vào.",
+"w": "注意",
+"wp": "zhùyì",
+"wm": "chú ý",
+"x": "过马路要注意车。",
+"xv": "Qua đường phải để ý xe.",
+"f": "主",
+"l": 3,
+"ph": "主 chủ"
+},
+"柱": {
+"p": "zhù",
+"h": "trụ",
+"m": "cột",
+"s": "木",
+"t": "g",
+"d": "Cột nhà bằng gỗ.",
+"w": "柱子",
+"wp": "zhùzi",
+"wm": "cây cột",
+"x": "房子里有四根柱子。",
+"xv": "Trong nhà có bốn cây cột.",
+"f": "主",
+"l": 6,
+"ph": "主 chủ"
+},
+"往": {
+"p": "wǎng",
+"h": "vãng",
+"m": "đi về phía",
+"s": "彳",
+"t": "x",
+"d": "彳 là bước đi. Phần phải trông như 主 nhưng gốc là một chữ khác, có âm gần 王 (wáng), nên đọc wǎng.",
+"w": "往前",
+"wp": "wǎng qián",
+"wm": "về phía trước",
+"x": "往前走就到了。",
+"xv": "Đi về phía trước là tới.",
+"f": "主",
+"l": 2,
+"ph": "",
+"r": {
+"彳": [
+0,
+1,
+2
+]
+}
+},
+"级": {
+"p": "jí",
+"h": "cấp",
+"m": "cấp, bậc",
+"s": "纟",
+"t": "g",
+"d": "Nghĩa gốc là thứ bậc của sợi tơ.",
+"w": "年级",
+"wp": "niánjí",
+"wm": "khối lớp",
+"x": "我弟弟上三年级。",
+"xv": "Em trai tôi học lớp ba.",
+"f": "及",
+"l": 2,
+"ph": "及 cập",
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"极": {
+"p": "jí",
+"h": "cực",
+"m": "cực, tột cùng",
+"s": "木",
+"t": "s",
+"d": "Giản thể của 極. 木 vì nghĩa gốc là cây đòn nóc, chỗ cao nhất của nhà.",
+"w": "好极了",
+"wp": "hǎo jí le",
+"wm": "tuyệt quá",
+"x": "这个菜好吃极了！",
+"xv": "Món này ngon tuyệt!",
+"f": "及",
+"l": 3,
+"ph": "及 cập"
+},
+"吸": {
+"p": "xī",
+"h": "hấp",
+"m": "hít, hút",
+"s": "口",
+"t": "g",
+"d": "Hít vào bằng miệng.",
+"w": "呼吸",
+"wp": "hūxī",
+"wm": "hít thở",
+"x": "这里不能吸烟。",
+"xv": "Ở đây không được hút thuốc.",
+"f": "及",
+"l": 4,
+"ph": "及 cập",
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"客": {
+"p": "kè",
+"h": "khách",
+"m": "khách",
+"s": "宀",
+"t": "g",
+"d": "Khách đến dưới mái nhà.",
+"w": "客人",
+"wp": "kèrén",
+"wm": "khách",
+"x": "家里来了三个客人。",
+"xv": "Nhà có ba vị khách tới.",
+"f": "各",
+"l": 1,
+"ph": "各 các",
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"路": {
+"p": "lù",
+"h": "lộ",
+"m": "đường",
+"s": "足",
+"t": "g",
+"d": "Đường để chân đi.",
+"w": "走路",
+"wp": "zǒulù",
+"wm": "đi bộ",
+"x": "这条路很长。",
+"xv": "Con đường này rất dài.",
+"f": "各",
+"l": 1,
+"ph": "各 các",
+"r": {
+"足": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"格": {
+"p": "gé",
+"h": "cách",
+"m": "ô, khuôn",
+"s": "木",
+"t": "g",
+"d": "Mẹo: khung gỗ 木 chia thành từng ô.",
+"w": "价格",
+"wp": "jiàgé",
+"wm": "giá cả",
+"x": "这个价格太贵了。",
+"xv": "Giá này đắt quá.",
+"f": "各",
+"l": 3,
+"ph": "各 các",
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"络": {
+"p": "luò",
+"h": "lạc",
+"m": "mạng, nối",
+"s": "纟",
+"t": "g",
+"d": "Sợi dây đan thành mạng.",
+"w": "网络",
+"wp": "wǎngluò",
+"wm": "mạng",
+"x": "今天网络不好。",
+"xv": "Hôm nay mạng kém.",
+"f": "各",
+"l": 4,
+"ph": "各 các"
+},
+"孩": {
+"p": "hái",
+"h": "hài",
+"m": "trẻ con",
+"s": "子",
+"t": "g",
+"d": "子 là đứa con.",
+"w": "孩子",
+"wp": "háizi",
+"wm": "trẻ con",
+"x": "这个孩子很可爱。",
+"xv": "Đứa bé này rất đáng yêu.",
+"f": "亥",
+"l": 1,
+"ph": "亥 hợi",
+"r": {
+"子": [
+0,
+1,
+2
+]
+}
+},
+"该": {
+"p": "gāi",
+"h": "cai",
+"m": "nên, phải",
+"s": "讠",
+"t": "m",
+"d": "Lời nói 讠 nhắc bạn việc nên làm.",
+"w": "应该",
+"wp": "yīnggāi",
+"wm": "nên",
+"x": "你应该早点儿睡。",
+"xv": "Bạn nên ngủ sớm hơn.",
+"f": "亥",
+"l": 2,
+"ph": "亥 hợi"
+},
+"刻": {
+"p": "kè",
+"h": "khắc",
+"m": "khắc; 15 phút",
+"s": "刂",
+"t": "g",
+"d": "刂 là con dao: dùng dao khắc.",
+"w": "一刻",
+"wp": "yí kè",
+"wm": "15 phút",
+"x": "现在三点一刻。",
+"xv": "Bây giờ là 3 giờ 15.",
+"f": "亥",
+"l": 2,
+"ph": "亥 hợi",
+"r": {
+"刂": [
+6,
+7
+]
+}
+},
+"咳": {
+"p": "ké",
+"h": "khái",
+"m": "ho",
+"s": "口",
+"t": "g",
+"d": "Ho ra từ miệng.",
+"w": "咳嗽",
+"wp": "késou",
+"wm": "ho",
+"x": "他咳嗽了三天。",
+"xv": "Anh ấy ho ba ngày rồi.",
+"f": "亥",
+"l": 5,
+"ph": "亥 hợi"
+},
+"快": {
+"p": "kuài",
+"h": "khoái",
+"m": "nhanh; vui",
+"s": "忄",
+"t": "g",
+"d": "Nghĩa gốc là vui, nên có trái tim.",
+"w": "快乐",
+"wp": "kuàilè",
+"wm": "vui vẻ",
+"x": "他跑得很快。",
+"xv": "Anh ấy chạy rất nhanh.",
+"f": "夬",
+"l": 1,
+"ph": "夬 quái",
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"块": {
+"p": "kuài",
+"h": "khối",
+"m": "cục, miếng; tệ",
+"s": "土",
+"t": "s",
+"d": "Cục đất. Giản thể của 塊.",
+"w": "一块",
+"wp": "yí kuài",
+"wm": "một tệ, một miếng",
+"x": "苹果五块钱一斤。",
+"xv": "Táo năm tệ một cân.",
+"f": "夬",
+"l": 1,
+"ph": "夬 quái",
+"r": {
+"土": [
+0,
+1,
+2
+]
+}
+},
+"决": {
+"p": "jué",
+"h": "quyết",
+"m": "quyết định",
+"s": "冫",
+"t": "g",
+"d": "Bản xưa viết với nước 氵: khơi dòng, phá đê; rồi thành “quyết”.",
+"w": "决定",
+"wp": "juédìng",
+"wm": "quyết định",
+"x": "我决定学中文。",
+"xv": "Tôi quyết định học tiếng Trung.",
+"f": "夬",
+"l": 3,
+"ph": "夬 quái",
+"r": {
+"冫": [
+0,
+1
+]
+}
+},
+"缺": {
+"p": "quē",
+"h": "khuyết",
+"m": "thiếu",
+"s": "缶",
+"t": "g",
+"d": "缶 là cái vò sành: vò bị mẻ là thiếu.",
+"w": "缺少",
+"wp": "quēshǎo",
+"wm": "thiếu",
+"x": "我们还缺一个人。",
+"xv": "Chúng ta còn thiếu một người.",
+"f": "夬",
+"l": 3,
+"ph": "夬 quái"
+},
+"钟": {
+"p": "zhōng",
+"h": "chung",
+"m": "chuông, đồng hồ",
+"s": "钅",
+"t": "s",
+"d": "Chuông đúc bằng kim loại.",
+"w": "分钟",
+"wp": "fēnzhōng",
+"wm": "phút",
+"x": "等我五分钟。",
+"xv": "Đợi tôi năm phút.",
+"f": "中",
+"l": 2,
+"ph": "中 trung",
+"r": {
+"钅": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"种": {
+"p": "zhǒng",
+"h": "chủng",
+"m": "loại; hạt giống",
+"s": "禾",
+"t": "s",
+"d": "禾 là cây lúa: hạt giống. Khi nghĩa là “trồng” thì đọc zhòng.",
+"w": "一种",
+"wp": "yì zhǒng",
+"wm": "một loại",
+"x": "这种水果很甜。",
+"xv": "Loại trái cây này rất ngọt.",
+"f": "中",
+"l": 3,
+"ph": "中 trung",
+"r": {
+"禾": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"冲": {
+"p": "chōng",
+"h": "xung",
+"m": "xông tới; xối",
+"s": "冫",
+"t": "s",
+"d": "Mẹo: hai giọt nước 冫 xối thẳng vào giữa 中.",
+"w": "冲洗",
+"wp": "chōngxǐ",
+"wm": "xối rửa",
+"x": "用水冲一下手。",
+"xv": "Lấy nước xối tay một chút.",
+"f": "中",
+"l": 4,
+"ph": "中 trung"
+},
+"冷": {
+"p": "lěng",
+"h": "lãnh",
+"m": "lạnh",
+"s": "冫",
+"t": "g",
+"d": "冫 là băng.",
+"w": "很冷",
+"wp": "hěn lěng",
+"wm": "rất lạnh",
+"x": "冬天很冷。",
+"xv": "Mùa đông rất lạnh.",
+"f": "令",
+"l": 1,
+"ph": "令 lệnh",
+"r": {
+"冫": [
+0,
+1
+]
+}
+},
+"零": {
+"p": "líng",
+"h": "linh",
+"m": "số không",
+"s": "雨",
+"t": "g",
+"d": "Nghĩa gốc là mưa rơi lác đác, nên có 雨.",
+"w": "零下",
+"wp": "língxià",
+"wm": "dưới 0 độ",
+"x": "今天零下五度。",
+"xv": "Hôm nay âm năm độ.",
+"f": "令",
+"l": 1,
+"ph": "令 lệnh",
+"r": {
+"雨": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+]
+}
+},
+"领": {
+"p": "lǐng",
+"h": "lãnh",
+"m": "dẫn; cổ áo",
+"s": "页",
+"t": "g",
+"d": "页 là đầu; nghĩa gốc là cổ.",
+"w": "领导",
+"wp": "lǐngdǎo",
+"wm": "lãnh đạo",
+"x": "他领我们去教室。",
+"xv": "Anh ấy dẫn chúng tôi đến lớp.",
+"f": "令",
+"l": 3,
+"ph": "令 lệnh",
+"r": {
+"页": [
+5,
+6,
+7,
+8,
+9,
+10
+]
+}
+},
+"龄": {
+"p": "líng",
+"h": "linh",
+"m": "tuổi",
+"s": "齿",
+"t": "g",
+"d": "齿 là răng: xem răng đoán tuổi.",
+"w": "年龄",
+"wp": "niánlíng",
+"wm": "tuổi",
+"x": "请写上你的年龄。",
+"xv": "Hãy ghi tuổi của bạn.",
+"f": "令",
+"l": 5,
+"ph": "令 lệnh"
+},
+"空": {
+"p": "kōng",
+"h": "không",
+"m": "trống, rỗng",
+"s": "穴",
+"t": "g",
+"d": "穴 là cái hang: hang thì rỗng.",
+"w": "空气",
+"wp": "kōngqì",
+"wm": "không khí",
+"x": "这里的空气很好。",
+"xv": "Không khí ở đây rất trong lành.",
+"f": "工",
+"l": 2,
+"ph": "工 công",
+"r": {
+"穴": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"红": {
+"p": "hóng",
+"h": "hồng",
+"m": "đỏ",
+"s": "纟",
+"t": "g",
+"d": "Sợi tơ nhuộm đỏ.",
+"w": "红色",
+"wp": "hóngsè",
+"wm": "màu đỏ",
+"x": "她穿红色的衣服。",
+"xv": "Cô ấy mặc đồ màu đỏ.",
+"f": "工",
+"l": 2,
+"ph": "工 công",
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"功": {
+"p": "gōng",
+"h": "công",
+"m": "công sức",
+"s": "力",
+"t": "g",
+"d": "Bỏ sức 力 ra thì có công.",
+"w": "成功",
+"wp": "chénggōng",
+"wm": "thành công",
+"x": "祝你成功！",
+"xv": "Chúc bạn thành công!",
+"f": "工",
+"l": 3,
+"ph": "工 công",
+"r": {
+"力": [
+3,
+4
+]
+}
+},
+"江": {
+"p": "jiāng",
+"h": "giang",
+"m": "sông lớn",
+"s": "氵",
+"t": "g",
+"d": "Sông có nước. Âm xưa gần 工, Hán Việt “giang” còn giữ “-ang”.",
+"w": "长江",
+"wp": "Chángjiāng",
+"wm": "Trường Giang",
+"x": "长江很长。",
+"xv": "Trường Giang rất dài.",
+"f": "工",
+"l": 4,
+"ph": "工 công",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"诗": {
+"p": "shī",
+"h": "thi",
+"m": "thơ",
+"s": "讠",
+"t": "g",
+"d": "Thơ là lời.",
+"w": "诗人",
+"wp": "shīrén",
+"wm": "nhà thơ",
+"x": "我会背这首诗。",
+"xv": "Tôi thuộc bài thơ này.",
+"f": "寺",
+"l": 4,
+"ph": "寺 tự",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"持": {
+"p": "chí",
+"h": "trì",
+"m": "cầm, giữ",
+"s": "扌",
+"t": "g",
+"d": "Cầm giữ bằng tay.",
+"w": "坚持",
+"wp": "jiānchí",
+"wm": "kiên trì",
+"x": "学中文要坚持。",
+"xv": "Học tiếng Trung phải kiên trì.",
+"f": "寺",
+"l": 3,
+"ph": "寺 tự",
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"待": {
+"p": "dài",
+"h": "đãi",
+"m": "đợi; đối đãi",
+"s": "彳",
+"t": "g",
+"d": "彳 là bước đi: đứng đợi bên đường.",
+"w": "等待",
+"wp": "děngdài",
+"wm": "chờ đợi",
+"x": "他在等待你的电话。",
+"xv": "Anh ấy đang chờ điện thoại của bạn.",
+"f": "寺",
+"l": 3,
+"ph": "寺 tự",
+"r": {
+"彳": [
+0,
+1,
+2
+]
+}
+},
+"特": {
+"p": "tè",
+"h": "đặc",
+"m": "đặc biệt",
+"s": "牛",
+"t": "g",
+"d": "牛 là bò: nghĩa gốc là con bò đực, con vật nổi bật.",
+"w": "特别",
+"wp": "tèbié",
+"wm": "đặc biệt",
+"x": "今天特别热。",
+"xv": "Hôm nay đặc biệt nóng.",
+"f": "寺",
+"l": 2,
+"ph": "寺 tự"
+},
+"等": {
+"p": "děng",
+"h": "đẳng",
+"m": "đợi; bằng nhau",
+"s": "⺮",
+"t": "g",
+"d": "Nghĩa gốc là xếp các thẻ tre cho bằng nhau, từ đó thành “hạng, bằng”. Âm nay đã xa 寺, chỉ còn Hán Việt tự / đẳng.",
+"w": "等一下",
+"wp": "děng yíxià",
+"wm": "đợi chút",
+"x": "请等一下。",
+"xv": "Xin đợi một chút.",
+"f": "寺",
+"l": 1,
+"ph": "寺 tự",
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"值": {
+"p": "zhí",
+"h": "trị",
+"m": "giá trị, đáng",
+"s": "亻",
+"t": "m",
+"d": "Người 亻 ngay thẳng 直 thì có giá trị.",
+"w": "值得",
+"wp": "zhídé",
+"wm": "đáng",
+"x": "这本书值得看。",
+"xv": "Cuốn sách này đáng đọc.",
+"f": "直",
+"l": 3,
+"ph": "直 trực"
+},
+"植": {
+"p": "zhí",
+"h": "thực",
+"m": "trồng",
+"s": "木",
+"t": "g",
+"d": "Trồng cây: dựng cây cho thẳng.",
+"w": "植物",
+"wp": "zhíwù",
+"wm": "thực vật",
+"x": "这种植物不开花。",
+"xv": "Loại thực vật này không nở hoa.",
+"f": "直",
+"l": 4,
+"ph": "直 trực",
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"置": {
+"p": "zhì",
+"h": "trí",
+"m": "đặt, bố trí",
+"s": "罒",
+"t": "g",
+"d": "罒 là tấm lưới. Mẹo: giăng lưới thì phải đặt cho thẳng.",
+"w": "位置",
+"wp": "wèizhì",
+"wm": "vị trí",
+"x": "请告诉我你的位置。",
+"xv": "Cho tôi biết vị trí của bạn.",
+"f": "直",
+"l": 4,
+"ph": "直 trực"
+},
+"脸": {
+"p": "liǎn",
+"h": "kiểm",
+"m": "mặt",
+"s": "月",
+"t": "g",
+"d": "月 bên trái thường là 肉 (thịt): bộ phận cơ thể.",
+"w": "洗脸",
+"wp": "xǐ liǎn",
+"wm": "rửa mặt",
+"x": "他的脸红了。",
+"xv": "Mặt anh ấy đỏ lên.",
+"f": "佥",
+"l": 2,
+"ph": "佥 thiêm",
+"r": {
+"月": [
+0,
+1,
+2,
+3
+]
+}
+},
+"检": {
+"p": "jiǎn",
+"h": "kiểm",
+"m": "kiểm tra",
+"s": "木",
+"t": "m",
+"d": "xem kỹ từng khúc gỗ 木.",
+"w": "检查",
+"wp": "jiǎnchá",
+"wm": "kiểm tra",
+"x": "医生给我检查身体。",
+"xv": "Bác sĩ kiểm tra sức khoẻ cho tôi.",
+"f": "佥",
+"l": 2,
+"ph": "佥 thiêm"
+},
+"险": {
+"p": "xiǎn",
+"h": "hiểm",
+"m": "nguy hiểm",
+"s": "阝",
+"t": "g",
+"d": "阝 bên trái là gò núi: chỗ hiểm trở.",
+"w": "危险",
+"wp": "wēixiǎn",
+"wm": "nguy hiểm",
+"x": "这里很危险！",
+"xv": "Ở đây rất nguy hiểm!",
+"f": "佥",
+"l": 3,
+"ph": "佥 thiêm",
+"r": {
+"阝": [
+0,
+1
+]
+}
+},
+"验": {
+"p": "yàn",
+"h": "nghiệm",
+"m": "thử, kiểm nghiệm",
+"s": "马",
+"t": "m",
+"d": "thử ngựa 马 trước khi mua.",
+"w": "经验",
+"wp": "jīngyàn",
+"wm": "kinh nghiệm",
+"x": "他很有经验。",
+"xv": "Anh ấy rất có kinh nghiệm.",
+"f": "佥",
+"l": 3,
+"ph": "佥 thiêm",
+"r": {
+"马": [
+0,
+1,
+2
+]
+}
+},
+"故": {
+"p": "gù",
+"h": "cố",
+"m": "cũ; nguyên do",
+"s": "攵",
+"t": "g",
+"d": "Việc đã làm từ xưa 古. 古 vừa gợi âm vừa gợi nghĩa.",
+"w": "故事",
+"wp": "gùshi",
+"wm": "câu chuyện",
+"x": "奶奶给我讲故事。",
+"xv": "Bà kể chuyện cho tôi.",
+"f": "古",
+"l": 2,
+"ph": "古 cổ",
+"r": {
+"攵": [
+5,
+6,
+7,
+8
+]
+}
+},
+"姑": {
+"p": "gū",
+"h": "cô",
+"m": "cô (chị/em của bố)",
+"s": "女",
+"t": "g",
+"d": "Cô là phụ nữ.",
+"w": "姑娘",
+"wp": "gūniang",
+"wm": "cô gái",
+"x": "那个姑娘很漂亮。",
+"xv": "Cô gái kia rất xinh.",
+"f": "古",
+"l": 3,
+"ph": "古 cổ",
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"苦": {
+"p": "kǔ",
+"h": "khổ",
+"m": "đắng; khổ",
+"s": "艹",
+"t": "g",
+"d": "Nghĩa gốc là một loại cỏ đắng.",
+"w": "辛苦",
+"wp": "xīnkǔ",
+"wm": "vất vả",
+"x": "这个药很苦。",
+"xv": "Thuốc này rất đắng.",
+"f": "古",
+"l": 3,
+"ph": "古 cổ",
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"湖": {
+"p": "hú",
+"h": "hồ",
+"m": "hồ",
+"s": "氵",
+"t": "g",
+"d": "Hồ có nước. Phần âm là 胡, mà 胡 lại lấy âm từ 古.",
+"w": "湖边",
+"wp": "húbiān",
+"wm": "bờ hồ",
+"x": "湖里的水很清。",
+"xv": "Nước trong hồ rất trong.",
+"f": "古",
+"l": 2,
+"ph": "胡 hồ",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"景": {
+"p": "jǐng",
+"h": "cảnh",
+"m": "cảnh",
+"s": "日",
+"t": "g",
+"d": "Nghĩa gốc là ánh sáng mặt trời; có sáng mới thấy cảnh.",
+"w": "风景",
+"wp": "fēngjǐng",
+"wm": "phong cảnh",
+"x": "这里的风景很美。",
+"xv": "Phong cảnh ở đây rất đẹp.",
+"f": "京",
+"l": 3,
+"ph": "京 kinh",
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"影": {
+"p": "yǐng",
+"h": "ảnh",
+"m": "bóng, hình",
+"s": "彡",
+"t": "g",
+"d": "彡 là vệt bóng, vệt hoa văn. Phần âm là 景.",
+"w": "电影",
+"wp": "diànyǐng",
+"wm": "phim",
+"x": "我们去看电影吧。",
+"xv": "Chúng ta đi xem phim đi.",
+"f": "京",
+"l": 1,
+"ph": "景 cảnh"
+},
+"凉": {
+"p": "liáng",
+"h": "lương",
+"m": "mát",
+"s": "冫",
+"t": "g",
+"d": "冫 là băng: mát lạnh.",
+"w": "凉快",
+"wp": "liángkuai",
+"wm": "mát mẻ",
+"x": "晚上很凉快。",
+"xv": "Buổi tối rất mát mẻ.",
+"f": "京",
+"l": 2,
+"ph": "京 kinh",
+"r": {
+"冫": [
+0,
+1
+]
+}
+},
+"惊": {
+"p": "jīng",
+"h": "kinh",
+"m": "kinh ngạc, giật mình",
+"s": "忄",
+"t": "s",
+"d": "Giật mình là ở trong tim. Phồn thể 驚 có con ngựa hoảng sợ.",
+"w": "吃惊",
+"wp": "chījīng",
+"wm": "giật mình",
+"x": "我很吃惊。",
+"xv": "Tôi rất kinh ngạc.",
+"f": "京",
+"l": 4,
+"ph": "京 kinh",
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"遍": {
+"p": "biàn",
+"h": "biến",
+"m": "khắp; lần",
+"s": "辶",
+"t": "g",
+"d": "Đi khắp mọi đường.",
+"w": "一遍",
+"wp": "yí biàn",
+"wm": "một lượt",
+"x": "请再说一遍。",
+"xv": "Xin nói lại một lần nữa.",
+"f": "扁",
+"l": 2,
+"ph": "扁 biển",
+"r": {
+"辶": [
+9,
+10,
+11
+]
+}
+},
+"篇": {
+"p": "piān",
+"h": "thiên",
+"m": "bài (văn)",
+"s": "⺮",
+"t": "g",
+"d": "Thời xưa viết văn trên thẻ tre.",
+"w": "一篇",
+"wp": "yì piān",
+"wm": "một bài",
+"x": "我读了一篇文章。",
+"xv": "Tôi đã đọc một bài văn.",
+"f": "扁",
+"l": 2,
+"ph": "扁 biển",
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"编": {
+"p": "biān",
+"h": "biên",
+"m": "đan; biên soạn",
+"s": "纟",
+"t": "g",
+"d": "Dùng dây kết các thẻ tre thành sách.",
+"w": "编辑",
+"wp": "biānjí",
+"wm": "biên tập",
+"x": "这个故事是他编的。",
+"xv": "Câu chuyện này do anh ấy soạn ra.",
+"f": "扁",
+"l": 4,
+"ph": "扁 biển",
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"骗": {
+"p": "piàn",
+"h": "phiến",
+"m": "lừa",
+"s": "马",
+"t": "m",
+"d": "bị lừa mua con ngựa 马 dẹt lép 扁.",
+"w": "骗人",
+"wp": "piàn rén",
+"wm": "lừa người",
+"x": "别骗我！",
+"xv": "Đừng lừa tôi!",
+"f": "扁",
+"l": 5,
+"ph": "扁 biển",
+"r": {
+"马": [
+0,
+1,
+2
+]
+}
+},
+"绍": {
+"p": "shào",
+"h": "thiệu",
+"m": "nối tiếp; giới thiệu",
+"s": "纟",
+"t": "g",
+"d": "Nghĩa gốc là nối tiếp, như nối sợi dây.",
+"w": "介绍",
+"wp": "jièshào",
+"wm": "giới thiệu",
+"x": "我介绍一下我的朋友。",
+"xv": "Tôi xin giới thiệu bạn tôi.",
+"f": "召",
+"l": 1,
+"ph": "召 triệu",
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"照": {
+"p": "zhào",
+"h": "chiếu",
+"m": "chiếu, chụp",
+"s": "灬",
+"t": "g",
+"d": "灬 là lửa: lửa chiếu sáng. Phần âm là 昭, lấy âm từ 召.",
+"w": "照片",
+"wp": "zhàopiàn",
+"wm": "ảnh",
+"x": "这是我的照片。",
+"xv": "Đây là ảnh của tôi.",
+"f": "召",
+"l": 2,
+"ph": "昭 chiêu",
+"r": {
+"灬": [
+9,
+10,
+11,
+12
+]
+}
+},
+"超": {
+"p": "chāo",
+"h": "siêu",
+"m": "vượt",
+"s": "走",
+"t": "g",
+"d": "走 là đi: đi vượt lên.",
+"w": "超市",
+"wp": "chāoshì",
+"wm": "siêu thị",
+"x": "我去超市买东西。",
+"xv": "Tôi đi siêu thị mua đồ.",
+"f": "召",
+"l": 2,
+"ph": "召 triệu",
+"r": {
+"走": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"招": {
+"p": "zhāo",
+"h": "chiêu",
+"m": "vẫy; tuyển",
+"s": "扌",
+"t": "g",
+"d": "Vẫy gọi bằng tay. 召 vừa gợi âm vừa gợi nghĩa.",
+"w": "招呼",
+"wp": "zhāohu",
+"wm": "chào hỏi",
+"x": "他向我招手。",
+"xv": "Anh ấy vẫy tay với tôi.",
+"f": "召",
+"l": 4,
+"ph": "召 triệu",
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"常": {
+"p": "cháng",
+"h": "thường",
+"m": "thường",
+"s": "巾",
+"t": "g",
+"d": "巾 là vải: nghĩa gốc là cái váy, thứ mặc thường ngày.",
+"w": "非常",
+"wp": "fēicháng",
+"wm": "vô cùng",
+"x": "我常去那个饭店。",
+"xv": "Tôi thường đến quán đó.",
+"f": "尚",
+"l": 1,
+"ph": "尚 thượng"
+},
+"堂": {
+"p": "táng",
+"h": "đường",
+"m": "nhà lớn",
+"s": "土",
+"t": "g",
+"d": "Nhà lớn xây trên nền đất.",
+"w": "食堂",
+"wp": "shítáng",
+"wm": "nhà ăn",
+"x": "我们在食堂吃饭。",
+"xv": "Chúng tôi ăn ở nhà ăn.",
+"f": "尚",
+"l": 2,
+"ph": "尚 thượng",
+"r": {
+"土": [
+8,
+9,
+10
+]
+}
+},
+"躺": {
+"p": "tǎng",
+"h": "thảng",
+"m": "nằm",
+"s": "身",
+"t": "g",
+"d": "Nằm thì cả thân mình đặt xuống.",
+"w": "躺下",
+"wp": "tǎngxià",
+"wm": "nằm xuống",
+"x": "他躺在床上看书。",
+"xv": "Anh ấy nằm trên giường đọc sách.",
+"f": "尚",
+"l": 4,
+"ph": "尚 thượng"
+},
+"赏": {
+"p": "shǎng",
+"h": "thưởng",
+"m": "thưởng; thưởng thức",
+"s": "贝",
+"t": "g",
+"d": "贝 là vỏ sò, tiền thời xưa: thưởng tiền.",
+"w": "欣赏",
+"wp": "xīnshǎng",
+"wm": "thưởng thức",
+"x": "我很欣赏他。",
+"xv": "Tôi rất quý trọng anh ấy.",
+"f": "尚",
+"l": 4,
+"ph": "尚 thượng",
+"r": {
+"贝": [
+8,
+9,
+10,
+11
+]
+}
+},
+"娘": {
+"p": "niáng",
+"h": "nương",
+"m": "mẹ; cô gái",
+"s": "女",
+"t": "g",
+"d": "Phụ nữ.",
+"w": "姑娘",
+"wp": "gūniang",
+"wm": "cô gái",
+"x": "新娘很漂亮。",
+"xv": "Cô dâu rất đẹp.",
+"f": "良",
+"l": 3,
+"ph": "良 lương"
+},
+"浪": {
+"p": "làng",
+"h": "lãng",
+"m": "sóng",
+"s": "氵",
+"t": "g",
+"d": "Sóng là nước.",
+"w": "浪费",
+"wp": "làngfèi",
+"wm": "lãng phí",
+"x": "别浪费时间。",
+"xv": "Đừng lãng phí thời gian.",
+"f": "良",
+"l": 3,
+"ph": "良 lương",
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"郎": {
+"p": "láng",
+"h": "lang",
+"m": "chàng trai",
+"s": "阝",
+"t": "g",
+"d": "阝 bên phải là 邑 (vùng đất): vốn là tên đất.",
+"w": "新郎",
+"wp": "xīnláng",
+"wm": "chú rể",
+"x": "新郎是我的同学。",
+"xv": "Chú rể là bạn học của tôi.",
+"f": "良",
+"l": 4,
+"ph": "良 lương",
+"r": {
+"阝": [
+6,
+7
+]
+}
+},
+"朗": {
+"p": "lǎng",
+"h": "lãng",
+"m": "sáng sủa",
+"s": "月",
+"t": "g",
+"d": "月 ở đây đúng là mặt trăng: trăng sáng.",
+"w": "朗读",
+"wp": "lǎngdú",
+"wm": "đọc to",
+"x": "请大声朗读。",
+"xv": "Hãy đọc to lên.",
+"f": "良",
+"l": 5,
+"ph": "良 lương"
+},
+"说": {
+"p": "shuō",
+"h": "thuyết",
+"m": "nói",
+"s": "讠",
+"t": "g",
+"d": "Nói bằng lời.",
+"w": "说话",
+"wp": "shuōhuà",
+"wm": "nói chuyện",
+"x": "他会说中文。",
+"xv": "Anh ấy biết nói tiếng Trung.",
+"f": "兑",
+"l": 1,
+"ph": "兑 đoái",
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"脱": {
+"p": "tuō",
+"h": "thoát",
+"m": "cởi; thoát",
+"s": "月",
+"t": "g",
+"d": "月 là thịt: nghĩa gốc là róc thịt, gầy đi, sau thành cởi ra.",
+"w": "脱鞋",
+"wp": "tuō xié",
+"wm": "cởi giày",
+"x": "进门请脱鞋。",
+"xv": "Vào nhà xin cởi giày.",
+"f": "兑",
+"l": 4,
+"ph": "兑 đoái",
+"r": {
+"月": [
+0,
+1,
+2,
+3
+]
+}
+},
+"阅": {
+"p": "yuè",
+"h": "duyệt",
+"m": "đọc, xem",
+"s": "门",
+"t": "g",
+"d": "Nghĩa gốc là kiểm đếm ngay trước cửa.",
+"w": "阅读",
+"wp": "yuèdú",
+"wm": "đọc",
+"x": "我喜欢阅读。",
+"xv": "Tôi thích đọc.",
+"f": "兑",
+"l": 4,
+"ph": "兑 đoái",
+"r": {
+"门": [
+0,
+1,
+2
+]
+}
+},
+"税": {
+"p": "shuì",
+"h": "thuế",
+"m": "thuế",
+"s": "禾",
+"t": "g",
+"d": "禾 là lúa: xưa nộp thuế bằng lúa.",
+"w": "税",
+"wp": "shuì",
+"wm": "thuế",
+"x": "每个人都要交税。",
+"xv": "Ai cũng phải nộp thuế.",
+"f": "兑",
+"l": 6,
+"ph": "兑 đoái",
+"r": {
+"禾": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"份": {
+"p": "fèn",
+"h": "phần",
+"m": "phần, suất",
+"s": "亻",
+"t": "m",
+"d": "mỗi người 亻 được chia 分 một phần.",
+"w": "一份",
+"wp": "yí fèn",
+"wm": "một suất",
+"x": "我要一份米饭。",
+"xv": "Cho tôi một suất cơm.",
+"f": "分",
+"l": 2,
+"ph": "分 phân"
+},
+"粉": {
+"p": "fěn",
+"h": "phấn",
+"m": "bột",
+"s": "米",
+"t": "g",
+"d": "Gạo chia nhỏ thành bột. 分 vừa gợi âm vừa gợi nghĩa.",
+"w": "粉色",
+"wp": "fěnsè",
+"wm": "màu hồng",
+"x": "她喜欢粉色。",
+"xv": "Cô ấy thích màu hồng.",
+"f": "分",
+"l": 6,
+"ph": "分 phân",
+"r": {
+"米": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"纷": {
+"p": "fēn",
+"h": "phân",
+"m": "rối, nhiều",
+"s": "纟",
+"t": "g",
+"d": "Sợi tơ rối.",
+"w": "纷纷",
+"wp": "fēnfēn",
+"wm": "lần lượt, tới tấp",
+"x": "大家纷纷举手。",
+"xv": "Mọi người lần lượt giơ tay.",
+"f": "分",
+"l": 4,
+"ph": "分 phân"
+},
+"盼": {
+"p": "pàn",
+"h": "phán",
+"m": "mong",
+"s": "目",
+"t": "g",
+"d": "Mắt trông mong.",
+"w": "盼望",
+"wp": "pànwàng",
+"wm": "mong đợi",
+"x": "我盼着放假。",
+"xv": "Tôi mong được nghỉ.",
+"f": "分",
+"l": 6,
+"ph": "分 phân",
+"r": {
+"目": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"你": {
+"p": "nǐ",
+"h": "nhĩ",
+"m": "bạn",
+"s": "亻",
+"t": "g",
+"d": "Chỉ người đối diện nên có bộ người.",
+"w": "你好",
+"wp": "nǐ hǎo",
+"wm": "xin chào",
+"x": "你叫什么？",
+"xv": "Bạn tên gì?",
+"ph": "尔 nhĩ",
+"l": 1,
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"他": {
+"p": "tā",
+"h": "tha",
+"m": "anh ấy",
+"s": "亻",
+"t": "g",
+"d": "Chỉ người nên có bộ người.",
+"w": "他们",
+"wp": "tāmen",
+"wm": "họ",
+"x": "他是我朋友。",
+"xv": "Anh ấy là bạn tôi.",
+"ph": "也 dã",
+"l": 1,
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"体": {
+"p": "tǐ",
+"h": "thể",
+"m": "cơ thể",
+"s": "亻",
+"t": "h",
+"d": "Người 亻 + gốc 本: cái gốc của người là thân thể.",
+"w": "身体",
+"wp": "shēntǐ",
+"wm": "cơ thể",
+"x": "他身体很好。",
+"xv": "Sức khoẻ anh ấy rất tốt.",
+"ph": "",
+"l": 1,
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"休": {
+"p": "xiū",
+"h": "hưu",
+"m": "nghỉ",
+"s": "亻",
+"t": "h",
+"d": "Người 亻 tựa vào cây 木 để nghỉ.",
+"w": "休息",
+"wp": "xiūxi",
+"wm": "nghỉ ngơi",
+"x": "今天我休息。",
+"xv": "Hôm nay tôi nghỉ.",
+"ph": "",
+"l": 1,
+"r": {
+"亻": [
+0,
+1
+]
+}
+},
+"吃": {
+"p": "chī",
+"h": "ngật",
+"m": "ăn",
+"s": "口",
+"t": "g",
+"d": "Ăn bằng miệng.",
+"w": "吃饭",
+"wp": "chīfàn",
+"wm": "ăn cơm",
+"x": "你想吃什么？",
+"xv": "Bạn muốn ăn gì?",
+"ph": "乞 khất",
+"l": 1,
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"喝": {
+"p": "hē",
+"h": "hát",
+"m": "uống",
+"s": "口",
+"t": "g",
+"d": "Uống bằng miệng. So với 渴 (khát): khát thì cần nước 氵, uống thì dùng miệng 口.",
+"w": "喝水",
+"wp": "hē shuǐ",
+"wm": "uống nước",
+"x": "我想喝水。",
+"xv": "Tôi muốn uống nước.",
+"ph": "曷 hạt",
+"l": 1,
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"唱": {
+"p": "chàng",
+"h": "xướng",
+"m": "hát",
+"s": "口",
+"t": "g",
+"d": "Hát bằng miệng.",
+"w": "唱歌",
+"wp": "chànggē",
+"wm": "hát",
+"x": "她唱得很好。",
+"xv": "Cô ấy hát rất hay.",
+"ph": "昌 xương",
+"l": 1,
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"叫": {
+"p": "jiào",
+"h": "khiếu",
+"m": "gọi, tên là",
+"s": "口",
+"t": "g",
+"d": "Gọi bằng miệng.",
+"w": "叫",
+"wp": "jiào",
+"wm": "gọi, tên là",
+"x": "我叫小明。",
+"xv": "Tôi tên là Tiểu Minh.",
+"ph": "丩 cưu",
+"l": 1,
+"r": {
+"口": [
+0,
+1,
+2
+]
+}
+},
+"好": {
+"p": "hǎo",
+"h": "hảo",
+"m": "tốt",
+"s": "女",
+"t": "h",
+"d": "Người phụ nữ 女 và đứa con 子: điều tốt đẹp.",
+"w": "很好",
+"wp": "hěn hǎo",
+"wm": "rất tốt",
+"x": "今天天气很好。",
+"xv": "Hôm nay thời tiết rất đẹp.",
+"ph": "",
+"l": 1,
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"她": {
+"p": "tā",
+"h": "tha",
+"m": "cô ấy",
+"s": "女",
+"t": "g",
+"d": "Chữ mới đặt đầu thế kỷ 20: đổi 亻 của 他 thành 女.",
+"w": "她们",
+"wp": "tāmen",
+"wm": "các cô ấy",
+"x": "她是我姐姐。",
+"xv": "Cô ấy là chị tôi.",
+"ph": "也 dã",
+"l": 1,
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"姐": {
+"p": "jiě",
+"h": "thư",
+"m": "chị",
+"s": "女",
+"t": "g",
+"d": "Chị là phụ nữ.",
+"w": "姐姐",
+"wp": "jiějie",
+"wm": "chị gái",
+"x": "我姐姐是老师。",
+"xv": "Chị tôi là giáo viên.",
+"ph": "且 thả",
+"l": 1,
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"妹": {
+"p": "mèi",
+"h": "muội",
+"m": "em gái",
+"s": "女",
+"t": "g",
+"d": "Em gái là phụ nữ.",
+"w": "妹妹",
+"wp": "mèimei",
+"wm": "em gái",
+"x": "妹妹今年六岁。",
+"xv": "Em gái năm nay sáu tuổi.",
+"ph": "未 vị",
+"l": 1,
+"r": {
+"女": [
+0,
+1,
+2
+]
+}
+},
+"洗": {
+"p": "xǐ",
+"h": "tẩy",
+"m": "rửa, giặt",
+"s": "氵",
+"t": "g",
+"d": "Rửa thì cần nước.",
+"w": "洗手",
+"wp": "xǐ shǒu",
+"wm": "rửa tay",
+"x": "吃饭前要洗手。",
+"xv": "Trước khi ăn phải rửa tay.",
+"ph": "先 tiên",
+"l": 1,
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"海": {
+"p": "hǎi",
+"h": "hải",
+"m": "biển",
+"s": "氵",
+"t": "g",
+"d": "Biển là nước.",
+"w": "大海",
+"wp": "dàhǎi",
+"wm": "biển cả",
+"x": "我想去看海。",
+"xv": "Tôi muốn đi ngắm biển.",
+"ph": "每 mỗi",
+"l": 2,
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"渴": {
+"p": "kě",
+"h": "khát",
+"m": "khát",
+"s": "氵",
+"t": "g",
+"d": "Khát thì cần nước. Đừng lẫn với 喝 (uống, dùng miệng 口).",
+"w": "口渴",
+"wp": "kǒukě",
+"wm": "khát nước",
+"x": "我很渴，想喝水。",
+"xv": "Tôi khát quá, muốn uống nước.",
+"ph": "曷 hạt",
+"l": 1,
+"r": {
+"氵": [
+0,
+1,
+2
+]
+}
+},
+"话": {
+"p": "huà",
+"h": "thoại",
+"m": "lời nói",
+"s": "讠",
+"t": "m",
+"d": "Lời 讠 ra từ cái lưỡi 舌. Đây là mẹo: phần phải vốn là một chữ khác gợi âm, sau viết lẫn thành 舌.",
+"w": "说话",
+"wp": "shuōhuà",
+"wm": "nói chuyện",
+"x": "他不爱说话。",
+"xv": "Anh ấy không thích nói chuyện.",
+"ph": "",
+"l": 1,
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"语": {
+"p": "yǔ",
+"h": "ngữ",
+"m": "ngôn ngữ",
+"s": "讠",
+"t": "g",
+"d": "Ngôn ngữ là lời nói.",
+"w": "汉语",
+"wp": "Hànyǔ",
+"wm": "tiếng Hán",
+"x": "我在学汉语。",
+"xv": "Tôi đang học tiếng Hán.",
+"ph": "吾 ngô",
+"l": 1,
+"r": {
+"讠": [
+0,
+1
+]
+}
+},
+"打": {
+"p": "dǎ",
+"h": "đả",
+"m": "đánh, chơi (bóng), gọi (điện)",
+"s": "扌",
+"t": "g",
+"d": "Đánh bằng tay.",
+"w": "打电话",
+"wp": "dǎ diànhuà",
+"wm": "gọi điện",
+"x": "我给你打电话。",
+"xv": "Tôi gọi điện cho bạn.",
+"ph": "丁 đinh",
+"l": 1,
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"找": {
+"p": "zhǎo",
+"h": "trảo",
+"m": "tìm",
+"s": "扌",
+"t": "m",
+"d": "Tay 扌 cầm giáo 戈 đi lùng tìm.",
+"w": "找到",
+"wp": "zhǎodào",
+"wm": "tìm thấy",
+"x": "你在找什么？",
+"xv": "Bạn đang tìm gì vậy?",
+"ph": "",
+"l": 1,
+"r": {
+"扌": [
+0,
+1,
+2
+]
+}
+},
+"忙": {
+"p": "máng",
+"h": "mang",
+"m": "bận",
+"s": "忄",
+"t": "g",
+"d": "Bận là lòng không yên.",
+"w": "很忙",
+"wp": "hěn máng",
+"wm": "rất bận",
+"x": "我今天很忙。",
+"xv": "Hôm nay tôi rất bận.",
+"ph": "亡 vong",
+"l": 1,
+"r": {
+"忄": [
+0,
+1,
+2
+]
+}
+},
+"想": {
+"p": "xiǎng",
+"h": "tưởng",
+"m": "nghĩ, muốn, nhớ",
+"s": "心",
+"t": "g",
+"d": "Nghĩ trong lòng.",
+"w": "想家",
+"wp": "xiǎng jiā",
+"wm": "nhớ nhà",
+"x": "我想学中文。",
+"xv": "Tôi muốn học tiếng Trung.",
+"ph": "相 tương",
+"l": 1,
+"r": {
+"心": [
+9,
+10,
+11,
+12
+]
+}
+},
+"您": {
+"p": "nín",
+"h": "nâm",
+"m": "ngài, bạn (kính trọng)",
+"s": "心",
+"t": "m",
+"d": "Đặt 你 (bạn) lên trên trái tim 心: gọi bạn với lòng kính trọng.",
+"w": "您好",
+"wp": "nín hǎo",
+"wm": "chào ngài",
+"x": "老师，您好！",
+"xv": "Em chào thầy ạ!",
+"ph": "你 nhĩ",
+"l": 1,
+"r": {
+"心": [
+7,
+8,
+9,
+10
+]
+}
+},
+"忘": {
+"p": "wàng",
+"h": "vong",
+"m": "quên",
+"s": "心",
+"t": "g",
+"d": "亡 là mất: mất khỏi lòng là quên.",
+"w": "忘记",
+"wp": "wàngjì",
+"wm": "quên",
+"x": "别忘了带书。",
+"xv": "Đừng quên mang sách.",
+"ph": "亡 vong",
+"l": 1,
+"r": {
+"心": [
+3,
+4,
+5,
+6
+]
+}
+},
+"意": {
+"p": "yì",
+"h": "ý",
+"m": "ý",
+"s": "心",
+"t": "h",
+"d": "音 (âm) trên 心 (lòng): tiếng của lòng là ý.",
+"w": "意思",
+"wp": "yìsi",
+"wm": "ý nghĩa",
+"x": "这是什么意思？",
+"xv": "Cái này nghĩa là gì?",
+"ph": "",
+"l": 2,
+"r": {
+"心": [
+9,
+10,
+11,
+12
+]
+}
+},
+"明": {
+"p": "míng",
+"h": "minh",
+"m": "sáng",
+"s": "日",
+"t": "h",
+"d": "Mặt trời 日 và mặt trăng 月 cùng chiếu thì sáng.",
+"w": "明天",
+"wp": "míngtiān",
+"wm": "ngày mai",
+"x": "明天见！",
+"xv": "Mai gặp nhé!",
+"ph": "",
+"l": 1,
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"时": {
+"p": "shí",
+"h": "thời",
+"m": "giờ, thời gian",
+"s": "日",
+"t": "s",
+"d": "Giản thể của 時, có phần âm là 寺 (tự). Giản thể chỉ còn 寸.",
+"w": "时候",
+"wp": "shíhou",
+"wm": "lúc, khi",
+"x": "你什么时候来？",
+"xv": "Khi nào bạn đến?",
+"ph": "",
+"l": 1,
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"晚": {
+"p": "wǎn",
+"h": "vãn",
+"m": "tối, muộn",
+"s": "日",
+"t": "g",
+"d": "Mặt trời đã lặn.",
+"w": "晚上",
+"wp": "wǎnshang",
+"wm": "buổi tối",
+"x": "他晚上不在家。",
+"xv": "Buổi tối anh ấy không ở nhà.",
+"ph": "免 miễn",
+"l": 1,
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"早": {
+"p": "zǎo",
+"h": "tảo",
+"m": "sớm",
+"s": "日",
+"t": "m",
+"d": "Mặt trời 日 vừa nhô lên trên ngọn cỏ 十.",
+"w": "早上",
+"wp": "zǎoshang",
+"wm": "buổi sáng",
+"x": "他起得很早。",
+"xv": "Anh ấy dậy rất sớm.",
+"ph": "",
+"l": 1,
+"r": {
+"日": [
+0,
+1,
+2,
+3
+]
+}
+},
+"树": {
+"p": "shù",
+"h": "thụ",
+"m": "cây",
+"s": "木",
+"t": "s",
+"d": "Giản thể của 樹: 木 bên trái, phần còn lại viết gọn.",
+"w": "大树",
+"wp": "dà shù",
+"wm": "cây to",
+"x": "公园里有很多树。",
+"xv": "Trong công viên có rất nhiều cây.",
+"ph": "",
+"l": 1,
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"机": {
+"p": "jī",
+"h": "cơ",
+"m": "máy",
+"s": "木",
+"t": "s",
+"d": "Nghĩa gốc là cái máy bằng gỗ. Giản thể của 機, dùng 几 gợi âm.",
+"w": "手机",
+"wp": "shǒujī",
+"wm": "điện thoại",
+"x": "我的手机在哪儿？",
+"xv": "Điện thoại của tôi đâu rồi?",
+"ph": "几 kỷ",
+"l": 1,
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"本": {
+"p": "běn",
+"h": "bản",
+"m": "gốc; quyển",
+"s": "木",
+"t": "h",
+"d": "Cây 木 thêm một vạch ở gốc: gốc rễ.",
+"w": "本子",
+"wp": "běnzi",
+"wm": "quyển vở",
+"x": "我买了两本书。",
+"xv": "Tôi mua hai quyển sách.",
+"ph": "",
+"l": 1,
+"r": {
+"木": [
+0,
+1,
+2,
+3
+]
+}
+},
+"家": {
+"p": "jiā",
+"h": "gia",
+"m": "nhà",
+"s": "宀",
+"t": "h",
+"d": "Dưới mái nhà 宀 có con lợn 豕. Thuyết văn cho rằng con lợn đực ở đây vốn gợi âm; nhớ theo hình “nhà nuôi lợn” là dễ nhất.",
+"w": "回家",
+"wp": "huí jiā",
+"wm": "về nhà",
+"x": "我家有五个人。",
+"xv": "Nhà tôi có năm người.",
+"ph": "",
+"l": 1,
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"安": {
+"p": "ān",
+"h": "an",
+"m": "yên ổn",
+"s": "宀",
+"t": "h",
+"d": "Người phụ nữ 女 ở dưới mái nhà: yên ổn.",
+"w": "安全",
+"wp": "ānquán",
+"wm": "an toàn",
+"x": "这里很安静。",
+"xv": "Ở đây rất yên tĩnh.",
+"ph": "",
+"l": 2,
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"字": {
+"p": "zì",
+"h": "tự",
+"m": "chữ",
+"s": "宀",
+"t": "h",
+"d": "Đứa trẻ 子 dưới mái nhà. Nghĩa gốc là sinh nuôi, sau chỉ chữ viết. Từ điển xếp chữ này vào bộ 子.",
+"w": "汉字",
+"wp": "Hànzì",
+"wm": "chữ Hán",
+"x": "这个字怎么读？",
+"xv": "Chữ này đọc thế nào?",
+"ph": "子 tử",
+"l": 1,
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"室": {
+"p": "shì",
+"h": "thất",
+"m": "phòng",
+"s": "宀",
+"t": "g",
+"d": "Phòng ở dưới mái nhà.",
+"w": "教室",
+"wp": "jiàoshì",
+"wm": "lớp học",
+"x": "教室里没有人。",
+"xv": "Trong lớp không có ai.",
+"ph": "至 chí",
+"l": 2,
+"r": {
+"宀": [
+0,
+1,
+2
+]
+}
+},
+"近": {
+"p": "jìn",
+"h": "cận",
+"m": "gần",
+"s": "辶",
+"t": "g",
+"d": "Đường đi gần.",
+"w": "很近",
+"wp": "hěn jìn",
+"wm": "rất gần",
+"x": "学校离我家很近。",
+"xv": "Trường rất gần nhà tôi.",
+"ph": "斤 cân",
+"l": 2,
+"r": {
+"辶": [
+4,
+5,
+6
+]
+}
+},
+"进": {
+"p": "jìn",
+"h": "tiến",
+"m": "vào, tiến",
+"s": "辶",
+"t": "s",
+"d": "Đi tới phía trước. Giản thể của 進, dùng 井 gợi âm.",
+"w": "请进",
+"wp": "qǐng jìn",
+"wm": "mời vào",
+"x": "请进，请坐。",
+"xv": "Mời vào, mời ngồi.",
+"ph": "井 tỉnh",
+"l": 1,
+"r": {
+"辶": [
+4,
+5,
+6
+]
+}
+},
+"过": {
+"p": "guò",
+"h": "quá",
+"m": "qua; đã từng",
+"s": "辶",
+"t": "s",
+"d": "Đi qua. Giản thể của 過, phần âm cũ 咼 được thay bằng 寸.",
+"w": "过来",
+"wp": "guòlai",
+"wm": "lại đây",
+"x": "我去过北京。",
+"xv": "Tôi từng đi Bắc Kinh.",
+"ph": "",
+"l": 1,
+"r": {
+"辶": [
+3,
+4,
+5
+]
+}
+},
+"送": {
+"p": "sòng",
+"h": "tống",
+"m": "tiễn, tặng",
+"s": "辶",
+"t": "g",
+"d": "Đi theo để tiễn.",
+"w": "送给",
+"wp": "sòng gěi",
+"wm": "tặng cho",
+"x": "我送你去车站。",
+"xv": "Tôi đưa bạn ra bến xe.",
+"ph": "",
+"l": 1,
+"r": {
+"辶": [
+6,
+7,
+8
+]
+}
+},
+"饿": {
+"p": "è",
+"h": "ngạ",
+"m": "đói",
+"s": "饣",
+"t": "g",
+"d": "Đói thì cần đồ ăn.",
+"w": "很饿",
+"wp": "hěn è",
+"wm": "rất đói",
+"x": "我饿了，想吃饭。",
+"xv": "Tôi đói rồi, muốn ăn cơm.",
+"ph": "我 ngã",
+"l": 1,
+"r": {
+"饣": [
+0,
+1,
+2
+]
+}
+},
+"馆": {
+"p": "guǎn",
+"h": "quán",
+"m": "quán, nhà (công cộng)",
+"s": "饣",
+"t": "g",
+"d": "Nơi cho khách ăn nghỉ.",
+"w": "饭馆",
+"wp": "fànguǎn",
+"wm": "quán ăn",
+"x": "我们去饭馆吃饭吧。",
+"xv": "Chúng ta ra quán ăn cơm đi.",
+"ph": "官 quan",
+"l": 1,
+"r": {
+"饣": [
+0,
+1,
+2
+]
+}
+},
+"看": {
+"p": "kàn",
+"h": "khán",
+"m": "nhìn, xem",
+"s": "目",
+"t": "h",
+"d": "Bàn tay 手 che trên mắt 目 để nhìn ra xa.",
+"w": "看见",
+"wp": "kànjiàn",
+"wm": "nhìn thấy",
+"x": "我喜欢看书。",
+"xv": "Tôi thích đọc sách.",
+"ph": "",
+"l": 1,
+"r": {
+"目": [
+4,
+5,
+6,
+7,
+8
+]
+}
+},
+"眼": {
+"p": "yǎn",
+"h": "nhãn",
+"m": "mắt",
+"s": "目",
+"t": "g",
+"d": "Con mắt.",
+"w": "眼睛",
+"wp": "yǎnjing",
+"wm": "mắt",
+"x": "他眼睛不好。",
+"xv": "Mắt anh ấy không tốt.",
+"ph": "艮 cấn",
+"l": 2,
+"r": {
+"目": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"睡": {
+"p": "shuì",
+"h": "thuỵ",
+"m": "ngủ",
+"s": "目",
+"t": "g",
+"d": "垂 là rủ xuống: mí mắt rủ xuống là ngủ.",
+"w": "睡觉",
+"wp": "shuìjiào",
+"wm": "ngủ",
+"x": "我十点睡觉。",
+"xv": "Tôi đi ngủ lúc 10 giờ.",
+"ph": "垂 thuỳ",
+"l": 1,
+"r": {
+"目": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"脚": {
+"p": "jiǎo",
+"h": "cước",
+"m": "bàn chân",
+"s": "月",
+"t": "g",
+"d": "Bộ phận cơ thể.",
+"w": "脚",
+"wp": "jiǎo",
+"wm": "bàn chân",
+"x": "我的脚很疼。",
+"xv": "Chân tôi rất đau.",
+"ph": "却 khước",
+"l": 2,
+"r": {
+"月": [
+0,
+1,
+2,
+3
+]
+}
+},
+"肚": {
+"p": "dù",
+"h": "đỗ",
+"m": "bụng",
+"s": "月",
+"t": "g",
+"d": "Bộ phận cơ thể.",
+"w": "肚子",
+"wp": "dùzi",
+"wm": "bụng",
+"x": "我肚子疼。",
+"xv": "Tôi đau bụng.",
+"ph": "土 thổ",
+"l": 4,
+"r": {
+"月": [
+0,
+1,
+2,
+3
+]
+}
+},
+"胖": {
+"p": "pàng",
+"h": "bàn",
+"m": "béo",
+"s": "月",
+"t": "g",
+"d": "Nhiều thịt là béo.",
+"w": "很胖",
+"wp": "hěn pàng",
+"wm": "rất béo",
+"x": "这只猫很胖。",
+"xv": "Con mèo này rất béo.",
+"ph": "半 bán",
+"l": 3,
+"r": {
+"月": [
+0,
+1,
+2,
+3
+]
+}
+},
+"跟": {
+"p": "gēn",
+"h": "cân",
+"m": "gót; theo, với",
+"s": "足",
+"t": "g",
+"d": "Nghĩa gốc là gót chân, rồi thành đi theo.",
+"w": "跟",
+"wp": "gēn",
+"wm": "với, theo",
+"x": "我跟你一起去。",
+"xv": "Tôi đi cùng bạn.",
+"ph": "艮 cấn",
+"l": 1,
+"r": {
+"足": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"跳": {
+"p": "tiào",
+"h": "khiêu",
+"m": "nhảy",
+"s": "足",
+"t": "g",
+"d": "Nhảy bằng chân.",
+"w": "跳舞",
+"wp": "tiàowǔ",
+"wm": "nhảy múa",
+"x": "她会跳舞。",
+"xv": "Cô ấy biết nhảy.",
+"ph": "兆 triệu",
+"l": 3,
+"r": {
+"足": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"灯": {
+"p": "dēng",
+"h": "đăng",
+"m": "đèn",
+"s": "火",
+"t": "s",
+"d": "Đèn xưa thắp bằng lửa. Giản thể của 燈, dùng 丁 gợi âm.",
+"w": "开灯",
+"wp": "kāi dēng",
+"wm": "bật đèn",
+"x": "请开一下灯。",
+"xv": "Bật đèn giúp tôi.",
+"ph": "丁 đinh",
+"l": 2,
+"r": {
+"火": [
+0,
+1,
+2,
+3
+]
+}
+},
+"烧": {
+"p": "shāo",
+"h": "thiêu",
+"m": "đốt; sốt",
+"s": "火",
+"t": "g",
+"d": "Đốt bằng lửa.",
+"w": "发烧",
+"wp": "fāshāo",
+"wm": "bị sốt",
+"x": "孩子发烧了。",
+"xv": "Đứa bé bị sốt.",
+"ph": "尧 nghiêu",
+"l": 4,
+"r": {
+"火": [
+0,
+1,
+2,
+3
+]
+}
+},
+"烟": {
+"p": "yān",
+"h": "yên",
+"m": "khói; thuốc lá",
+"s": "火",
+"t": "g",
+"d": "Có lửa thì có khói.",
+"w": "抽烟",
+"wp": "chōuyān",
+"wm": "hút thuốc",
+"x": "这里不能抽烟。",
+"xv": "Ở đây không được hút thuốc.",
+"ph": "因 nhân",
+"l": 3,
+"r": {
+"火": [
+0,
+1,
+2,
+3
+]
+}
+},
+"热": {
+"p": "rè",
+"h": "nhiệt",
+"m": "nóng",
+"s": "灬",
+"t": "s",
+"d": "Có lửa bên dưới thì nóng. Giản thể của 熱.",
+"w": "很热",
+"wp": "hěn rè",
+"wm": "rất nóng",
+"x": "夏天很热。",
+"xv": "Mùa hè rất nóng.",
+"ph": "",
+"l": 1,
+"r": {
+"灬": [
+6,
+7,
+8,
+9
+]
+}
+},
+"黑": {
+"p": "hēi",
+"h": "hắc",
+"m": "đen",
+"s": "灬",
+"t": "m",
+"d": "Lửa 灬 bên dưới đun đến ám khói đen. Từ điển coi 黑 là một bộ riêng.",
+"w": "黑色",
+"wp": "hēisè",
+"wm": "màu đen",
+"x": "他穿黑色的衣服。",
+"xv": "Anh ấy mặc đồ đen.",
+"ph": "",
+"l": 2,
+"r": {
+"灬": [
+8,
+9,
+10,
+11
+]
+}
+},
+"地": {
+"p": "dì",
+"h": "địa",
+"m": "đất",
+"s": "土",
+"t": "g",
+"d": "Đất. Âm gốc xa rồi, nhớ theo Hán Việt “địa”.",
+"w": "地方",
+"wp": "dìfang",
+"wm": "nơi, chỗ",
+"x": "这个地方很漂亮。",
+"xv": "Chỗ này rất đẹp.",
+"ph": "也 dã",
+"l": 1,
+"r": {
+"土": [
+0,
+1,
+2
+]
+}
+},
+"坐": {
+"p": "zuò",
+"h": "toạ",
+"m": "ngồi",
+"s": "土",
+"t": "h",
+"d": "Hai người 人 ngồi trên đất 土.",
+"w": "请坐",
+"wp": "qǐng zuò",
+"wm": "mời ngồi",
+"x": "我坐公共汽车去。",
+"xv": "Tôi đi bằng xe buýt.",
+"ph": "",
+"l": 1,
+"r": {
+"土": [
+4,
+5,
+6
+]
+}
+},
+"场": {
+"p": "chǎng",
+"h": "trường",
+"m": "bãi, sân",
+"s": "土",
+"t": "s",
+"d": "Bãi đất trống. Giản thể của 場, phần âm viết gọn.",
+"w": "机场",
+"wp": "jīchǎng",
+"wm": "sân bay",
+"x": "我去机场接朋友。",
+"xv": "Tôi ra sân bay đón bạn.",
+"ph": "",
+"l": 1,
+"r": {
+"土": [
+0,
+1,
+2
+]
+}
+},
+"钱": {
+"p": "qián",
+"h": "tiền",
+"m": "tiền",
+"s": "钅",
+"t": "g",
+"d": "Tiền xưa đúc bằng kim loại.",
+"w": "多少钱",
+"wp": "duōshao qián",
+"wm": "bao nhiêu tiền",
+"x": "这个多少钱？",
+"xv": "Cái này bao nhiêu tiền?",
+"ph": "戋 tiên",
+"l": 1,
+"r": {
+"钅": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"错": {
+"p": "cuò",
+"h": "thác",
+"m": "sai",
+"s": "钅",
+"t": "g",
+"d": "Nghĩa gốc là mạ, khảm kim loại; “sai” là nghĩa mượn.",
+"w": "不错",
+"wp": "búcuò",
+"wm": "không tệ",
+"x": "对不起，我错了。",
+"xv": "Xin lỗi, tôi sai rồi.",
+"ph": "昔 tích",
+"l": 1,
+"r": {
+"钅": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"银": {
+"p": "yín",
+"h": "ngân",
+"m": "bạc",
+"s": "钅",
+"t": "g",
+"d": "Bạc là kim loại.",
+"w": "银行",
+"wp": "yínháng",
+"wm": "ngân hàng",
+"x": "银行几点开门？",
+"xv": "Ngân hàng mấy giờ mở cửa?",
+"ph": "艮 cấn",
+"l": 2,
+"r": {
+"钅": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"铁": {
+"p": "tiě",
+"h": "thiết",
+"m": "sắt",
+"s": "钅",
+"t": "s",
+"d": "Sắt là kim loại. Giản thể của 鐵.",
+"w": "地铁",
+"wp": "dìtiě",
+"wm": "tàu điện ngầm",
+"x": "我坐地铁上班。",
+"xv": "Tôi đi làm bằng tàu điện ngầm.",
+"ph": "失 thất",
+"l": 2,
+"r": {
+"钅": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"给": {
+"p": "gěi",
+"h": "cấp",
+"m": "cho",
+"s": "纟",
+"t": "g",
+"d": "Nghĩa gốc là chu cấp đầy đủ, như tơ nối không đứt.",
+"w": "送给",
+"wp": "sòng gěi",
+"wm": "tặng cho",
+"x": "妈妈给我买了一本书。",
+"xv": "Mẹ mua cho tôi một quyển sách.",
+"ph": "合 hợp",
+"l": 1,
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"绿": {
+"p": "lǜ",
+"h": "lục",
+"m": "xanh lá",
+"s": "纟",
+"t": "g",
+"d": "Sợi tơ nhuộm xanh.",
+"w": "绿色",
+"wp": "lǜsè",
+"wm": "màu xanh lá",
+"x": "我喜欢绿色。",
+"xv": "Tôi thích màu xanh lá.",
+"ph": "录 lục",
+"l": 2,
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"纸": {
+"p": "zhǐ",
+"h": "chỉ",
+"m": "giấy",
+"s": "纟",
+"t": "g",
+"d": "Giấy xưa làm từ xơ tơ, sợi.",
+"w": "一张纸",
+"wp": "yì zhāng zhǐ",
+"wm": "một tờ giấy",
+"x": "给我一张纸。",
+"xv": "Cho tôi một tờ giấy.",
+"ph": "氏 thị",
+"l": 2,
+"r": {
+"纟": [
+0,
+1,
+2
+]
+}
+},
+"花": {
+"p": "huā",
+"h": "hoa",
+"m": "hoa",
+"s": "艹",
+"t": "g",
+"d": "Hoa thuộc về cây cỏ.",
+"w": "开花",
+"wp": "kāi huā",
+"wm": "nở hoa",
+"x": "这些花很漂亮。",
+"xv": "Những bông hoa này rất đẹp.",
+"ph": "化 hoá",
+"l": 1,
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"茶": {
+"p": "chá",
+"h": "trà",
+"m": "trà",
+"s": "艹",
+"t": "m",
+"d": "Người 人 đứng giữa cỏ 艹 và cây 木 hái trà. Gốc thật: tách ra từ chữ 荼.",
+"w": "喝茶",
+"wp": "hē chá",
+"wm": "uống trà",
+"x": "爸爸喜欢喝茶。",
+"xv": "Bố thích uống trà.",
+"ph": "",
+"l": 1,
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"菜": {
+"p": "cài",
+"h": "thái",
+"m": "rau; món ăn",
+"s": "艹",
+"t": "g",
+"d": "采 là hái: hái rau. Vừa gợi âm vừa gợi nghĩa.",
+"w": "中国菜",
+"wp": "Zhōngguó cài",
+"wm": "món Trung Quốc",
+"x": "这个菜很好吃。",
+"xv": "Món này rất ngon.",
+"ph": "采 thái",
+"l": 1,
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"草": {
+"p": "cǎo",
+"h": "thảo",
+"m": "cỏ",
+"s": "艹",
+"t": "g",
+"d": "Cỏ.",
+"w": "草地",
+"wp": "cǎodì",
+"wm": "bãi cỏ",
+"x": "草地上有一只狗。",
+"xv": "Trên bãi cỏ có một con chó.",
+"ph": "早 tảo",
+"l": 2,
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"苹": {
+"p": "píng",
+"h": "bình",
+"m": "(quả) táo",
+"s": "艹",
+"t": "g",
+"d": "Dùng trong tên cây quả.",
+"w": "苹果",
+"wp": "píngguǒ",
+"wm": "quả táo",
+"x": "我每天吃一个苹果。",
+"xv": "Mỗi ngày tôi ăn một quả táo.",
+"ph": "平 bình",
+"l": 3,
+"r": {
+"艹": [
+0,
+1,
+2
+]
+}
+},
+"阳": {
+"p": "yáng",
+"h": "dương",
+"m": "mặt trời, phía nắng",
+"s": "阝",
+"t": "s",
+"d": "Sườn núi 阝 có mặt trời 日 chiếu. Giản thể của 陽.",
+"w": "太阳",
+"wp": "tàiyáng",
+"wm": "mặt trời",
+"x": "今天太阳很大。",
+"xv": "Hôm nay nắng to.",
+"ph": "",
+"l": 2,
+"r": {
+"阝": [
+0,
+1
+]
+}
+},
+"都": {
+"p": "dōu",
+"h": "đô",
+"m": "đều; (dū) thủ đô",
+"s": "阝",
+"t": "g",
+"d": "Nghĩa gốc là đô thị lớn, đọc dū. Nghĩa “đều” đọc dōu.",
+"w": "都是",
+"wp": "dōu shì",
+"wm": "đều là",
+"x": "他们都是学生。",
+"xv": "Họ đều là học sinh.",
+"ph": "者 giả",
+"l": 1,
+"r": {
+"阝": [
+8,
+9
+]
+}
+},
+"部": {
+"p": "bù",
+"h": "bộ",
+"m": "bộ phận",
+"s": "阝",
+"t": "g",
+"d": "Vốn là tên đất.",
+"w": "全部",
+"wp": "quánbù",
+"wm": "toàn bộ",
+"x": "这部电影很有意思。",
+"xv": "Bộ phim này rất thú vị.",
+"ph": "咅 phẫu",
+"l": 2,
+"r": {
+"阝": [
+8,
+9
+]
+}
+},
+"那": {
+"p": "nà",
+"h": "na",
+"m": "kia, đó",
+"s": "阝",
+"t": "m",
+"d": "Vốn là tên một vùng đất, sau mượn làm “kia”. Mẹo: chỉ sang vùng đất đằng kia.",
+"w": "那个",
+"wp": "nàge",
+"wm": "cái kia",
+"x": "那个人是谁？",
+"xv": "Người kia là ai?",
+"ph": "",
+"l": 1,
+"r": {
+"阝": [
+4,
+5
+]
+}
+},
+"闭": {
+"p": "bì",
+"h": "bế",
+"m": "đóng",
+"s": "门",
+"t": "h",
+"d": "Cửa có then cài bên trong.",
+"w": "关闭",
+"wp": "guānbì",
+"wm": "đóng",
+"x": "请闭上眼睛。",
+"xv": "Hãy nhắm mắt lại.",
+"ph": "",
+"l": 4,
+"r": {
+"门": [
+0,
+1,
+2
+]
+}
+},
+"国": {
+"p": "guó",
+"h": "quốc",
+"m": "nước, quốc gia",
+"s": "囗",
+"t": "s",
+"d": "Viên ngọc 玉 trong bờ cõi 囗. Giản thể của 國.",
+"w": "中国",
+"wp": "Zhōngguó",
+"wm": "Trung Quốc",
+"x": "你是哪国人？",
+"xv": "Bạn là người nước nào?",
+"ph": "",
+"l": 1,
+"r": {
+"囗": [
+0,
+1,
+7
+]
+}
+},
+"图": {
+"p": "tú",
+"h": "đồ",
+"m": "tranh, bản đồ",
+"s": "囗",
+"t": "s",
+"d": "Khung 囗 vẽ hình bên trong. Giản thể của 圖.",
+"w": "地图",
+"wp": "dìtú",
+"wm": "bản đồ",
+"x": "这是中国地图。",
+"xv": "Đây là bản đồ Trung Quốc.",
+"ph": "",
+"l": 1,
+"r": {
+"囗": [
+0,
+1,
+7
+]
+}
+},
+"围": {
+"p": "wéi",
+"h": "vi",
+"m": "vây quanh",
+"s": "囗",
+"t": "g",
+"d": "Vây quanh bốn phía.",
+"w": "周围",
+"wp": "zhōuwéi",
+"wm": "xung quanh",
+"x": "学校周围有很多商店。",
+"xv": "Quanh trường có nhiều cửa hàng.",
+"ph": "韦 vi",
+"l": 3,
+"r": {
+"囗": [
+0,
+1,
+6
+]
+}
+},
+"回": {
+"p": "huí",
+"h": "hồi",
+"m": "về, quay lại",
+"s": "囗",
+"t": "h",
+"d": "Hình dòng nước xoáy: quay vòng lại.",
+"w": "回来",
+"wp": "huílai",
+"wm": "quay về",
+"x": "他回来了。",
+"xv": "Anh ấy về rồi.",
+"ph": "",
+"l": 1,
+"r": {
+"囗": [
+0,
+1,
+5
+]
+}
+},
+"冰": {
+"p": "bīng",
+"h": "băng",
+"m": "băng, đá",
+"s": "冫",
+"t": "h",
+"d": "冫 là băng, 水 là nước: nước đóng băng.",
+"w": "冰水",
+"wp": "bīngshuǐ",
+"wm": "nước đá",
+"x": "我不喝冰水。",
+"xv": "Tôi không uống nước đá.",
+"ph": "",
+"l": 4,
+"r": {
+"冫": [
+0,
+1
+]
+}
+},
+"很": {
+"p": "hěn",
+"h": "ngận",
+"m": "rất",
+"s": "彳",
+"t": "g",
+"d": "Nghĩa gốc là không nghe theo, đi ngược; “rất” là nghĩa mượn.",
+"w": "很多",
+"wp": "hěn duō",
+"wm": "rất nhiều",
+"x": "我很高兴。",
+"xv": "Tôi rất vui.",
+"ph": "艮 cấn",
+"l": 1,
+"r": {
+"彳": [
+0,
+1,
+2
+]
+}
+},
+"得": {
+"p": "dé",
+"h": "đắc",
+"m": "được",
+"s": "彳",
+"t": "h",
+"d": "Bước đi 彳, tay 寸 nhặt được thứ quý.",
+"w": "得到",
+"wp": "dédào",
+"wm": "nhận được",
+"x": "他得到了一本书。",
+"xv": "Anh ấy nhận được một quyển sách.",
+"ph": "",
+"l": 1,
+"r": {
+"彳": [
+0,
+1,
+2
+]
+}
+},
+"越": {
+"p": "yuè",
+"h": "việt",
+"m": "vượt; càng",
+"s": "走",
+"t": "g",
+"d": "Đi vượt qua.",
+"w": "越南",
+"wp": "Yuènán",
+"wm": "Việt Nam",
+"x": "我是越南人。",
+"xv": "Tôi là người Việt Nam.",
+"ph": "戉 việt",
+"l": 2,
+"r": {
+"走": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"赶": {
+"p": "gǎn",
+"h": "cản",
+"m": "đuổi, vội",
+"s": "走",
+"t": "g",
+"d": "Chạy cho kịp.",
+"w": "赶快",
+"wp": "gǎnkuài",
+"wm": "mau lên",
+"x": "快点儿，要赶不上车了。",
+"xv": "Nhanh lên, sắp lỡ xe rồi.",
+"ph": "干 can",
+"l": 3,
+"r": {
+"走": [
+0,
+1,
+2,
+3,
+4,
+5,
+6
+]
+}
+},
+"贵": {
+"p": "guì",
+"h": "quý",
+"m": "đắt, quý",
+"s": "贝",
+"t": "g",
+"d": "Tốn nhiều tiền 贝 là đắt.",
+"w": "太贵了",
+"wp": "tài guì le",
+"wm": "đắt quá",
+"x": "这件衣服太贵了。",
+"xv": "Cái áo này đắt quá.",
+"ph": "",
+"l": 1,
+"r": {
+"贝": [
+5,
+6,
+7,
+8
+]
+}
+},
+"费": {
+"p": "fèi",
+"h": "phí",
+"m": "tốn; phí",
+"s": "贝",
+"t": "g",
+"d": "Tiêu tiền.",
+"w": "学费",
+"wp": "xuéfèi",
+"wm": "học phí",
+"x": "学费很贵。",
+"xv": "Học phí rất đắt.",
+"ph": "弗 phất",
+"l": 3,
+"r": {
+"贝": [
+5,
+6,
+7,
+8
+]
+}
+},
+"货": {
+"p": "huò",
+"h": "hoá",
+"m": "hàng hoá",
+"s": "贝",
+"t": "g",
+"d": "Hàng đổi ra tiền.",
+"w": "百货",
+"wp": "bǎihuò",
+"wm": "bách hoá",
+"x": "商店里有很多货。",
+"xv": "Trong cửa hàng có nhiều hàng.",
+"ph": "化 hoá",
+"l": 4,
+"r": {
+"贝": [
+4,
+5,
+6,
+7
+]
+}
+},
+"购": {
+"p": "gòu",
+"h": "cấu",
+"m": "mua sắm",
+"s": "贝",
+"t": "s",
+"d": "Bỏ tiền ra mua. Giản thể của 購.",
+"w": "购物",
+"wp": "gòuwù",
+"wm": "mua sắm",
+"x": "她喜欢购物。",
+"xv": "Cô ấy thích mua sắm.",
+"ph": "勾 câu",
+"l": 4,
+"r": {
+"贝": [
+0,
+1,
+2,
+3
+]
+}
+},
+"动": {
+"p": "dòng",
+"h": "động",
+"m": "động",
+"s": "力",
+"t": "s",
+"d": "Dùng sức thì chuyển động. Giản thể của 動.",
+"w": "运动",
+"wp": "yùndòng",
+"wm": "vận động",
+"x": "我喜欢运动。",
+"xv": "Tôi thích vận động.",
+"ph": "",
+"l": 1,
+"r": {
+"力": [
+4,
+5
+]
+}
+},
+"男": {
+"p": "nán",
+"h": "nam",
+"m": "nam",
+"s": "力",
+"t": "h",
+"d": "Dùng sức 力 ngoài ruộng 田. Từ điển xếp vào bộ 田.",
+"w": "男人",
+"wp": "nánrén",
+"wm": "đàn ông",
+"x": "那个男人是我爸爸。",
+"xv": "Người đàn ông kia là bố tôi.",
+"ph": "",
+"l": 1,
+"r": {
+"力": [
+5,
+6
+]
+}
+},
+"助": {
+"p": "zhù",
+"h": "trợ",
+"m": "giúp",
+"s": "力",
+"t": "g",
+"d": "Góp sức là giúp.",
+"w": "帮助",
+"wp": "bāngzhù",
+"wm": "giúp đỡ",
+"x": "谢谢你的帮助。",
+"xv": "Cảm ơn bạn đã giúp.",
+"ph": "且 thả",
+"l": 2,
+"r": {
+"力": [
+5,
+6
+]
+}
+},
+"努": {
+"p": "nǔ",
+"h": "nỗ",
+"m": "gắng sức",
+"s": "力",
+"t": "g",
+"d": "Gắng sức.",
+"w": "努力",
+"wp": "nǔlì",
+"wm": "nỗ lực",
+"x": "他学习很努力。",
+"xv": "Anh ấy học rất chăm.",
+"ph": "奴 nô",
+"l": 2,
+"r": {
+"力": [
+5,
+6
+]
+}
+},
+"别": {
+"p": "bié",
+"h": "biệt",
+"m": "đừng; khác, chia tay",
+"s": "刂",
+"t": "h",
+"d": "Dùng dao tách ra, nên có nghĩa chia lìa, khác biệt.",
+"w": "别人",
+"wp": "biéren",
+"wm": "người khác",
+"x": "别说话！",
+"xv": "Đừng nói chuyện!",
+"ph": "",
+"l": 1,
+"r": {
+"刂": [
+5,
+6
+]
+}
+},
+"到": {
+"p": "dào",
+"h": "đáo",
+"m": "đến",
+"s": "刂",
+"t": "x",
+"d": "Ở đây dao 刂 chỉ gợi âm (đao, đáo), còn 至 là đến mới gợi nghĩa.",
+"w": "到家",
+"wp": "dào jiā",
+"wm": "về tới nhà",
+"x": "我到学校了。",
+"xv": "Tôi đến trường rồi.",
+"ph": "刂 đao",
+"l": 1,
+"r": {
+"刂": [
+6,
+7
+]
+}
+},
+"利": {
+"p": "lì",
+"h": "lợi",
+"m": "sắc; lợi",
+"s": "刂",
+"t": "h",
+"d": "Dao 刂 cắt lúa 禾: dao sắc.",
+"w": "顺利",
+"wp": "shùnlì",
+"wm": "thuận lợi",
+"x": "今天很顺利。",
+"xv": "Hôm nay rất thuận lợi.",
+"ph": "",
+"l": 2,
+"r": {
+"刂": [
+5,
+6
+]
+}
+},
+"教": {
+"p": "jiāo",
+"h": "giáo",
+"m": "dạy",
+"s": "攵",
+"t": "h",
+"d": "Tay cầm que 攵 dạy trẻ.",
+"w": "教室",
+"wp": "jiàoshì",
+"wm": "lớp học",
+"x": "她教我们中文。",
+"xv": "Cô ấy dạy chúng tôi tiếng Trung.",
+"ph": "",
+"l": 1,
+"r": {
+"攵": [
+7,
+8,
+9,
+10
+]
+}
+},
+"数": {
+"p": "shǔ",
+"h": "số",
+"m": "đếm; (shù) số",
+"s": "攵",
+"t": "g",
+"d": "Đếm từng cái một. Nghĩa “con số” đọc shù.",
+"w": "数学",
+"wp": "shùxué",
+"wm": "toán",
+"x": "你会数到一百吗？",
+"xv": "Bạn biết đếm tới một trăm không?",
+"ph": "娄 lâu",
+"l": 2,
+"r": {
+"攵": [
+9,
+10,
+11,
+12
+]
+}
+},
+"笔": {
+"p": "bǐ",
+"h": "bút",
+"m": "bút",
+"s": "⺮",
+"t": "h",
+"d": "Cán tre ⺮ gắn chùm lông 毛: cây bút lông.",
+"w": "铅笔",
+"wp": "qiānbǐ",
+"wm": "bút chì",
+"x": "我没有笔。",
+"xv": "Tôi không có bút.",
+"ph": "",
+"l": 2,
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"第": {
+"p": "dì",
+"h": "đệ",
+"m": "thứ (số thứ tự)",
+"s": "⺮",
+"t": "g",
+"d": "Thứ tự của các thẻ tre. Phần dưới là 弟 viết gọn.",
+"w": "第一",
+"wp": "dì yī",
+"wm": "thứ nhất",
+"x": "这是我第一次来。",
+"xv": "Đây là lần đầu tôi đến.",
+"ph": "弟 đệ",
+"l": 1,
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"筷": {
+"p": "kuài",
+"h": "khoái",
+"m": "đũa",
+"s": "⺮",
+"t": "g",
+"d": "Đũa làm bằng tre.",
+"w": "筷子",
+"wp": "kuàizi",
+"wm": "đũa",
+"x": "你会用筷子吗？",
+"xv": "Bạn biết dùng đũa không?",
+"ph": "快 khoái",
+"l": 2,
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"笑": {
+"p": "xiào",
+"h": "tiếu",
+"m": "cười",
+"s": "⺮",
+"t": "m",
+"d": "cười nghiêng ngả như tre trước gió. Nguồn gốc bộ tre ở đây chưa chắc chắn.",
+"w": "笑话",
+"wp": "xiàohua",
+"wm": "chuyện cười",
+"x": "你笑什么？",
+"xv": "Bạn cười gì thế?",
+"ph": "夭 yêu",
+"l": 1,
+"r": {
+"⺮": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"秋": {
+"p": "qiū",
+"h": "thu",
+"m": "mùa thu",
+"s": "禾",
+"t": "m",
+"d": "Lúa 禾 chín vàng như lửa 火: mùa thu.",
+"w": "秋天",
+"wp": "qiūtiān",
+"wm": "mùa thu",
+"x": "秋天很凉快。",
+"xv": "Mùa thu rất mát.",
+"ph": "",
+"l": 2,
+"r": {
+"禾": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"租": {
+"p": "zū",
+"h": "tô",
+"m": "thuê",
+"s": "禾",
+"t": "g",
+"d": "Nghĩa gốc là tô thuế nộp bằng lúa.",
+"w": "租房",
+"wp": "zū fáng",
+"wm": "thuê nhà",
+"x": "我想租一个房间。",
+"xv": "Tôi muốn thuê một căn phòng.",
+"ph": "且 thả",
+"l": 2,
+"r": {
+"禾": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"和": {
+"p": "hé",
+"h": "hoà",
+"m": "và; hoà",
+"s": "禾",
+"t": "x",
+"d": "Chữ này 禾 lại gợi âm (hoà). Bộ thủ là 口 bên phải.",
+"w": "和平",
+"wp": "hépíng",
+"wm": "hoà bình",
+"x": "我和他是朋友。",
+"xv": "Tôi và anh ấy là bạn.",
+"ph": "禾 hoà",
+"l": 1,
+"r": {
+"禾": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"题": {
+"p": "tí",
+"h": "đề",
+"m": "đề, câu hỏi",
+"s": "页",
+"t": "g",
+"d": "Nghĩa gốc là cái trán, chỗ nằm trên đầu, rồi thành đề mục.",
+"w": "问题",
+"wp": "wèntí",
+"wm": "câu hỏi",
+"x": "这个题很难。",
+"xv": "Câu này rất khó.",
+"ph": "是 thị",
+"l": 2,
+"r": {
+"页": [
+9,
+10,
+11,
+12,
+13,
+14
+]
+}
+},
+"颜": {
+"p": "yán",
+"h": "nhan",
+"m": "mặt; màu",
+"s": "页",
+"t": "g",
+"d": "Nghĩa gốc là vùng giữa hai lông mày, là khuôn mặt.",
+"w": "颜色",
+"wp": "yánsè",
+"wm": "màu sắc",
+"x": "你喜欢什么颜色？",
+"xv": "Bạn thích màu gì?",
+"ph": "彦 ngạn",
+"l": 2,
+"r": {
+"页": [
+9,
+10,
+11,
+12,
+13,
+14
+]
+}
+},
+"顺": {
+"p": "shùn",
+"h": "thuận",
+"m": "xuôi, thuận",
+"s": "页",
+"t": "m",
+"d": "đầu 页 xuôi theo dòng sông 川.",
+"w": "顺利",
+"wp": "shùnlì",
+"wm": "thuận lợi",
+"x": "祝你一路顺风！",
+"xv": "Chúc bạn thuận buồm xuôi gió!",
+"ph": "川 xuyên",
+"l": 2,
+"r": {
+"页": [
+3,
+4,
+5,
+6,
+7,
+8
+]
+}
+},
+"裤": {
+"p": "kù",
+"h": "khố",
+"m": "quần",
+"s": "衤",
+"t": "g",
+"d": "Quần thuộc về đồ mặc.",
+"w": "裤子",
+"wp": "kùzi",
+"wm": "quần",
+"x": "这条裤子太长了。",
+"xv": "Cái quần này dài quá.",
+"ph": "库 khố",
+"l": 3,
+"r": {
+"衤": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"被": {
+"p": "bèi",
+"h": "bị",
+"m": "chăn; bị",
+"s": "衤",
+"t": "g",
+"d": "Nghĩa gốc là cái chăn, bằng vải.",
+"w": "被子",
+"wp": "bèizi",
+"wm": "chăn",
+"x": "我的手机被他拿走了。",
+"xv": "Điện thoại của tôi bị anh ấy cầm đi rồi.",
+"ph": "皮 bì",
+"l": 3,
+"r": {
+"衤": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"衬": {
+"p": "chèn",
+"h": "sấn",
+"m": "lót",
+"s": "衤",
+"t": "s",
+"d": "Lớp áo mặc lót bên trong. Giản thể của 襯.",
+"w": "衬衣",
+"wp": "chènyī",
+"wm": "áo sơ mi",
+"x": "我买了一件衬衣。",
+"xv": "Tôi mua một chiếc sơ mi.",
+"ph": "寸 thốn",
+"l": 3,
+"r": {
+"衤": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"衫": {
+"p": "shān",
+"h": "sam",
+"m": "áo",
+"s": "衤",
+"t": "g",
+"d": "Áo.",
+"w": "衬衫",
+"wp": "chènshān",
+"wm": "áo sơ mi",
+"x": "他穿白衬衫。",
+"xv": "Anh ấy mặc sơ mi trắng.",
+"ph": "彡 sam",
+"l": 3,
+"r": {
+"衤": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"视": {
+"p": "shì",
+"h": "thị",
+"m": "nhìn",
+"s": "礻",
+"t": "x",
+"d": "Ở đây 礻 (示, thị) gợi âm, còn 见 (thấy) mới gợi nghĩa. Bộ thủ là 见.",
+"w": "电视",
+"wp": "diànshì",
+"wm": "ti vi",
+"x": "他在看电视。",
+"xv": "Anh ấy đang xem ti vi.",
+"ph": "示 thị",
+"l": 1,
+"r": {
+"礻": [
+0,
+1,
+2,
+3
+]
+}
+},
+"礼": {
+"p": "lǐ",
+"h": "lễ",
+"m": "lễ; quà",
+"s": "礻",
+"t": "s",
+"d": "Việc cúng thần là lễ. Dạng gọn của 禮.",
+"w": "礼物",
+"wp": "lǐwù",
+"wm": "quà",
+"x": "这是给你的礼物。",
+"xv": "Đây là quà cho bạn.",
+"ph": "",
+"l": 2,
+"r": {
+"礻": [
+0,
+1,
+2,
+3
+]
+}
+},
+"神": {
+"p": "shén",
+"h": "thần",
+"m": "thần; tinh thần",
+"s": "礻",
+"t": "g",
+"d": "Thần được cúng ở bàn thờ.",
+"w": "精神",
+"wp": "jīngshén",
+"wm": "tinh thần",
+"x": "他今天很有精神。",
+"xv": "Hôm nay anh ấy rất có tinh thần.",
+"ph": "申 thân",
+"l": 3,
+"r": {
+"礻": [
+0,
+1,
+2,
+3
+]
+}
+},
+"祝": {
+"p": "zhù",
+"h": "chúc",
+"m": "chúc",
+"s": "礻",
+"t": "h",
+"d": "Người mở miệng (兄) khấn trước bàn thờ 礻.",
+"w": "祝你",
+"wp": "zhù nǐ",
+"wm": "chúc bạn",
+"x": "祝你生日快乐！",
+"xv": "Chúc bạn sinh nhật vui vẻ!",
+"ph": "",
+"l": 3,
+"r": {
+"礻": [
+0,
+1,
+2,
+3
+]
+}
+},
+"福": {
+"p": "fú",
+"h": "phúc",
+"m": "phúc",
+"s": "礻",
+"t": "g",
+"d": "Cầu phúc ở bàn thờ.",
+"w": "幸福",
+"wp": "xìngfú",
+"wm": "hạnh phúc",
+"x": "祝你们幸福！",
+"xv": "Chúc hai bạn hạnh phúc!",
+"ph": "畐 phúc",
+"l": 3,
+"r": {
+"礻": [
+0,
+1,
+2,
+3
+]
+}
+},
+"狗": {
+"p": "gǒu",
+"h": "cẩu",
+"m": "chó",
+"s": "犭",
+"t": "g",
+"d": "Con vật.",
+"w": "小狗",
+"wp": "xiǎo gǒu",
+"wm": "chó con",
+"x": "我家有一只狗。",
+"xv": "Nhà tôi có một con chó.",
+"ph": "句 cú",
+"l": 2,
+"r": {
+"犭": [
+0,
+1,
+2
+]
+}
+},
+"猫": {
+"p": "māo",
+"h": "miêu",
+"m": "mèo",
+"s": "犭",
+"t": "g",
+"d": "Con vật.",
+"w": "小猫",
+"wp": "xiǎo māo",
+"wm": "mèo con",
+"x": "这只猫在睡觉。",
+"xv": "Con mèo này đang ngủ.",
+"ph": "苗 miêu",
+"l": 2,
+"r": {
+"犭": [
+0,
+1,
+2
+]
+}
+},
+"猪": {
+"p": "zhū",
+"h": "trư",
+"m": "lợn",
+"s": "犭",
+"t": "g",
+"d": "Con vật.",
+"w": "猪肉",
+"wp": "zhūròu",
+"wm": "thịt lợn",
+"x": "我不吃猪肉。",
+"xv": "Tôi không ăn thịt lợn.",
+"ph": "者 giả",
+"l": 3,
+"r": {
+"犭": [
+0,
+1,
+2
+]
+}
+},
+"球": {
+"p": "qiú",
+"h": "cầu",
+"m": "bóng, hình cầu",
+"s": "王",
+"t": "g",
+"d": "Nghĩa gốc là ngọc đẹp, sau chỉ vật tròn.",
+"w": "足球",
+"wp": "zúqiú",
+"wm": "bóng đá",
+"x": "他们在打球。",
+"xv": "Họ đang chơi bóng.",
+"ph": "求 cầu",
+"l": 1,
+"r": {
+"王": [
+0,
+1,
+2,
+3
+]
+}
+},
+"理": {
+"p": "lǐ",
+"h": "lý",
+"m": "lẽ; sắp xếp",
+"s": "王",
+"t": "g",
+"d": "Nghĩa gốc là gọt giũa ngọc theo đường vân.",
+"w": "道理",
+"wp": "dàolǐ",
+"wm": "đạo lý",
+"x": "你说得很有道理。",
+"xv": "Bạn nói rất có lý.",
+"ph": "里 lý",
+"l": 2,
+"r": {
+"王": [
+0,
+1,
+2,
+3
+]
+}
+},
+"现": {
+"p": "xiàn",
+"h": "hiện",
+"m": "hiện ra",
+"s": "王",
+"t": "g",
+"d": "Hiện ra cho thấy 见. Mẹo: viên ngọc 王 lộ ra ánh sáng.",
+"w": "现在",
+"wp": "xiànzài",
+"wm": "bây giờ",
+"x": "他现在不在家。",
+"xv": "Bây giờ anh ấy không ở nhà.",
+"ph": "见 kiến",
+"l": 1,
+"r": {
+"王": [
+0,
+1,
+2,
+3
+]
+}
+},
+"床": {
+"p": "chuáng",
+"h": "sàng",
+"m": "giường",
+"s": "广",
+"t": "h",
+"d": "Đồ gỗ 木 trong nhà 广. Dạng gọn của 牀.",
+"w": "起床",
+"wp": "qǐchuáng",
+"wm": "dậy",
+"x": "书在床上。",
+"xv": "Sách ở trên giường.",
+"ph": "",
+"l": 1,
+"r": {
+"广": [
+0,
+1,
+2
+]
+}
+},
+"座": {
+"p": "zuò",
+"h": "toạ",
+"m": "chỗ ngồi",
+"s": "广",
+"t": "g",
+"d": "Chỗ ngồi 坐 trong nhà 广. Vừa gợi âm vừa gợi nghĩa.",
+"w": "座位",
+"wp": "zuòwèi",
+"wm": "chỗ ngồi",
+"x": "这个座位有人吗？",
+"xv": "Chỗ này có người ngồi chưa?",
+"ph": "坐 toạ",
+"l": 2,
+"r": {
+"广": [
+0,
+1,
+2
+]
+}
+},
+"应": {
+"p": "yīng",
+"h": "ưng",
+"m": "nên, phải",
+"s": "广",
+"t": "s",
+"d": "Giản thể của 應, vốn thuộc bộ 心. Nay chỉ còn 广 ở ngoài nên xếp ở đây cho dễ tra.",
+"w": "应该",
+"wp": "yīnggāi",
+"wm": "nên",
+"x": "你应该多休息。",
+"xv": "Bạn nên nghỉ ngơi nhiều.",
+"ph": "",
+"l": 2,
+"r": {
+"广": [
+0,
+1,
+2
+]
+}
+},
+"病": {
+"p": "bìng",
+"h": "bệnh",
+"m": "bệnh",
+"s": "疒",
+"t": "g",
+"d": "Ốm.",
+"w": "生病",
+"wp": "shēngbìng",
+"wm": "bị ốm",
+"x": "他生病了。",
+"xv": "Anh ấy bị ốm rồi.",
+"ph": "丙 bính",
+"l": 1,
+"r": {
+"疒": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"疼": {
+"p": "téng",
+"h": "đông",
+"m": "đau",
+"s": "疒",
+"t": "g",
+"d": "Đau.",
+"w": "头疼",
+"wp": "tóuténg",
+"wm": "đau đầu",
+"x": "我头疼。",
+"xv": "Tôi đau đầu.",
+"ph": "冬 đông",
+"l": 2,
+"r": {
+"疒": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"痛": {
+"p": "tòng",
+"h": "thống",
+"m": "đau",
+"s": "疒",
+"t": "g",
+"d": "Đau.",
+"w": "痛苦",
+"wp": "tòngkǔ",
+"wm": "đau khổ",
+"x": "他觉得很痛苦。",
+"xv": "Anh ấy cảm thấy rất đau khổ.",
+"ph": "甬 dũng",
+"l": 3,
+"r": {
+"疒": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"疗": {
+"p": "liáo",
+"h": "liệu",
+"m": "chữa bệnh",
+"s": "疒",
+"t": "s",
+"d": "Chữa bệnh. Giản thể của 療.",
+"w": "治疗",
+"wp": "zhìliáo",
+"wm": "chữa trị",
+"x": "他在医院治疗。",
+"xv": "Anh ấy đang chữa trị ở bệnh viện.",
+"ph": "了 liễu",
+"l": 4,
+"r": {
+"疒": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"雪": {
+"p": "xuě",
+"h": "tuyết",
+"m": "tuyết",
+"s": "雨",
+"t": "m",
+"d": "Mưa 雨 mà tay 彐 hứng được là tuyết. Gốc thật: phần dưới viết gọn từ 彗, vốn gợi âm.",
+"w": "下雪",
+"wp": "xià xuě",
+"wm": "tuyết rơi",
+"x": "昨天下雪了。",
+"xv": "Hôm qua tuyết rơi.",
+"ph": "",
+"l": 2,
+"r": {
+"雨": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+]
+}
+},
+"雷": {
+"p": "léi",
+"h": "lôi",
+"m": "sấm",
+"s": "雨",
+"t": "h",
+"d": "Tiếng ầm trong cơn mưa. 田 vốn là hình sấm lăn, không phải ruộng.",
+"w": "打雷",
+"wp": "dǎléi",
+"wm": "có sấm",
+"x": "外面打雷了。",
+"xv": "Bên ngoài có sấm.",
+"ph": "",
+"l": 4,
+"r": {
+"雨": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+]
+}
+},
+"需": {
+"p": "xū",
+"h": "nhu",
+"m": "cần",
+"s": "雨",
+"t": "g",
+"d": "Nghĩa gốc là gặp mưa phải chờ, sau thành cần.",
+"w": "需要",
+"wp": "xūyào",
+"wm": "cần",
+"x": "你需要什么？",
+"xv": "Bạn cần gì?",
+"ph": "",
+"l": 3,
+"r": {
+"雨": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7
+]
+}
+},
+"穿": {
+"p": "chuān",
+"h": "xuyên",
+"m": "mặc; xuyên qua",
+"s": "穴",
+"t": "h",
+"d": "Răng 牙 khoét lỗ 穴: xuyên qua. Mặc áo là xỏ người qua áo.",
+"w": "穿衣服",
+"wp": "chuān yīfu",
+"wm": "mặc quần áo",
+"x": "他穿了一件红衣服。",
+"xv": "Anh ấy mặc một chiếc áo đỏ.",
+"ph": "",
+"l": 1,
+"r": {
+"穴": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"窗": {
+"p": "chuāng",
+"h": "song",
+"m": "cửa sổ",
+"s": "穴",
+"t": "g",
+"d": "Cửa sổ là lỗ mở trên tường.",
+"w": "窗户",
+"wp": "chuānghu",
+"wm": "cửa sổ",
+"x": "请打开窗户。",
+"xv": "Hãy mở cửa sổ ra.",
+"ph": "囱 song",
+"l": 4,
+"r": {
+"穴": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"突": {
+"p": "tū",
+"h": "đột",
+"m": "đột nhiên",
+"s": "穴",
+"t": "h",
+"d": "Con chó 犬 bất ngờ lao ra khỏi hang 穴.",
+"w": "突然",
+"wp": "tūrán",
+"wm": "đột nhiên",
+"x": "他突然走了。",
+"xv": "Anh ấy đột nhiên bỏ đi.",
+"ph": "",
+"l": 3,
+"r": {
+"穴": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"碗": {
+"p": "wǎn",
+"h": "oản",
+"m": "bát",
+"s": "石",
+"t": "g",
+"d": "Bát xưa làm bằng đá, sành.",
+"w": "一碗",
+"wp": "yì wǎn",
+"wm": "một bát",
+"x": "我吃了两碗饭。",
+"xv": "Tôi ăn hai bát cơm.",
+"ph": "宛 uyển",
+"l": 2,
+"r": {
+"石": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"破": {
+"p": "pò",
+"h": "phá",
+"m": "vỡ, rách",
+"s": "石",
+"t": "g",
+"d": "Đá vỡ.",
+"w": "破坏",
+"wp": "pòhuài",
+"wm": "phá hoại",
+"x": "杯子破了。",
+"xv": "Cái cốc vỡ rồi.",
+"ph": "皮 bì",
+"l": 3,
+"r": {
+"石": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"硬": {
+"p": "yìng",
+"h": "ngạnh",
+"m": "cứng",
+"s": "石",
+"t": "g",
+"d": "Cứng như đá.",
+"w": "很硬",
+"wp": "hěn yìng",
+"wm": "rất cứng",
+"x": "这个面包太硬了。",
+"xv": "Cái bánh mì này cứng quá.",
+"ph": "更 canh",
+"l": 5,
+"r": {
+"石": [
+0,
+1,
+2,
+3,
+4
+]
+}
+},
+"糖": {
+"p": "táng",
+"h": "đường",
+"m": "đường, kẹo",
+"s": "米",
+"t": "g",
+"d": "Kẹo mạch nha xưa nấu từ gạo, lúa.",
+"w": "吃糖",
+"wp": "chī táng",
+"wm": "ăn kẹo",
+"x": "孩子喜欢吃糖。",
+"xv": "Trẻ con thích ăn kẹo.",
+"ph": "唐 đường",
+"l": 3,
+"r": {
+"米": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"粮": {
+"p": "liáng",
+"h": "lương",
+"m": "lương thực",
+"s": "米",
+"t": "g",
+"d": "Lương thực là gạo thóc.",
+"w": "粮食",
+"wp": "liángshi",
+"wm": "lương thực",
+"x": "不要浪费粮食。",
+"xv": "Đừng lãng phí lương thực.",
+"ph": "良 lương",
+"l": 4,
+"r": {
+"米": [
+0,
+1,
+2,
+3,
+4,
+5
+]
+}
+},
+"学": {
+"p": "xué",
+"h": "học",
+"m": "học",
+"s": "子",
+"t": "s",
+"d": "Đứa trẻ 子 ngồi dưới mái nhà học. Giản thể của 學.",
+"w": "学习",
+"wp": "xuéxí",
+"wm": "học tập",
+"x": "我在大学学中文。",
+"xv": "Tôi học tiếng Trung ở đại học.",
+"ph": "",
+"l": 1,
+"r": {
+"子": [
+5,
+6,
+7
+]
+}
+},
+"存": {
+"p": "cún",
+"h": "tồn",
+"m": "còn; cất giữ",
+"s": "子",
+"t": "m",
+"d": "giữ gìn đứa trẻ 子 cho còn mãi.",
+"w": "存钱",
+"wp": "cún qián",
+"wm": "gửi tiền",
+"x": "我去银行存钱。",
+"xv": "Tôi ra ngân hàng gửi tiền.",
+"ph": "",
+"l": 3,
+"r": {
+"子": [
+3,
+4,
+5
+]
+}
+},
+"辆": {
+"p": "liàng",
+"h": "lượng",
+"m": "(lượng từ) xe",
+"s": "车",
+"t": "g",
+"d": "Đếm xe. 两 là hai: xe có hai bánh.",
+"w": "一辆车",
+"wp": "yí liàng chē",
+"wm": "một chiếc xe",
+"x": "他买了一辆车。",
+"xv": "Anh ấy mua một chiếc xe.",
+"ph": "两 lưỡng",
+"l": 2,
+"r": {
+"车": [
+0,
+1,
+2,
+3
+]
+}
+},
+"轻": {
+"p": "qīng",
+"h": "khinh",
+"m": "nhẹ",
+"s": "车",
+"t": "g",
+"d": "Nghĩa gốc là xe nhẹ. Phần phải là phần âm, cũng gặp trong 经 (kinh).",
+"w": "年轻",
+"wp": "niánqīng",
+"wm": "trẻ",
+"x": "这个包很轻。",
+"xv": "Cái túi này rất nhẹ.",
+"ph": "",
+"l": 2,
+"r": {
+"车": [
+0,
+1,
+2,
+3
+]
+}
+},
+"输": {
+"p": "shū",
+"h": "thâu",
+"m": "chuyển; thua",
+"s": "车",
+"t": "g",
+"d": "Nghĩa gốc là chở bằng xe.",
+"w": "输了",
+"wp": "shū le",
+"wm": "thua rồi",
+"x": "我们输了。",
+"xv": "Chúng tôi thua rồi.",
+"ph": "俞 du",
+"l": 3,
+"r": {
+"车": [
+0,
+1,
+2,
+3
+]
+}
+},
+"骑": {
+"p": "qí",
+"h": "kỵ",
+"m": "cưỡi, đi (xe đạp)",
+"s": "马",
+"t": "g",
+"d": "Cưỡi ngựa.",
+"w": "骑车",
+"wp": "qí chē",
+"wm": "đi xe đạp",
+"x": "我骑车去学校。",
+"xv": "Tôi đạp xe đến trường.",
+"ph": "奇 kỳ",
+"l": 2,
+"r": {
+"马": [
+0,
+1,
+2
+]
+}
+},
+"驾": {
+"p": "jià",
+"h": "giá",
+"m": "lái, điều khiển",
+"s": "马",
+"t": "g",
+"d": "Điều khiển xe ngựa.",
+"w": "驾驶",
+"wp": "jiàshǐ",
+"wm": "lái xe",
+"x": "他在学驾车。",
+"xv": "Anh ấy đang học lái xe.",
+"ph": "加 gia",
+"l": 5,
+"r": {
+"马": [
+5,
+6,
+7
+]
+}
+},
+"买": {
+"p": "mǎi",
+"h": "mãi",
+"m": "mua",
+"x": "我想买一件衣服。",
+"xv": "Tôi muốn mua một cái áo.",
+"l": 1
+},
+"卖": {
+"p": "mài",
+"h": "mại",
+"m": "bán",
+"x": "这家店卖水果。",
+"xv": "Tiệm này bán trái cây.",
+"l": 2
+},
+"己": {
+"p": "jǐ",
+"h": "kỷ",
+"m": "bản thân",
+"x": "我自己做饭。",
+"xv": "Tôi tự nấu cơm.",
+"l": 2
+},
+"已": {
+"p": "yǐ",
+"h": "dĩ",
+"m": "đã",
+"x": "他已经走了。",
+"xv": "Anh ấy đã đi rồi.",
+"l": 2
+},
+"人": {
+"p": "rén",
+"h": "nhân",
+"m": "người",
+"x": "这里有很多人。",
+"xv": "Ở đây có rất nhiều người.",
+"l": 1
+},
+"入": {
+"p": "rù",
+"h": "nhập",
+"m": "vào",
+"x": "请从这里入口进。",
+"xv": "Mời vào từ lối vào này.",
+"l": 2
+},
+"八": {
+"p": "bā",
+"h": "bát",
+"m": "tám",
+"x": "我八点上班。",
+"xv": "Tôi đi làm lúc 8 giờ.",
+"l": 1
+},
+"大": {
+"p": "dà",
+"h": "đại",
+"m": "to, lớn",
+"x": "这个房间很大。",
+"xv": "Căn phòng này rất to.",
+"l": 1
+},
+"太": {
+"p": "tài",
+"h": "thái",
+"m": "quá",
+"x": "太贵了！",
+"xv": "Đắt quá!",
+"l": 1
+},
+"天": {
+"p": "tiān",
+"h": "thiên",
+"m": "trời, ngày",
+"x": "今天天气很好。",
+"xv": "Hôm nay thời tiết rất đẹp.",
+"l": 1
+},
+"夫": {
+"p": "fū",
+"h": "phu",
+"m": "chồng, người đàn ông",
+"x": "她丈夫是医生。",
+"xv": "Chồng cô ấy là bác sĩ.",
+"l": 3
+},
+"日": {
+"p": "rì",
+"h": "nhật",
+"m": "mặt trời, ngày",
+"x": "今天是我的生日。",
+"xv": "Hôm nay là sinh nhật tôi.",
+"l": 1
+},
+"目": {
+"p": "mù",
+"h": "mục",
+"m": "mắt; mục",
+"x": "我喜欢这个节目。",
+"xv": "Tôi thích chương trình này.",
+"l": 2
+},
+"白": {
+"p": "bái",
+"h": "bạch",
+"m": "trắng",
+"x": "她穿白色的鞋。",
+"xv": "Cô ấy đi giày trắng.",
+"l": 1
+},
+"未": {
+"p": "wèi",
+"h": "vị",
+"m": "chưa",
+"x": "未来会更好。",
+"xv": "Tương lai sẽ tốt hơn.",
+"l": 4
+},
+"末": {
+"p": "mò",
+"h": "mạt",
+"m": "cuối",
+"x": "周末你做什么？",
+"xv": "Cuối tuần bạn làm gì?",
+"l": 2
+},
+"千": {
+"p": "qiān",
+"h": "thiên",
+"m": "nghìn",
+"x": "这个手机三千块。",
+"xv": "Điện thoại này ba nghìn tệ.",
+"l": 2
+},
+"干": {
+"p": "gàn",
+"h": "cán",
+"m": "làm",
+"x": "你在干什么？",
+"xv": "Bạn đang làm gì đấy?",
+"l": 1
+},
+"午": {
+"p": "wǔ",
+"h": "ngọ",
+"m": "trưa",
+"x": "我中午不回家。",
+"xv": "Buổi trưa tôi không về nhà.",
+"l": 1
+},
+"牛": {
+"p": "niú",
+"h": "ngưu",
+"m": "bò",
+"x": "我早上喝牛奶。",
+"xv": "Buổi sáng tôi uống sữa bò.",
+"l": 1
+},
+"我": {
+"p": "wǒ",
+"h": "ngã",
+"m": "tôi",
+"x": "我是越南人。",
+"xv": "Tôi là người Việt Nam.",
+"l": 1
+},
+"左": {
+"p": "zuǒ",
+"h": "tả",
+"m": "trái",
+"x": "往左走。",
+"xv": "Đi về bên trái.",
+"l": 1
+},
+"右": {
+"p": "yòu",
+"h": "hữu",
+"m": "phải",
+"x": "银行在学校右边。",
+"xv": "Ngân hàng ở bên phải trường học.",
+"l": 1
+},
+"见": {
+"p": "jiàn",
+"h": "kiến",
+"m": "gặp, thấy",
+"x": "明天见！",
+"xv": "Mai gặp nhé!",
+"l": 1
+},
+"贝": {
+"p": "bèi",
+"h": "bối",
+"m": "vỏ sò; báu",
+"x": "宝贝，快睡觉吧。",
+"xv": "Bé cưng, mau ngủ đi.",
+"l": 4
+},
+"名": {
+"p": "míng",
+"h": "danh",
+"m": "tên",
+"x": "你叫什么名字？",
+"xv": "Bạn tên là gì?",
+"l": 1
+},
+"各": {
+"p": "gè",
+"h": "các",
+"m": "mỗi, các",
+"x": "各位老师好！",
+"xv": "Chào các thầy cô!",
+"l": 3
+}
+}
+}
