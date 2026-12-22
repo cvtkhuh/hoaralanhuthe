@@ -117,7 +117,7 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
 
   function open(id, part, back) {
     const e = L.find(x => x.id === id); PY = e.l === 1; const K = e.pl, who = WHO[K], exam = e.id.startsWith('de-') && !e.e.length, doc = !!e.p;
-    const first = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(first[k] || []), ...e.st[k]].map(s => [k, s]);
+    const lead = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(lead[k] || []), ...e.st[k]].map(s => [k, s]);
     const order = exam ? ['ngu', 'nghe', 'doc', 'viet', 'noi'] : doc ? ['doc', 'nghe', 'noi', 'ngu', 'viet'] : PARTS;
     const steps = part ? of(part) : [...(exam ? [['khoi', ['intro']]] : warmUp(e).map(s => ['khoi', s])), ...order.flatMap(of)];
     const tot = steps.length + 1; let n = 0, now = '';
