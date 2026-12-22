@@ -42,12 +42,11 @@ window.look = (() => {
   function use(l) {
     now = l || {}; const st = document.documentElement.style, b = bases(now), v = shades(b), same = plain(now);
     for (const k in v) same ? st.removeProperty(k) : st.setProperty(k, v[k]);
-    const t = document.documentElement.dataset.theme, night = t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-    const outside = night ? (same ? '#173a57' : mix(b.air, '#0d1a30', .78)) : b.air, white = contrast(outside, WHITE) >= contrast(outside, INK) || same;
+    /* the page around the picture: a soft tint of the set's sky, the same by day and night; only a night set stays dark */
+    const outside = same ? '#b5dcf0' : lum(b.air) < .12 ? b.air : mix(b.air, '#ffffff', .38), white = contrast(outside, WHITE) >= contrast(outside, INK);
     st.setProperty('--sky', outside); st.setProperty('--head', white ? WHITE : INK); st.setProperty('--heads', white ? '0 2px 0 #3a2a26' : 'none');
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = outside;
   }
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => use(now));
   /* pen colours for the writing boards: plain values, the stroke library cannot read variables */
   const pens = sand => { const v = shades(bases(now)), s = plain(now); return sand ? {strokeColor: '#5a3719', drawingColor: '#5a3719', outlineColor: s ? '#cfae6e' : mix(v['--sand'], '#7a5020', .3)} : {strokeColor: INK, drawingColor: v['--red'], outlineColor: s ? '#dccfb4' : mix(v['--panel'], '#6d5a50', .24)}; };
   /* a postcard of the village in the colours of a set */

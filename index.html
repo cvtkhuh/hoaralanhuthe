@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 /* every colour that a colour set may change; look.js overrides them */
-:root{color-scheme:light;--ink:#2b1f1c;--mute:#6d5a50;--line:#cbbb9d;--grid:#e3b8ae;--sky:#1fa3c1;--head:#fffaf0;--heads:0 2px 0 #3a2a26;--air:#1fa3c1;--cloud:#eef8ea;--cloudd:#b9e0d8;--sea0:#63b7c4;--sea1:#2c8fae;--sea2:#1d6d94;--sea3:#195c82;--sea4:#154a6c;--far:#3b7892;--rock:#4b7087;--rockd:#345469;--hill:#3f9a78;--hilld:#1f6a68;--hille:#2f8f6e;--grass:#8dbb6d;--mint:#cfe3d6;--sand:#ecd59a;--sandd:#d9c08c;--sandl:#f3e2b3;--roof:#c9343a;--roofd:#972831;--trim:#2f8f86;--trimd:#205f7a;--gold:#f6d68a;--wood:#b5713c;--woodd:#8a4f26;--panel:#fbf6e4;--bg:#fffdf6;--pen:#3a2a26;--red:#b3201c;--hot:#c9343a;--btn:#2a7d78;--plank:#a96735}
+:root{color-scheme:light;--ink:#2b1f1c;--mute:#6d5a50;--line:#cbbb9d;--grid:#e3b8ae;--sky:#b5dcf0;--head:#2b1f1c;--heads:none;--air:#1fa3c1;--cloud:#eef8ea;--cloudd:#b9e0d8;--sea0:#63b7c4;--sea1:#2c8fae;--sea2:#1d6d94;--sea3:#195c82;--sea4:#154a6c;--far:#3b7892;--rock:#4b7087;--rockd:#345469;--hill:#3f9a78;--hilld:#1f6a68;--hille:#2f8f6e;--grass:#8dbb6d;--mint:#cfe3d6;--sand:#ecd59a;--sandd:#d9c08c;--sandl:#f3e2b3;--roof:#c9343a;--roofd:#972831;--trim:#2f8f86;--trimd:#205f7a;--gold:#f6d68a;--wood:#b5713c;--woodd:#8a4f26;--panel:#fbf6e4;--bg:#fffdf6;--pen:#3a2a26;--red:#b3201c;--hot:#c9343a;--btn:#2a7d78;--plank:#a96735}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .han{font-family:"Noto Serif SC","Songti SC",serif}
@@ -238,7 +238,7 @@ function home(){
   const inDeck=WORDS.filter(x=>S.deck==='12'?x.l<=2:x.l==+S.deck),doneDeck=inDeck.filter(x=>S.cards[x.w]).length;
   const wrong=Object.values(S.cards).filter(c=>c.wrong).length;
   const next=due?'nha':nl?'bai':'ben';
-  const hello=due?['ong',`Có ${due} từ trong sổ đang nhoè dần. Con viết lại giúp ông trước nhé.`]:nl?['na',`Anh Khánh ơi, triều rút rồi! Mình ra cát viết ${nl} từ mới đi.`]:['hai',sea?`Việc trên bờ xong rồi. Ngoài vịnh còn ${sea} chữ quen đang bơi.`:'Việc trên bờ xong rồi. Biển êm, ra khơi một vòng thôi.'];
+  const hello=due?['ong',`Có ${due} từ trong sổ đang nhoè dần. Con viết lại giúp ông trước nhé.`]:nl?['na',`Chị Demian ơi, triều rút rồi! Mình ra cát viết ${nl} từ mới đi.`]:['hai',sea?`Việc trên bờ xong rồi. Ngoài vịnh còn ${sea} chữ quen đang bơi.`:'Việc trên bờ xong rồi. Biển êm, ra khơi một vòng thôi.'];
   const job=(k,id,t,sub,b,on)=>`<div class="job"><span class="ic">${V.face(V.PLACE[k].who)}</span><div><b>${t}</b><span>${sub}</span></div><button class="b ${k===next?'r':'o'}" id="${id}" ${on?'':'disabled'}>${b}</button></div>`;
   $('#app').innerHTML=`<div class="two">${V.map({nha:due,bai:nl,ben:sea,luoi:wrong},next,harbour.kit.boat(S.game.boat))}
   <div>${V.talk(hello[0],esc(hello[1]))}
@@ -280,7 +280,7 @@ function learn(list){
         paint();
         writer=makeWriter($('#tz'),c,{showOutline:step>0&&step<3},1,true);
         if(step===0){writer.animateCharacter();tell('Xem thứ tự nét, đọc tên từng nét theo, rồi bấm “Bước tiếp”.');return}
-        tell(step===3?'Giờ thì tự nhớ nha, em xoá hết rồi.':'Viết đè lên vết mờ trên cát đi anh.');
+        tell(step===3?'Giờ thì tự nhớ nha, em xoá hết rồi.':'Viết đè lên vết mờ trên cát đi chị.');
         writer.quiz({leniency:1.1,onCorrectStroke:()=>snd.play('sand'),onMistake:()=>snd.play('stray'),onComplete:s=>{
           const m=s.totalMistakes,ok=m<=1;
           tell(ok?'Đúng rồi! '+V.pick('na',true):`Lệch ${m} nét. `+V.pick('na',false),ok?'good':'bad');
@@ -450,7 +450,7 @@ const blank=x=>(c,show)=>esc(x.x).split(esc(c)).join(`<u>${show?esc(c):'&nbsp;'}
 function bothu(){
   if(!M){$('#app').innerHTML='<p>Không tải được bài bộ thủ. Hãy tải lại trang.</p>';return}
   const due=matDue(),r=nextRad(),done=Object.keys(S.mat.rad).length,n=Object.keys(S.mat.c).length;
-  $('#app').innerHTML=`<div class="two">${V.scene('tra',r?`Uống trà đã. Hôm nay mình kể Khánh nghe về bộ ${esc(r.g)} nhé.`:'Kể hết các gốc chữ rồi. Giờ thì ôn lại chuyện cũ thôi.')}<div>
+  $('#app').innerHTML=`<div class="two">${V.scene('tra',r?`Uống trà đã. Hôm nay mình kể Demian nghe về bộ ${esc(r.g)} nhé.`:'Kể hết các gốc chữ rồi. Giờ thì ôn lại chuyện cũ thôi.')}<div>
   ${due.length?`<div class="card" style="margin-bottom:12px"><h2>Nhớ lại ${due.length} chữ trước đã</h2><p class="note">Khoảng ${Math.max(1,Math.round(Math.min(due.length,20)/5))} phút. Xong rồi hãy học bộ mới.</p><button class="b r" id="rv">Nhớ lại ngay</button></div>`:''}
   ${r?`<div class="card hero"><div class="gl han">${esc(r.g)}</div><div><h2>Bộ ${esc(r.h)}: ${esc(r.m)}</h2><p style="margin:4px 0 12px">Mở ra ${r.k.length} chữ: <span class="han" style="font-size:20px">${r.k.map(esc).join(' ')}</span></p><button class="b ${due.length?'':'r'}" id="nx">Học bộ này</button></div></div>`:'<div class="card"><h2>Bạn đã học hết các bộ ở đây</h2><p>Mỗi ngày chỉ cần vào nhớ lại các chữ đến hạn.</p></div>'}</div></div>
   <p class="note" style="margin-top:14px">Bộ thủ cho biết chữ nói về chuyện gì. Phần còn lại thường gợi âm, và âm Hán Việt giúp bạn nhận ra. Mỗi ngày một bộ là đủ. Ra khơi cũng là học các bộ này, theo lối câu cá.</p><button class="b o" id="port">Ra bến thuyền</button>

@@ -21,7 +21,7 @@ window.makeSea = api => {
     <path d="M-20 46Q-24 18-10 11Q2 7 13 12Q23 20 20 46Z" fill="#f4edd3" ${O}/><path d="M-20 46Q-23 24-14 15Q-10 32-4 46Z" fill="#cfd8c4"/><path d="M2 18Q4 30 3 44M-13 28Q-9 34-10 42" ${L}/>
     <path d="M9 17Q20 30 32 20L36 25Q24 41 6 32Z" fill="#f4edd3" ${O}/><circle cx="34" cy="20" r="4.6" fill="#f0b994" ${O}/>
     <path d="M-12 9Q0 20 13 10L15 16Q2 26-13 17Z" fill="var(--roof)" ${O}/><path class="flap" d="M-10 17L-17 30L-9 28L-6 20Z" fill="var(--roof)" ${O}/>
-    <path d="M-13-8Q-14 11 1 13Q15 12 14-8Z" fill="#f7c9a6" ${O}/><path d="M-13-7Q-15 4-8 8Q-10-2-6-8Z" fill="var(--pen)"/><g class="blink"><circle cx="3" cy="3" r="1.5" fill="var(--pen)"/><circle cx="10" cy="3" r="1.5" fill="var(--pen)"/></g><path d="M5 8Q7.500 10 9.500 7.500" ${L}/><circle cx="-1" cy="7" r="2.400" fill="#ee9a86"/>
+    <path d="M-13-8Q-14 11 1 13Q15 12 14-8Z" fill="#f7c9a6" ${O}/><path d="M-14-9Q-23 6-17 20Q-8 22-4 15Q-9 4-5-8Z" fill="#4a342c" ${O}/><path d="M-15 17Q-9 22-14 26Q-8 31-13 37Q-19 33-17 28Q-21 23-15 17Z" fill="#4a342c" ${O}/><g class="blink"><circle cx="3" cy="3" r="1.5" fill="var(--pen)"/><circle cx="10" cy="3" r="1.5" fill="var(--pen)"/></g><path d="M5 8Q7.500 10 9.500 7.500" ${L}/><circle cx="-1" cy="7" r="2.400" fill="#ee9a86"/>
     <path d="M-28-5Q-12-18 1-31Q14-18 30-6Q2 4-28-5Z" fill="#f3dc9c" ${O}/><path d="M-28-5Q-12-18 1-31Q-4-14-6-1.500Q-18-2-28-5Z" fill="#d2b06a"/><path d="M-18-9Q2-3 21-10M-10-17Q2-13 13-18" ${L}/><path d="M-28-5Q-12-18 1-31Q14-18 30-6Q2 4-28-5Z" fill="none" ${O}/></g></g>`;
   const eye = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="var(--panel)" ${O}/><circle cx="${x + 2}" cy="${y}" r="4.500" fill="var(--pen)"/>`;
   const HULL = [

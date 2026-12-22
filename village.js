@@ -13,11 +13,11 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     ben: {n: 'Bến thuyền', job: 'ra khơi câu chữ', who: 'hai'}
   };
   const SAY = {
-    na: {good: ['Đẹp quá anh Khánh ơi!', 'Em cũng viết được rồi nè!', 'Huy Hùng suýt giẫm lên chữ đó.'], bad: ['Sóng xoá đi, mình viết lại nha.', 'Em cũng viết ngược hoài à.', 'Từ từ thôi anh.']},
+    na: {good: ['Đẹp quá chị Demian ơi!', 'Em cũng viết được rồi nè!', 'Huy Hùng suýt giẫm lên chữ đó.'], bad: ['Sóng xoá đi, mình viết lại nha.', 'Em cũng viết ngược hoài à.', 'Từ từ thôi chị.']},
     ong: {good: ['Chữ về sổ rồi đấy con.', 'Nét này giống ông viết hồi trẻ.', 'Ừ, đúng nó đấy.'], bad: ['Không sao, sổ còn nhiều trang.', 'Chữ này ông cũng hay quên.', 'Hồi trước ông viết mấy lần mới nhớ.']},
     den: {good: ['Nghe rõ. Ghi đúng.', 'Tai cháu thính đấy.', 'Tốt. Chú đọc tiếp nhé.'], bad: ['Gió to quá, nghe nhầm là thường.', 'Từ này nghe dễ lẫn thật.', 'Không vội. Đèn còn sáng lâu.']},
     tu: {good: ['Mắt lưới này chắc rồi.', 'Khéo tay đấy cháu.', 'Vậy là khỏi lọt nữa.'], bad: ['Lưới nào chẳng có lúc rách.', 'Mắt này để bà buộc tạm.', 'Chỗ này bà vá mấy lần rồi đấy.']},
-    vu: {good: ['Đúng rồi. Uống ngụm trà đã.', 'Nhìn gốc là ra chữ nhỉ.', 'Khánh nhớ nhanh thật.'], bad: ['Hồi nhỏ mình cũng nhầm chữ này.', 'Nhìn lại phần gốc xem.', 'Trà còn nóng, cứ từ từ.']},
+    vu: {good: ['Đúng rồi. Uống ngụm trà đã.', 'Nhìn gốc là ra chữ nhỉ.', 'Demian nhớ nhanh thật.'], bad: ['Hồi nhỏ mình cũng nhầm chữ này.', 'Nhìn lại phần gốc xem.', 'Trà còn nóng, cứ từ từ.']},
     hai: {good: [''], bad: ['']}
   };
   const pick = (k, ok) => { const l = SAY[k][ok ? 'good' : 'bad']; return l[Math.floor(Math.random() * l.length)]; };
