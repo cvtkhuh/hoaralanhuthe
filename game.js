@@ -106,13 +106,13 @@ window.makeSea = api => {
       <button class="gobtn" id="sail">Ra khơi</button></div></div>
     <p class="note" style="margin-top:14px"><b>Cách câu chữ:</b> bộ thủ là mồi, con cá mang nửa còn lại. Ghép đúng gốc với đúng cá thì chữ trở về sổ. Cứ thong thả, biển không vội.</p>
     <p class="note">${api.syncLine()}</p>
-    <div class="row"><button class="b o" id="book">Quán trà: bộ thủ và tra chữ</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" data-snd="text"></button></div>
+    <div class="row"><button class="b o" id="book">Sang Quán trà</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" data-snd="text"></button></div>
     <div class="sec"><h2>Cuốn sổ của ông</h2><p class="note">${pages.length ? `${pages.length} trang đã có chữ. Chữ mờ là chữ biển đang mượn lại, ra khơi sẽ gặp.` : 'Những trang giấy còn trắng. Chữ câu được sẽ chép vào đây.'}</p>
       ${pages.map(x => { const e = T.rad[rid(x)]; return `<details class="leafs"><summary><span class="han hot">${esc(x.g)}</span> ${esc(e.t)}</summary><div class="chips">${x.k.map(c => `<button data-c="${esc(c)}" class="${S.mat.c[c] && S.mat.c[c].due <= t ? 'dim' : ''}">${esc(c)}</button>`).join('')}</div><p class="han" style="font-size:20px;margin:6px 0 0">${esc(e.q[0])}</p><p class="note" style="margin:2px 0 8px">${esc(e.q[2])}</p><button class="b o" data-r="${esc(rid(x))}">Đọc lại ngày này</button></details>`; }).join('')}
       ${past.length ? `<details class="leafs"><summary>Những ngày thường</summary><div class="row" style="margin:8px 0">${past.map(id => `<button class="b o" data-d="${id}">${esc(T.days[id].t)}</button>`).join('')}</div></details>` : ''}</div>
     <div class="sec"><h2>Hải đồ</h2><p class="note">Phao kem là nơi đã ghé, phao đỏ là nơi sắp tới, số trên phao là chữ đang bơi về. Chạm để ghé nơi nào bạn thích.</p>
       <div class="chart" id="map">${M.rad.map((x, i) => { const n = dueIn(x); return `<button data-i="${i}" class="${S.mat.rad[rid(x)] ? 'ok' : x === r ? 'nx' : ''}"><b>${esc(x.g)}</b>${esc(x.m.split(/[,(]/)[0])}${n ? `<i>${n}</i>` : ''}</button>`; }).join('')}</div></div>
-    <div class="sec"><h2>Bến thuyền</h2><p class="note">Chọn chiếc nào hôm nay cũng được. Thuyền khác sẽ đến khi câu chuyện tới.</p>
+    <div class="sec"><h2>Thuyền ở bến</h2><p class="note">Chọn chiếc nào hôm nay cũng được. Thuyền khác sẽ đến khi câu chuyện tới.</p>
       <div class="yard" id="yard">${BOATS.map(([n], i) => mine(i) ? `<div>${boat(i)}<b>${n}</b><button class="b ${g.boat === i ? '' : 'o'}" data-i="${i}" ${g.boat === i ? 'disabled' : ''}>${g.boat === i ? 'Đang đi' : 'Đi chiếc này'}</button></div>` : '').join('')}</div></div>`;
     $('#sail').onclick = () => trip(due.slice(0, LIMIT), withNew ? r : null, true);
     $('#book').onclick = () => go('bothu');

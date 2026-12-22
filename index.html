@@ -109,12 +109,13 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <button class="sndb" id="hue" aria-label="Đổi màu của làng"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4Q29 4 29 15Q29 21 22 20Q17 19 18 24Q19 28 14 28Q3 26 3 16Q4 5 16 4Z" fill="var(--panel)" stroke="var(--pen)" stroke-width="2"/><circle cx="10" cy="13" r="2.800" fill="var(--roof)"/><circle cx="17" cy="9.500" r="2.800" fill="var(--gold)"/><circle cx="23.500" cy="13" r="2.800" fill="var(--sea1)"/><circle cx="10" cy="20.500" r="2.800" fill="var(--hill)"/></svg></button>
 <button class="sndb" data-snd></button>
 <nav id="nav" aria-label="Các nơi trong làng">
-<button data-v="home" aria-current="true"><i></i>Làng</button>
-<button data-v="khoi"><i></i>Ra khơi</button>
-<button data-v="nghe"><i></i>Nghe viết</button>
-<button data-v="bothu"><i></i>Bộ thủ</button>
-<button data-v="sai"><i></i>Chữ sai</button>
-<button data-v="cai"><i></i>Cài đặt</button>
+<button data-v="home" aria-current="true"><i></i><span>Làng<small>bản đồ</small></span></button>
+<button data-v="khoi"><i></i><span>Bến thuyền<small>câu chữ</small></span></button>
+<button data-v="bothu"><i></i><span>Quán trà<small>bộ thủ</small></span></button>
+<button data-v="nghe"><i></i><span>Hải đăng<small>nghe viết</small></span></button>
+<button data-v="sai"><i></i><span>Sân lưới<small>chữ hay sai</small></span></button>
+<button data-v="quanh"><i></i><span>Quanh làng<small>dạo chơi</small></span></button>
+<button data-v="cai"><i></i><span>Rương đồ<small>cài đặt</small></span></button>
 </nav></div></header>
 <main class="wrap" id="app"><p>Đang tải dữ liệu chữ…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
@@ -124,6 +125,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="tale.js"></script>
 <script src="game.js"></script>
 <script src="village.js"></script>
+<script src="life.js"></script>
 <script src="gist.js"></script>
 <script src="sync.js"></script>
 <script>
@@ -144,7 +146,7 @@ const PRICE=[0,60,200,500,1000];
 /* fills in what older saves lack; xu is kept from the first version of the game but no longer shown */
 function tidy(){
   S.mat=S.mat||{};S.mat.rad=S.mat.rad||{};S.mat.c=S.mat.c||{};
-  const g=S.game=S.game||{};g.own=g.own||[0];g.big=g.big||{};g.vg=g.vg||{};g.boat=g.boat||0;
+  const g=S.game=S.game||{};g.own=g.own||[0];g.big=g.big||{};g.vg=g.vg||{};g.boat=g.boat||0;g.life=g.life||{};
   const spent=()=>g.own.reduce((n,i)=>n+(PRICE[i]||0),0),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
   if(!g.led)g.led={[DEV]:(g.xu||0)+spent()};
   if(!g.tr)g.tr={[DEV]:g.trips||0};
@@ -211,19 +213,20 @@ function grade(w,ok){
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null;
+let view='home',seq=0,V=null,harbour=null,LIFE=null;
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
 const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),400)};
 function go(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
-  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===v);
-  ({home,khoi,bothu,nghe,sai,cai})[v]();scrollTo(0,0)}
+  for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(V&&V.ROUND[v]?'quanh':v));
+  (({home,khoi,bothu,nghe,sai,cai,quanh})[v]||(()=>LIFE.page(v)))();
+  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go('quanh');scrollTo(0,0)}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 /* a lesson takes the whole screen: the menu goes away, the sun shows how far the day has come */
 function frame(k,at,tot,html,back){
   seq++;document.body.className='lesson at-'+k;snd.scene(k==='bai'?'beach':'');
-  $('#app').innerHTML=`<div class="strip"><button id="out">${back==='home'?'Về làng':'Nghỉ tay'}</button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}</div>${html}`;
+  $('#app').innerHTML=`<div class="strip"><button id="out">Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}</button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}</div>${html}`;
   $('#out').onclick=()=>go(back);
 }
 const tell=(text,cls)=>{const m=$('#msg');if(!m)return;m.className='msg '+(cls||'');m.textContent=text;if(cls)snd.play(cls==='good'?'good':'soft');const f=document.querySelector('.talk .who');
@@ -240,20 +243,23 @@ function home(){
   const next=due?'nha':nl?'bai':'ben';
   const hello=due?['ong',`Có ${due} từ trong sổ đang nhoè dần. Con viết lại giúp ông trước nhé.`]:nl?['na',`Chị Demian ơi, triều rút rồi! Mình ra cát viết ${nl} từ mới đi.`]:['hai',sea?`Việc trên bờ xong rồi. Ngoài vịnh còn ${sea} chữ quen đang bơi.`:'Việc trên bờ xong rồi. Biển êm, ra khơi một vòng thôi.'];
   const job=(k,id,t,sub,b,on)=>`<div class="job"><span class="ic">${V.face(V.PLACE[k].who)}</span><div><b>${t}</b><span>${sub}</span></div><button class="b ${k===next?'r':'o'}" id="${id}" ${on?'':'disabled'}>${b}</button></div>`;
+  const news=LIFE?Object.values(LIFE.fresh()).filter(Boolean).length:0;
   $('#app').innerHTML=`<div class="two">${V.map({nha:due,bai:nl,ben:sea,luoi:wrong},next,harbour.kit.boat(S.game.boat))}
   <div>${V.talk(hello[0],esc(hello[1]))}
   ${job('nha','goRev','Nhà ông: ôn viết',due?`${due} từ cần viết lại`:'Hôm nay sổ còn rõ cả',`Viết ${due||''}`,due)}
   ${job('bai','goNew','Bãi cát: từ mới',nl?`${nl} từ mới, viết trên cát`:'Hôm nay đủ rồi, mai học tiếp',`Học ${nl||''}`,nl)}
-  ${job('ben','goBt','Bến thuyền: ra khơi',M?`${sea?`${sea} chữ quen`:''}${sea&&r?', ':''}${r?`bộ <span class="han">${esc(r.g)}</span> ${esc(r.m)} đang chờ`:''}`||'Ngắm biển một vòng':'Câu chữ theo bộ thủ','Ra khơi',true)}
+  ${job('ben','goBt','Bến thuyền: câu chữ',M?`${sea?`${sea} chữ quen`:''}${sea&&r?', ':''}${r?`bộ <span class="han">${esc(r.g)}</span> ${esc(r.m)} đang chờ`:''}`||'Ngắm biển một vòng':'Câu chữ theo bộ thủ','Ra khơi',true)}
+  ${LIFE?job('quanh','goAr','Quanh làng: dạo chơi',news?`${news} nơi có chuyện mới`:'Ghé chơi, xem lại chuyện cũ','Đi dạo',true).replace(V.face('hai'),V.face('phong')):''}
   <p class="note">Sổ của ông đang có ${tot} từ, trong đó ${kept} từ đã nhớ chắc. ${esc(deckName)}: đã gặp ${doneDeck} trên ${inDeck.length} từ. Từ đã viết quay lại sau 1, 3, 7, 14, 30 rồi 60 ngày.</p>
   <p class="note">${syncLine()}</p></div></div>`;
   $('#goBt').onclick=()=>go('khoi');
   $('#goRev').onclick=()=>review(dueList());
   const fresh=()=>learn(newQueue().slice(0,nl));$('#goNew').onclick=fresh;
+  if(LIFE)$('#goAr').onclick=()=>go('quanh');
   $('#vil').onclick=e=>{const b=e.target.closest('.spot');if(!b)return;const k=b.dataset.p;
     if(k==='nha')due?review(dueList()):tell('Nhà ông hôm nay chưa có từ nào cần viết lại.');
     else if(k==='bai')nl?fresh():tell('Hôm nay học đủ từ mới rồi. Mai triều rút mình lại ra bãi cát.');
-    else go({den:'nghe',luoi:'sai',tra:'bothu',ben:'khoi'}[k])};
+    else go({den:'nghe',luoi:'sai',tra:'bothu',ben:'khoi'}[k]||k)};
 }
 
 /* Learn, on the beach with Na: per character watch, trace twice, then write from memory.
@@ -312,7 +318,7 @@ function review(list,mode){
       <div class="board book"><div class="boxes">${chars.map((c,z)=>hasStroke(c)?`<div class="tz" id="b${z}"></div>`:`<div class="big han" style="align-self:center">${esc(c)}</div>`).join('')}</div>
       ${V.talk(P.who,listen?'Nghe kỹ nhé, chú đọc đây.':k==='luoi'?'Từ này hay lọt lưới. Viết lại thử xem cháu.':'Con còn nhớ từ này viết sao không?')}
       <div class="row"><button class="b o" id="hint">Gợi ý (mai ôn lại)</button><button class="b o" id="give">Xem đáp án</button></div></div></div>`,back);
-    const hear=()=>{if(!speak(w))tell('Trình duyệt này không đọc được tiếng Trung; hãy ôn ở Nhà ông.')};
+    const hear=()=>{if(!speak(w))tell('Máy này không đọc được tiếng Trung, mình ôn ở Nhà ông nhé.')};
     $('#sp').onclick=hear;if(listen){snd.play('radio');soon(hear,320)}
     let writer;
     const finish=()=>{
@@ -338,10 +344,17 @@ function review(list,mode){
   next();
 }
 
+/* the second map: places to spend free time, each with its own way of practising */
+function quanh(){
+  snd.scene('beach');const f=LIFE.fresh(),l=Object.keys(f);
+  $('#app').innerHTML=`<div class="two">${V.around(l,f)}<div>${l.map(k=>`<div class="job"><span class="ic">${V.face(V.PLACE[k].who)}</span><div><b>${V.PLACE[k].n}: ${V.PLACE[k].job}</b><span>${esc(LIFE.line(k))}</span></div><button class="b ${f[k]?'r':'o'}" data-p="${k}">Ghé</button></div>`).join('')}</div></div>`;
+  $('#app').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&view==='quanh')go(b.dataset.p)};
+}
+
 function nghe(){
   const learned=Object.keys(S.cards);
   $('#app').innerHTML=`<div class="two">${V.scene('den',learned.length?'Tối nay chú đọc qua bộ đàm. Cháu nghe rồi ghi lại nhé.':'Bộ đàm còn im. Cháu học vài từ ngoài bãi cát trước đã.')}
-  <div class="card"><h2>Hải đăng: nghe rồi viết</h2><p>Bạn nghe 10 từ đã học và viết lại, không thấy pinyin hay nghĩa.</p><div class="row"><button class="gobtn" id="st" ${learned.length?'':'disabled'}>Bật bộ đàm</button></div>
+  <div class="card"><h2>Bản tin tối nay</h2><p>Bạn nghe 10 từ đã học và viết lại, không thấy pinyin hay nghĩa.</p><div class="row"><button class="gobtn" id="st" ${learned.length?'':'disabled'}>Bật bộ đàm</button></div>
   <p class="note">Đây là giọng đọc của máy, nên vẫn cần nghe thêm file của giáo trình.</p></div></div>`;
   if(learned.length)$('#st').onclick=()=>review(learned.slice().sort(()=>Math.random()-.5).slice(0,10),'nghe');
 }
@@ -350,7 +363,7 @@ function sai(){
   const rows=Object.entries(S.cards).filter(([w,c])=>c.wrong).sort((a,b)=>b[1].wrong-a[1].wrong);
   const txt=rows.map(([w,c])=>`${w} (${info(w).p}) – sai ${c.wrong} lần`).join('\n');
   $('#app').innerHTML=`<div class="two">${V.scene('luoi',rows.length?'Chữ nào hay lọt lưới, bà treo ở đây. Rảnh thì vá với bà.':'Lưới còn lành cả. Ngồi chơi với bà một lát.')}
-  <div class="card"><h2>Vá lưới: chữ hay viết sai</h2><p>Viết lại một lượt là vá được một mắt lưới. Muốn có bài tập riêng, copy danh sách rồi dán cho Claude: “Ra bài viết từ những chữ này và gợi ý cách nhớ.”</p>
+  <div class="card"><h2>Những mắt lưới rách</h2><p>Viết lại một lượt là vá được một mắt lưới. Muốn có bài tập riêng, copy danh sách rồi dán cho Claude: “Ra bài viết từ những chữ này và gợi ý cách nhớ.”</p>
   <div class="row"><button class="b r" id="rv" ${rows.length?'':'disabled'}>Vá ${Math.min(15,rows.length)||''} mắt lưới</button><button class="b o" id="cp" ${rows.length?'':'disabled'}>Copy danh sách</button></div><p class="note" id="msg" aria-live="polite"></p></div></div>
   ${rows.length?`<div class="mesh">${rows.map(([w,c])=>`<div><b class="han">${esc(w)}</b><span class="py">${esc(info(w).p)}</span><span class="mean">${esc(info(w).m)}</span><small>lọt ${c.wrong} lần</small></div>`).join('')}</div>`:''}`;
   if(rows.length){$('#cp').onclick=()=>navigator.clipboard.writeText(txt).then(()=>$('#msg').textContent='Đã copy.',()=>$('#msg').textContent='Không copy được; hãy chọn chữ trên lưới và copy tay.');
@@ -388,7 +401,7 @@ function lookBind(){
 }
 function cai(){
   $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card">
-  <h2>Chọn chữ để học</h2>
+  <h2>Chữ mang ra bãi cát</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
   <label for="pd">Số từ mới mỗi ngày</label><input type="number" id="pd" min="1" max="30" value="${S.perDay}">
@@ -406,7 +419,7 @@ function cai(){
   <p class="note" style="margin-top:20px">Danh sách từ HSK 1–6 theo chuẩn GF0025-2021 (300 chữ mới mỗi cấp), sắp theo độ thông dụng; nghĩa tiếng Anh từ CC-CEDICT; thứ tự nét và cấu tạo chữ từ Make Me a Hanzi; âm Hán Việt đối chiếu với danh sách hanviet-pinyin-wordlist. Nếu sách của bạn có từ khác, thêm ở ô bên trên. <a href="NGUON.md" style="color:inherit">Nguồn và giấy phép</a>.</p>`;
   $('#sv').onclick=()=>{S.deck=$('#dk').value;S.perDay=Math.max(1,Math.min(30,+$('#pd').value||3));S.setT=Date.now();
     const add=$('#cu').value.split(/[\s,，、;；]+/).map(s=>s.trim()).filter(s=>/\p{Script=Han}/u.test(s));
-    for(const w of add)if(!S.custom.includes(w))S.custom.push(w);save();const y=scrollY;cai();scrollTo(0,y);$('#msg').textContent=`Đã lưu${add.length?', thêm '+add.length+' từ':''}.`};
+    for(const w of add)if(!S.custom.includes(w))S.custom.push(w);save();const y=scrollY;go('cai');scrollTo(0,y);$('#msg').textContent=`Đã lưu${add.length?', thêm '+add.length+' từ':''}.`};
   gistBind();lookBind();
   $('#bk').onclick=()=>navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#msg').textContent='Đã copy bản sao lưu.',()=>{$('#rs').value=JSON.stringify(S);$('#rs').select()});
   $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();look.use(S.game.look);go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
@@ -451,10 +464,10 @@ function bothu(){
   if(!M){$('#app').innerHTML='<p>Không tải được bài bộ thủ. Hãy tải lại trang.</p>';return}
   const due=matDue(),r=nextRad(),done=Object.keys(S.mat.rad).length,n=Object.keys(S.mat.c).length;
   $('#app').innerHTML=`<div class="two">${V.scene('tra',r?`Uống trà đã. Hôm nay mình kể Demian nghe về bộ ${esc(r.g)} nhé.`:'Kể hết các gốc chữ rồi. Giờ thì ôn lại chuyện cũ thôi.')}<div>
-  ${due.length?`<div class="card" style="margin-bottom:12px"><h2>Nhớ lại ${due.length} chữ trước đã</h2><p class="note">Khoảng ${Math.max(1,Math.round(Math.min(due.length,20)/5))} phút. Xong rồi hãy học bộ mới.</p><button class="b r" id="rv">Nhớ lại ngay</button></div>`:''}
-  ${r?`<div class="card hero"><div class="gl han">${esc(r.g)}</div><div><h2>Bộ ${esc(r.h)}: ${esc(r.m)}</h2><p style="margin:4px 0 12px">Mở ra ${r.k.length} chữ: <span class="han" style="font-size:20px">${r.k.map(esc).join(' ')}</span></p><button class="b ${due.length?'':'r'}" id="nx">Học bộ này</button></div></div>`:'<div class="card"><h2>Bạn đã học hết các bộ ở đây</h2><p>Mỗi ngày chỉ cần vào nhớ lại các chữ đến hạn.</p></div>'}</div></div>
-  <p class="note" style="margin-top:14px">Bộ thủ cho biết chữ nói về chuyện gì. Phần còn lại thường gợi âm, và âm Hán Việt giúp bạn nhận ra. Mỗi ngày một bộ là đủ. Ra khơi cũng là học các bộ này, theo lối câu cá.</p><button class="b o" id="port">Ra bến thuyền</button>
-  <label for="fd">Tra một chữ</label><input id="fd" placeholder="Gõ 清, qing hoặc thanh" autocomplete="off"><div class="chips" id="fr"></div>
+  ${due.length?`<div class="card" style="margin-bottom:12px"><h2>Nhớ lại ${due.length} chữ trước đã</h2><p class="note">Khoảng ${Math.max(1,Math.round(Math.min(due.length,20)/5))} phút. Xong rồi hãy học bộ mới.</p><button class="b r" id="rv">Rót trà, nhớ lại</button></div>`:''}
+  ${r?`<div class="card hero"><div class="gl han">${esc(r.g)}</div><div><h2>Bộ ${esc(r.h)}: ${esc(r.m)}</h2><p style="margin:4px 0 12px">Mở ra ${r.k.length} chữ: <span class="han" style="font-size:20px">${r.k.map(esc).join(' ')}</span></p><button class="b ${due.length?'':'r'}" id="nx">Nghe Vũ kể bộ này</button></div></div>`:'<div class="card"><h2>Bạn đã học hết các bộ ở đây</h2><p>Mỗi ngày chỉ cần vào nhớ lại các chữ đến hạn.</p></div>'}
+  <p class="note" style="margin-top:14px">Bộ thủ cho biết chữ nói về chuyện gì. Phần còn lại thường gợi âm, và âm Hán Việt giúp bạn nhận ra. Mỗi ngày một bộ là đủ. Ở Bến thuyền bạn cũng học các bộ này, theo lối câu cá.</p><button class="b o" id="port">Ra Bến thuyền</button>
+  <label for="fd">Tra một chữ</label><input id="fd" placeholder="Gõ 清, qing hoặc thanh" autocomplete="off"><div class="chips" id="fr"></div></div></div>
   <div class="sec"><h2>${M.rad.length} bộ thủ hay gặp</h2><p class="note">Đã học ${done} bộ, đang nhớ ${n} chữ. Bộ màu đỏ là đã học; chạm để học hoặc xem lại.</p>
   <div class="rg" id="rg">${M.rad.map((r,i)=>`<button data-i="${i}" class="${S.mat.rad[rid(r)]?'ok':''}"><b>${esc(r.g)}</b>${esc(r.h)}<small>${esc(r.m)}</small></button>`).join('')}</div></div>
   <div class="sec"><h2>Cặp chữ dễ nhầm</h2><p class="note">Chạm để xem điểm khác nhau và tự kiểm tra.</p><div class="rg" style="grid-template-columns:repeat(auto-fill,minmax(140px,1fr))" id="cg">${M.conf.map((q,i)=>`<button data-i="${i}"><b style="font-size:28px">${q.k.map(esc).join(' ')}</b></button>`).join('')}</div></div>
@@ -553,7 +566,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(r=>r.json()),fetch('d/bothu.json').then(r=>r.json()).catch(()=>null),fetch('d/story.json').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st])=>{STORY=st;
+Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(r=>r.json()),fetch('d/bothu.json').then(r=>r.json()).catch(()=>null),fetch('d/story.json').then(r=>r.json()).catch(()=>null),fetch('d/life.json').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf])=>{STORY=st;
   WORDS=w.map(x=>({w:x[0],p:x[1],m:x[2],l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
   if(M)for(const x of Object.values(M.ch))if(x.w&&!DICT[x.w])DICT[x.w]={w:x.w,p:x.wp,m:x.wm,l:0};
   if(!window.HanziWriter){$('#app').innerHTML='<p>Không tải được thư viện vẽ nét. Hãy tải lại trang.</p>';return}
@@ -561,6 +574,8 @@ Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(
   harbour=makeSea({S,save,M,stroke,esc,explain,radOf,matGrade,matDue,nextRad,rid,rivals,blank,clash,mix,speak,go,gloss,charView,today,SAME,AMB,DEV,tidy,syncLine,story:STORY});
   snd.use({get:()=>S.game&&S.game.mute,set:m=>{S.game.mute=m;save()}});
   V=makeVillage(harbour.kit,esc);
+  LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$}):null;
+  if(!LIFE)$('#nav [data-v=quanh]').remove();
   document.querySelectorAll('#nav button').forEach(b=>b.firstElementChild.outerHTML=V.ICON[b.dataset.v]);
   go('home');
   if(window.makeSync)sync=makeSync({S,tidy,store,changed:syncChanged,status:syncStatus});

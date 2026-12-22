@@ -18,7 +18,7 @@ textarea,input,select{background:var(--bg);border:2px solid var(--pen);border-ra
 .opts button.y{background:var(--mint);border-color:#2f6b2f}.opts button.n{background:#fbdcd2}
 .hs path{fill:var(--ink)}.hs.gh path:not(.r){fill:#dccfb4}
 .two{display:grid;gap:12px;align-items:start}
-.scene .tp{margin:0}
+.scene .tp{margin:0}.scene .tp svg{height:auto;aspect-ratio:8/5}
 
 /* the map */
 .vil{position:relative;container-type:inline-size;--u:.25cqw;aspect-ratio:400/440;overflow:hidden;background:var(--air);border:2.5px solid var(--pen);border-radius:4px 9px 5px 10px}
@@ -82,7 +82,7 @@ textarea,input,select{background:var(--bg);border:2px solid var(--pen);border-ra
 }
 @media(max-width:859px){
   header .wrap{padding-block:9px}h1{font-size:22px}
-  main.wrap{border-width:2.5px 0;border-radius:0;padding:12px 12px 20px;margin-bottom:74px}.lesson main.wrap{margin:0;min-height:100vh;border:0}
+  main.wrap{border-width:2.5px 0;border-radius:0;padding:12px 12px 20px;margin-bottom:88px}.lesson main.wrap{margin:0;min-height:100vh;border:0}
   nav{position:fixed;left:0;right:0;bottom:0;z-index:20;margin:0;padding:5px 4px calc(5px + env(safe-area-inset-bottom));gap:2px;width:auto;overflow:visible;background:var(--plank);border-top:2.5px solid var(--pen)}
   nav button,nav button[aria-current=true]{flex:1 1 0;flex-direction:column;gap:0;padding:3px 0 2px;border-color:transparent;background:none;color:#fffaf0;font-size:12px;line-height:1.3;min-height:50px}
   nav button[aria-current=true]{background:var(--gold);color:var(--ink);border-color:var(--pen)}
@@ -107,3 +107,22 @@ h1{white-space:nowrap}@media(min-width:860px){h1 small{display:block;margin:4px 
 input[type=color]{flex:none;width:52px;height:44px;padding:3px;cursor:pointer}
 #looks{scroll-margin-top:10px}#looks details{border:0;padding:0}
 @media(max-width:859px){h1 small{display:block;margin:2px 0 0}header .wrap{flex-wrap:nowrap;gap:8px}}
+
+/* page headings and the menu carry the same names as the map */
+.ptitle{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ptitle svg{width:38px;height:38px;flex:none}.ptitle h2{margin:0;font-size:26px;line-height:1.15}.ptitle span{color:var(--mute);font-size:15px;padding-top:6px}
+nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap}nav button small{display:block;font-size:12px;font-weight:500;color:var(--mute)}nav button[aria-current=true] small{color:var(--ink)}
+.cnt.new{background:var(--hot);color:#fffaf0;right:4%;top:2px;bottom:auto;padding:0 8px}.ptitle button{margin-left:auto;padding:6px 12px;min-height:40px}
+@media(min-width:860px){header .wrap{flex-wrap:wrap;row-gap:10px}nav{flex:1 0 100%;display:flex;gap:8px;margin:0}nav button{flex:1 1 auto;justify-content:center}}
+@media(max-width:859px){nav button span{text-align:center;white-space:normal;line-height:1.15}nav button,nav button[aria-current=true]{padding:3px 1px;font-size:12px;justify-content:flex-start}.ptitle:has(button) span{display:none}.ptitle h2,.ptitle button{white-space:nowrap}nav button small{display:none}}
+
+/* reading at the bookshop, talking under the palm tree */
+.lines{margin:0;padding:0;list-style:none}.lines li{padding:9px 0;border-top:2px dashed var(--line);display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center}.lines li:first-child{border-top:0}
+.zh{font:600 25px/1.55 "Noto Serif SC",serif}.zh button{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--line);padding:0 1px;margin:0;cursor:pointer;border-radius:0}.zh button.on{background:var(--gold);border-bottom-color:var(--pen)}
+.vi{display:block;color:var(--mute);font-size:15px;margin-top:2px}.vi[hidden]{display:none}
+.ear{width:44px;height:44px;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--bg);padding:6px;cursor:pointer}.ear svg,.scene .tp .ear svg{display:block;width:100%;height:100%;aspect-ratio:auto}
+.gloss{min-height:44px;margin:8px 0 0;padding:8px 12px;border-radius:8px;background:var(--mint);font-size:16px}.gloss b{font-family:"Noto Serif SC",serif;font-size:20px}
+.opts.say button{background:var(--bg);box-shadow:none;font:600 20px/1.4 "Noto Serif SC",serif;text-align:left}.opts.say small{display:block;font:500 14px/1.35 "Be Vietnam Pro",sans-serif;color:var(--mute)}
+.beats{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:0 0 10px;min-height:16px}.beats i{width:14px;height:14px;border:2px solid var(--pen);border-radius:50%;background:var(--bg)}.beats i.on{background:var(--hot)}
+.at-vo .board{background:#e3bd84}.at-vo .tz{background:#fffaf0}
+.lesson .one .tps{margin-bottom:12px}.lesson .one .tps .tp{margin:0}
+.past{display:flex;flex-wrap:wrap;gap:8px}

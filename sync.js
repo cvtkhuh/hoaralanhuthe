@@ -25,6 +25,9 @@
       const g = S.game, f = from.game;
       mergeMax(g.led, f.led); mergeMax(g.tr, f.tr); mergeMax(g.big, f.big); mergeMax(g.vg, f.vg);
       if (f.look && typeof f.look === 'object' && (f.lookT || 0) > (g.lookT || 0)) { g.look = f.look; g.lookT = f.lookT; }
+      // evenings with friends: whoever is further along wins, then the later day
+      const life = g.life = g.life || {};
+      for (const [k, v] of Object.entries(obj(f.life))) if (Array.isArray(v) && Number.isInteger(v[0]) && typeof v[1] === 'string' && (!life[k] || v[0] > life[k][0] || v[0] === life[k][0] && v[1] > life[k][1])) life[k] = v;
       for (const i of f.own || []) if (Number.isInteger(i) && !g.own.includes(i)) g.own.push(i);
       g.own.sort((a, b) => a - b);
       if ((f.boatT || 0) >= (g.boatT || 0) && g.own.includes(f.boat)) { g.boat = f.boat; if (f.boatT) g.boatT = f.boatT; }
@@ -34,7 +37,7 @@
   /* the state cut into documents, each well under the store's size limit */
   const PARTS = 8, slot = w => w.codePointAt(0) % PARTS;
   function split(S) {
-    const g = S.game, out = {main: {custom: S.custom, deck: S.deck, perDay: S.perDay, setT: S.setT || 0, newLog: S.newLog, revLog: S.revLog, mat: {rad: S.mat.rad, c: S.mat.c}, game: {led: g.led, tr: g.tr, big: g.big, vg: g.vg, own: g.own, boat: g.boat, boatT: g.boatT || 0, look: g.look, lookT: g.lookT || 0}}};
+    const g = S.game, out = {main: {custom: S.custom, deck: S.deck, perDay: S.perDay, setT: S.setT || 0, newLog: S.newLog, revLog: S.revLog, mat: {rad: S.mat.rad, c: S.mat.c}, game: {led: g.led, tr: g.tr, big: g.big, vg: g.vg, own: g.own, boat: g.boat, boatT: g.boatT || 0, look: g.look, lookT: g.lookT || 0, life: g.life}}};
     for (const [w, c] of Object.entries(S.cards)) (out['cards' + slot(w)] ||= {cards: {}}).cards[w] = c;
     return out;
   }

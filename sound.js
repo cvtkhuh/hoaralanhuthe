@@ -54,7 +54,8 @@ window.snd = (() => {
     done: (c, o, t) => [0, 2, 3, 5, 4].forEach((n, i) => bar(c, o, t + i * .13, PENTA[n], .18)),
     meow: (c, o, t) => { const k = .92 + Math.random() * .2; voice(c, o, t, [[0, 430 * k], [.3, 700 * k], [.6, 640 * k], [1, 400 * k]], [[0, 800], [.35, 1900], [1, 750]], .55, .34); },
     gull: (c, o, t) => { for (let i = 0; i < 3; i++) voice(c, o, t + i * .3, [[0, 1150], [.25, 1650 - i * 90], [1, 950]], [[0, 1700], [.3, 2500], [1, 1500]], .25, .2 - i * .04); },
-    hello: (c, o, t, k) => { const f = {na: 560, vu: 440, tu: 330, hai: 240, ong: 165, den: 145}[k] || 300; voice(c, o, t, [[0, f], [.5, f * 1.22], [1, f * 1.05]], [[0, 500], [.5, 900], [1, 600]], .2, .36, 'triangle'); },
+    hello: (c, o, t, k) => { const f = {na: 560, vu: 440, tu: 330, hai: 240, ong: 165, den: 145, van: 230, bach: 160, phong: 215, hanh: 400}[k] || 300; voice(c, o, t, [[0, f], [.5, f * 1.22], [1, f * 1.05]], [[0, 500], [.5, 900], [1, 600]], .2, .36, 'triangle'); },
+    drum: (c, o, t) => { tone(c, o, t, {f: 150, to: 58, dur: .34, v: .5}); hiss(c, o, t, {f: 420, dur: .05, v: .16, attack: .002}); },              // the dojo drum, one beat a stroke
     radio: (c, o, t) => { hiss(c, o, t, {f: 1700, q: 1.2, dur: .26, v: .24}); tone(c, o, t + .2, {f: 980, dur: .09, v: .07}); },
     thunder: (c, o, t) => { hiss(c, o, t, {type: 'lowpass', f: 380, to: 70, dur: 1.9, v: .5, attack: .06}); hiss(c, o, t + .3, {type: 'lowpass', f: 160, dur: 1.5, v: .4, attack: .2}); }
   };
