@@ -40,14 +40,19 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
     light: () => sky() + cloud(10, 24, .75) + gull(150, 40, .8) + gull(132, 58, .6) + water(140) + `<path d="M150 204Q168 150 206 140Q260 126 330 142V204Z" fill="#4b7087" ${O}/><path d="M206 140Q190 168 198 204H176Q176 164 192 146Z" fill="#345469"/>` + tower(256, 140, .95),
     hill: () => sky() + cloud(24, 18, .6) + cloud(190, 30, .65) + water(96) + `<path d="M-6 204V140Q80 96 170 128Q250 142 326 112V204Z" fill="#3f9a78" ${O}/><path d="M-6 204V172Q90 136 190 164T326 154V204Z" fill="#2f8f6e"/><path d="M290 140Q282 100 290 66" fill="none" stroke="#3a2a26" stroke-width="8" stroke-linecap="round"/><path d="M290 140Q282 100 290 66" fill="none" stroke="#b5713c" stroke-width="4" stroke-linecap="round"/><path d="M290 66Q262 48 246 68Q270 62 290 66Q318 46 334 66Q312 60 290 66Q276 78 268 94Q290 84 290 66Q300 82 316 90Q308 72 290 66Z" fill="#1f6a68" ${O}/>`,
     night: () => sky('#173a57') + `<circle cx="66" cy="44" r="20" fill="#f6e7b4" ${O}/>` + [[120, 24], [160, 50], [204, 20], [30, 84], [106, 74], [286, 34], [188, 82]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.800" class="star" style="animation-delay:-${x % 7 / 2}s" fill="#fbf6e4"/>`).join('') + '<path class="ray" d="M262 72L90 40V84Z" fill="#f6d68a"/>' + `<path d="M224 134Q244 110 280 110Q304 110 326 118V136Z" fill="#24405a" ${O}/>` + tower(266, 112, .36) + water(126, '#12304a', '#1f4e6e'),
+    beach: () => sky() + cloud(20, 14, .6) + cloud(206, 24, .55) + gull(150, 36, .7) + water(92) + `<path d="M0 142Q80 126 170 140T320 134V200H0Z" fill="#ecd59a" ${O}/><path d="M0 142Q80 126 170 140T320 134" fill="none" stroke="#eef8ea" stroke-width="5" stroke-linecap="round"/><text x="28" y="188" font-size="34" font-family="'Noto Serif SC',serif" font-weight="600" fill="#a87f43">海</text><path d="M268 178L276 170L284 178L281 188H271Z" fill="#f8b9a6" ${O}/>`,
+    radio: () => room('#33546c', '#24405a') + `<path d="M36 18H284V104H36Z" fill="#1fa3c1" ${O}/><path d="M36 76Q70 70 104 76T172 76T240 76T284 74V104H36Z" fill="#1d6d94" ${O}/><path d="M98 18V104M222 18V104" ${L}/>` + cloud(44, 30, .4) + cloud(226, 26, .34) + `<path d="M226 112H300V158H226Z" fill="#c9343a" ${O}/><circle cx="246" cy="135" r="13" fill="#fbf6e4" ${O}/><path d="M238 130H254M237 135H255M238 140H254" ${L}/><path d="M270 122H292V132H270Z" fill="#f6d68a" ${O}/><circle cx="275" cy="146" r="5" fill="#fbf6e4" ${O}/><circle cx="289" cy="146" r="5" fill="#fbf6e4" ${O}/><path d="M290 112L304 72" stroke="#3a2a26" stroke-width="3" stroke-linecap="round"/><g class="ray2" fill="none" stroke="#f6d68a" stroke-width="3" stroke-linecap="round"><path d="M296 60Q304 54 312 62"/><path d="M290 50Q304 40 318 52"/></g>`,
+    net: () => sky() + cloud(120, 16, .5) + water(104) + `<path d="M0 156H320V200H0Z" fill="#b5713c" ${O}/><path d="M60 156L54 200M140 156V200M220 156L226 200" ${L}/><path d="M22 160V28M298 160V24" stroke="#8a4f26" stroke-width="7" stroke-linecap="round"/><path d="M22 34Q160 74 298 30Q296 92 284 132Q160 158 34 134Q22 90 22 34Z" fill="#cfe3d6" fill-opacity=".6" ${O}/><path d="M50 42L92 146M88 49L136 149M128 53L184 147M168 53L232 143M210 48L276 134M252 40L280 92M272 36L196 147M232 45L148 149M192 51L104 147M150 53L62 141M110 52L36 126M70 47L26 92M23 62Q160 100 296 58M26 92Q160 126 292 88M32 120Q160 146 287 116" ${L}/><path d="M150 72L168 78L160 92L146 88Z" fill="#1fa3c1" stroke="#c9343a" stroke-width="2.500"/>`,
+    shed: () => room('#c08a4c', '#8a4f26') + `<path d="M0 40H320M0 80H320M0 120H320M90 0V40M210 0V40M150 40V80M270 40V80M60 80V120M230 80V120" ${L}/><path d="M222 24H296V92H222Z" fill="#1fa3c1" ${O}/><path d="M259 24V92M222 58H296" ${L}/><path d="M24 24L60 118M60 24L24 118" stroke="#3a2a26" stroke-width="6" stroke-linecap="round"/><path d="M24 24L60 118M60 24L24 118" stroke="#f4edd3" stroke-width="2.500" stroke-linecap="round"/><path d="M92 176V140Q94 118 116 118H196Q218 118 220 140V176Z" fill="#b5713c" ${O}/><path d="M92 146H220M108 120V176M204 120V176" ${L}/><path d="M148 138H166V156H148Z" fill="#f6d68a" ${O}/>`,
     rain: () => sky('#6f9ba8') + `<path d="M-10 30Q40 10 90 28Q150 8 210 28Q270 12 330 30V-4H-10Z" fill="#54808f" ${O}/>` + water(126, '#2b6480', '#4a8399') + hut(30, 134, '#8f4a45') + hut(88, 136, '#3b7f7a') + rainy('#dcebe6')
   };
   function art([bg, who, p2]) {
     const f = who.split(' ').filter(Boolean), n = f.length;
-    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BG[bg]()}${f.map((k, i) => `<g transform="translate(${n === 1 ? 160 : 160 + (i - (n - 1) / 2) * 104},112)${k === 'muc' || i < n / 2 ? '' : ' scale(-1,1)'}"><g class="fig${k === p2 ? ' talk' : ''}"><g class="calm" style="animation-delay:-${i * 1.3}s">${WHO[k]}</g></g></g>`).join('')}</svg>`;
+    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BG[bg]()}${f.map((k, i) => `<g transform="translate(${n === 1 ? 160 : 160 + (i - (n - 1) / 2) * 104},112)${k === 'muc' || i < n / 2 ? '' : ' scale(-1,1)'}"><g class="fig${k === p2 ? ' talk' : ''}" data-k="${k}"><g class="calm" style="animation-delay:-${i * 1.3}s">${WHO[k]}</g></g></g>`).join('')}</svg>`;
   }
   const panel = p => `<figure class="tp">${art(p)}<figcaption>${p[2] ? `<b>${NAME[p[2]]}</b> “${esc(p[3])}”` : esc(p[3])}</figcaption></figure>`;
   const face1 = k => `<svg class="who" viewBox="-32 -44 64 84" aria-hidden="true">${WHO[k]}</svg>`;
+  const bust = k => `<svg class="bust" viewBox="-46 -52 92 148" aria-hidden="true"><g class="calm">${WHO[k]}</g></svg>`;
   /* shows pages one after another inside `host`; a page = {title, panels, extra, button} */
   function show(host, pages, done, skip) {
     let i = 0; const el = document.createElement('div'); el.className = 'tale'; host.append(el);
@@ -55,11 +60,13 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
       const p = pages[i];
       el.innerHTML = `<div class="page">${p.title ? `<h2>${esc(p.title)}</h2>` : ''}<div class="tps n${p.panels.length}">${p.panels.map(panel).join('')}</div>${p.extra || ''}<div class="row"><button class="gobtn" id="nx">${esc(p.button || 'Đọc tiếp')}</button>${skip && i < pages.length - 1 ? '<button class="b o" id="skip">Bỏ qua</button>' : ''}</div></div>`;
       el.scrollTop = 0; if (p.after) p.after(el);
-      el.querySelector('#nx').onclick = () => { if (++i < pages.length) draw(); else end(); };
+      if (p.panels.some(x => x[0] === 'storm')) window.snd.play('thunder');
+      else if (p.panels.some(x => x[1].includes('muc')) && Math.random() < .5) setTimeout(() => el.isConnected && window.snd.play('meow'), 600);
+      el.querySelector('#nx').onclick = () => { window.snd.play('page'); if (++i < pages.length) draw(); else end(); };
       const s = el.querySelector('#skip'); if (s) s.onclick = end;
     };
     const end = () => { el.remove(); done(); };
     draw();
   }
-  return {show, face1, NAME};
+  return {show, face1, bust, panel, NAME};
 };

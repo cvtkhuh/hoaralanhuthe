@@ -12,4 +12,4 @@
 
 Thay đổi so với bản gốc (tháng 12 năm 2026): chỉ giữ các chữ cần dùng, chuyển sang JSON và chia thành nhiều file; hình nét giữ nguyên. Các file dữ liệu này tiếp tục theo giấy phép gốc của chúng.
 
-Truyện, tranh vẽ và lời giải thích bộ thủ được làm riêng cho công cụ này.
+Truyện, tranh vẽ, âm thanh và lời giải thích bộ thủ được làm riêng cho công cụ này.

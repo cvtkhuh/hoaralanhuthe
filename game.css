@@ -86,9 +86,9 @@
 .chips button.dim{opacity:.45}
 @media(min-width:760px){.tps.n2{grid-template-columns:1fr 1fr}.tp svg{height:clamp(200px,40vh,340px)}.tps.n1{max-width:620px;width:100%}}
 /* ---- movement: only transform and opacity, on small layers ---- */
-.cl,.gl{position:absolute;left:0;animation:cross linear infinite}
-.bg .cl svg,.bg .gl svg{position:static}
-.gl{animation-name:fly}.gl svg{animation:flap .9s ease-in-out infinite}
+.cl,.mew{position:absolute;left:0;animation:cross linear infinite}
+.bg .cl svg,.bg .mew svg{position:static}
+.mew{animation-name:fly}.mew svg{animation:flap .9s ease-in-out infinite}
 .beam{position:absolute;left:calc(50% + 218*var(--u));bottom:calc(170*var(--u));width:calc(190*var(--u));height:calc(46*var(--u));background:linear-gradient(90deg,#f6d68acc,#f6d68a00);clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);opacity:calc(.25 + .7*var(--dusk,0));transform-origin:0 50%;animation:beam 9s ease-in-out infinite}
 .bg .swell{width:112.5%;animation:roll 5s linear infinite}.bg .swell.back{margin-top:-7px;animation-duration:8s;animation-direction:reverse}
 .bg .foam{animation:lap 4s ease-in-out infinite}
@@ -152,4 +152,4 @@
 @keyframes ray{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
 @keyframes star{50%{opacity:.25}}
 @keyframes wag{50%{transform:rotate(9deg)}}
-@media(prefers-reduced-motion:reduce){#sea *,.port *,.chart *,.home{animation:none!important}.bub,.gl,.shade{display:none}.cl:nth-child(1){transform:translateX(12cqw)}.cl:nth-child(2){transform:translateX(56cqw)}.cl:nth-child(3){transform:translateX(-6cqw)}.cl:nth-child(4){transform:translateX(34cqw)}.cl:nth-child(5){transform:translateX(74cqw)}}
+@media(prefers-reduced-motion:reduce){#sea *,.port *,.chart *,.home{animation:none!important}.bub,.mew,.shade{display:none}.cl:nth-child(1){transform:translateX(12cqw)}.cl:nth-child(2){transform:translateX(56cqw)}.cl:nth-child(3){transform:translateX(-6cqw)}.cl:nth-child(4){transform:translateX(34cqw)}.cl:nth-child(5){transform:translateX(74cqw)}}

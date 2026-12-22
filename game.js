@@ -44,7 +44,7 @@ window.makeSea = api => {
     <svg class="land" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice"><path d="M-10 402V352Q70 300 150 316Q226 330 330 402Z" fill="#3b7892" ${O}/><path d="M-10 402V372Q60 348 130 360Q190 368 236 402Z" fill="#1f6a68" ${O}/><path d="M20 376Q30 366 42 374M70 368Q82 358 94 368M120 374Q130 366 142 376M170 388Q178 380 188 388" ${L}/>${hut(176, 400, '#2f8f86')}${hut(228, 401, '#b8463f')}<path d="M282 402L290 330M300 402L306 342M290 332L276 400M306 344L318 400" stroke="#3a2a26" stroke-width="3" stroke-linecap="round" fill="none"/>
     <path d="M524 404Q532 372 556 360Q580 344 626 342Q690 336 730 352Q780 362 812 372V404Z" fill="#4b7087" ${O}/><path d="M524 404Q532 372 556 360Q566 380 560 404ZM620 343Q606 372 616 404H590Q584 366 598 346ZM706 346Q694 376 704 404H668Q664 370 680 342Z" fill="#345469"/><path d="M640 352L634 396M656 360L654 390M742 360L738 398M770 368L768 396M576 362L572 392" ${L}/>
     <path d="M592 344L600 246H636L645 343Q618 348 592 344Z" fill="#f4edd3" ${O}/><path d="M597.500 276.500H638.700L641.800 310H594.800Z" fill="#c9343a" ${O}/><path d="M592 344L600 246H611L608 346Z" fill="#8fa9ad" opacity=".55"/><path d="M594 236H642V247H594Z" fill="#c9343a" ${O}/><path d="M604 236V218H632V236Z" fill="#f6d68a" ${O}/><path d="M600 219Q604 202 618 200Q632 202 636 219Z" fill="#c9343a" ${O}/><path d="M618 200V190M612 256V266M626 256V266M596 326H643" ${L}/></svg>
-    <i class="beam"></i>${GULLS.map(([s, up, sec, a]) => cross('gl', 40 * s, up, sec, a, `<svg viewBox="-17 -13 34 22">${gull(0, 0, 1)}</svg>`)).join('')}</div>
+    <i class="beam"></i>${GULLS.map(([s, up, sec, a]) => cross('mew', 40 * s, up, sec, a, `<svg viewBox="-17 -13 34 22">${gull(0, 0, 1)}</svg>`)).join('')}</div>
     <svg class="deep" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><rect y="-1400" width="800" height="2000" fill="#1d6d94"/><path d="M0 250Q120 226 240 250T480 250T800 244V600H0Z" fill="#195c82"/><path d="M0 420Q150 396 300 420T560 418T800 410V600H0Z" fill="#154a6c"/>
     <path d="M-10 604V540Q60 500 130 524Q190 540 240 566Q330 590 430 570Q520 548 580 520Q660 492 720 520Q770 530 812 516V604Z" fill="#345469" ${O}/><path d="M60 604Q70 556 104 516Q124 560 112 604ZM600 604Q604 548 640 506Q664 552 650 604Z" fill="#274457"/><path d="M40 560L36 590M150 550L146 588M690 530L686 580M740 544L738 584" ${L}/>
     <path d="M546 556Q528 532 536 508M546 556Q552 528 566 520M541 536Q528 530 524 520" stroke="#3a2a26" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M546 556Q528 532 536 508M546 556Q552 528 566 520M541 536Q528 530 524 520" stroke="#d9574f" stroke-width="6" stroke-linecap="round" fill="none"/>
@@ -68,22 +68,12 @@ window.makeSea = api => {
   const BELLY = 'translate(62,16) scale(.088)';
   const fish = (c, g, part, i, attr) => { const id = 'fi' + (++uid); setTimeout(() => ink(document.getElementById(id), c, g, part, BELLY)); return `<button class="fish" style="--n:${i % 4}" data-c="${esc(c)}" ${attr || ''}>${fishSvg(i % 4, id, part === 'rest' ? 'Cá ' + (i + 1) : c)}</button>`; };
 
-  /* ---- sound ---- */
-  let ac;
-  function beep(list) {
-    if (G().mute) return;
-    try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
-      list.forEach(([f, t, d]) => { const o = ac.createOscillator(), v = ac.createGain(), s = ac.currentTime + t; o.type = 'triangle'; o.frequency.setValueAtTime(f, s); o.frequency.exponentialRampToValueAtTime(f * .8, s + d); v.gain.setValueAtTime(.12, s); v.gain.exponentialRampToValueAtTime(.001, s + d); o.connect(v).connect(ac.destination); o.start(s); o.stop(s + d); });
-    } catch (e) {}
-  }
-  const plop = () => beep([[340, 0, .07], [190, .05, .12]]), tap = () => beep([[880, 0, .04]]);
-  const good = () => beep([[520, 0, .12], [780, .1, .2]]), bad = () => beep([[330, 0, .16], [294, .12, .22]]);
+  const ring = n => window.snd.play(n), good = () => ring('good'), bad = () => ring('soft');
 
   /* ---- the story ---- */
   const tale = window.makeTale({esc, O, L, cloud, gull, hut, boat, fishSvg});
   const mount = () => { const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; return d; };
-  const unmount = d => { d.remove(); document.body.style.overflow = ''; };
+  const unmount = d => { d.remove(); window.snd.scene('port'); document.body.style.overflow = ''; };
   const reread = pages => { const d = mount(); tale.show(d, pages, () => unmount(d), true); };
   const introPages = last => { const p = []; for (let i = 0; i < T.intro.length; i += 2) p.push({title: i ? '' : 'Làng Cát Vàng', panels: T.intro.slice(i, i + 2)}); p[p.length - 1].button = last; return p; };
   /* an ordinary day: something of this season first, else whichever was longest ago */
@@ -98,6 +88,7 @@ window.makeSea = api => {
 
   /* ---- harbour ---- */
   function harbour() {
+    window.snd.scene('port');
     const g = G(), due = matDue(), r = nextRad(), withNew = r && due.length <= LIMIT, t = api.today();
     if (!g.vg.intro) {
       const d = mount();
@@ -115,7 +106,7 @@ window.makeSea = api => {
       <button class="gobtn" id="sail">Ra khơi</button></div></div>
     <p class="note" style="margin-top:14px"><b>Cách câu chữ:</b> bộ thủ là mồi, con cá mang nửa còn lại. Ghép đúng gốc với đúng cá thì chữ trở về sổ. Cứ thong thả, biển không vội.</p>
     <p class="note">${api.syncLine()}</p>
-    <div class="row"><button class="b o" id="book">Sổ tay bộ thủ và tra chữ</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" id="mute">${g.mute ? 'Bật' : 'Tắt'} âm thanh</button></div>
+    <div class="row"><button class="b o" id="book">Quán trà: bộ thủ và tra chữ</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" data-snd="text"></button></div>
     <div class="sec"><h2>Cuốn sổ của ông</h2><p class="note">${pages.length ? `${pages.length} trang đã có chữ. Chữ mờ là chữ biển đang mượn lại, ra khơi sẽ gặp.` : 'Những trang giấy còn trắng. Chữ câu được sẽ chép vào đây.'}</p>
       ${pages.map(x => { const e = T.rad[rid(x)]; return `<details class="leafs"><summary><span class="han hot">${esc(x.g)}</span> ${esc(e.t)}</summary><div class="chips">${x.k.map(c => `<button data-c="${esc(c)}" class="${S.mat.c[c] && S.mat.c[c].due <= t ? 'dim' : ''}">${esc(c)}</button>`).join('')}</div><p class="han" style="font-size:20px;margin:6px 0 0">${esc(e.q[0])}</p><p class="note" style="margin:2px 0 8px">${esc(e.q[2])}</p><button class="b o" data-r="${esc(rid(x))}">Đọc lại ngày này</button></details>`; }).join('')}
       ${past.length ? `<details class="leafs"><summary>Những ngày thường</summary><div class="row" style="margin:8px 0">${past.map(id => `<button class="b o" data-d="${id}">${esc(T.days[id].t)}</button>`).join('')}</div></details>` : ''}</div>
@@ -126,7 +117,6 @@ window.makeSea = api => {
     $('#sail').onclick = () => trip(due.slice(0, LIMIT), withNew ? r : null, true);
     $('#book').onclick = () => go('bothu');
     $('#again').onclick = () => reread(introPages('Về bến'));
-    $('#mute').onclick = () => { g.mute = !g.mute; save(); $('#mute').textContent = (g.mute ? 'Bật' : 'Tắt') + ' âm thanh'; };
     $('#map').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = M.rad[b.dataset.i]; trip([], x, !S.mat.rad[rid(x)]); };
     $('#app').querySelectorAll('.leafs').forEach(d => d.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -166,7 +156,7 @@ window.makeSea = api => {
     const big = full ? M.conf[g.trips % M.conf.length] : null;
 
     const sea = mount();
-    sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div></div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
+    sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}</div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;
     const at = s => sea.querySelector(s), play = at('#play');
     const close = () => { if (!open) return; open = false; removeEventListener('keydown', onKey); removeEventListener('resize', rope); unmount(sea); go('khoi'); };
     function onKey(e) {
@@ -202,9 +192,8 @@ window.makeSea = api => {
     const hurry = () => { fast = true; running.forEach(a => a.finish()); };
     sea.addEventListener('pointerdown', e => {
       if (busy) hurry();
-      else if (e.target.closest('button')) tap();
       else if (e.clientY > water() && !e.target.closest('.sheet,.tale,.order')) {      // playing with the water
-        window.fx.ring(e.clientX, e.clientY, 1.6);
+        window.fx.ring(e.clientX, e.clientY, 1.6); ring('drop');
         play.querySelectorAll('.fish').forEach(f => { const [x, y] = mid(f), d = Math.hypot(x - e.clientX, y - e.clientY) || 1; if (d < 190 && !calm()) f.animate([{translate: '0 0'}, {translate: `${(x - e.clientX) / d * 16}px ${(y - e.clientY) / d * 12}px`}, {translate: '0 0'}], {duration: 700, easing: 'ease-out'}); });
       }
     });
@@ -213,9 +202,10 @@ window.makeSea = api => {
     const hang = (c, rg) => {                     // cast: the rod swings, the bait flies out and sinks
       const [x, y0] = tip(), y = Math.max(y0 + 70, innerHeight * .42), h = newHook(x, y);
       ink(h.firstChild, c, rg, 'bait'); hold = () => mid(h, .06); rope();
+      ring('cast');
       if (calm()) return;
       swing(0, -26, 12, 0);
-      move(h, [{transform: `translate(-46px,${y0 - y - 24}px) scale(.35)`, easing: 'ease-out'}, {transform: `translate(26px,${y0 - y - 34}px) scale(.6)`, offset: .45, easing: 'ease-in'}, {transform: 'translate(0,10px) scale(1.05)', offset: .85}, {transform: 'none'}], 520, 'linear').then(() => { if (open && !busy && h.isConnected) { window.fx.splash(mid(h)[0], water(), .7); plop(); } });
+      move(h, [{transform: `translate(-46px,${y0 - y - 24}px) scale(.35)`, easing: 'ease-out'}, {transform: `translate(26px,${y0 - y - 34}px) scale(.6)`, offset: .45, easing: 'ease-in'}, {transform: 'translate(0,10px) scale(1.05)', offset: .85}, {transform: 'none'}], 520, 'linear').then(() => { if (open && !busy && h.isConnected) window.fx.splash(mid(h)[0], water(), .7); });
     };
     /* the bait goes to the fish, joins its body as the red strokes, and the fish comes up */
     async function haul(el, c, rg, from) {
@@ -229,16 +219,18 @@ window.makeSea = api => {
           await move(h, [{transform: 'none'}, {transform: `translate(${mx + 14 - hx}px,${my - hy}px) scale(.55)`}], 190, 'ease-in');
           h.remove();
         }
-        hold = () => mid(m); plop();
+        hold = () => mid(m); ring('bite');
         window.fx.burst(mx + 10, my, ['#eef8ea', '#f6d68a', '#c9343a'], 8);
-        if (rg) { ink(el.querySelector('g[id]'), c, rg, 'all', BELLY); el.classList.add('join'); }
+        if (rg) { ink(el.querySelector('g[id]'), c, rg, 'all', BELLY); el.classList.add('join'); ring('join'); }
         swing(0, 14, 9, 14, -12, 0);
         await move(el, [{transform: 'none'}, {transform: 'rotate(-7deg) scale(1.06)'}, {transform: 'rotate(7deg) scale(1.08)'}, {transform: 'none'}], rg ? 300 : 200);
         const b = el.getBoundingClientRect(), [bx, by] = mid(at('.boat'), .74), [tx] = tip(), dx = tx - b.left - b.width / 2, cy = b.top + b.height / 2;
+        if (!fast) ring('reel');
         const up = `translate(${dx}px,${water() - cy}px) rotate(74deg) scale(.7)`;
         await move(el, [{transform: 'none'}, {transform: up}], 230, 'ease-in');
-        if (!fast) { window.fx.splash(tx, water(), 1.2); plop(); }
+        if (!fast) { window.fx.splash(tx, water(), 1.2); ring('splash'); }
         await move(el, [{transform: up, opacity: 1, easing: 'ease-out'}, {transform: `translate(${(dx + bx - b.left - b.width / 2) / 2}px,${water() - cy - 110}px) rotate(150deg) scale(.55)`, opacity: 1, offset: .55, easing: 'ease-in'}, {transform: `translate(${bx - b.left - b.width / 2}px,${by - cy}px) rotate(250deg) scale(.25)`, opacity: 0}], 360, 'linear');
+        ring('land');
         at('.boat').animate([{translate: '0 0'}, {translate: '0 9px'}, {translate: '0 -4px'}, {translate: '0 0'}], {duration: 420, easing: 'ease-out'});
         at('.man').animate([{transform: 'none'}, {transform: 'translateY(-9px)'}, {transform: 'none'}, {transform: 'translateY(-4px)'}, {transform: 'none'}], {duration: 520});
       }
@@ -247,7 +239,7 @@ window.makeSea = api => {
     async function flee(el) {                     // not this one: it shakes its head and swims off
       running.forEach(a => a.finish()); busy = true; fast = false;
       if (!calm()) {
-        const [x, y] = mid(el);
+        const [x, y] = mid(el); ring('swim');
         await move(el, [{transform: 'none'}, {transform: 'rotate(-6deg)'}, {transform: 'rotate(6deg)'}, {transform: 'translateX(16px)'}], 240);
         if (!fast) window.fx.burst(x + 30, y, ['#d3f0e3', '#8fd3dc'], 6);
         await move(el, [{transform: 'translateX(16px)'}, {transform: 'translateX(-110vw) rotate(-4deg)'}], 380, 'ease-in');
@@ -359,7 +351,7 @@ window.makeSea = api => {
       if (news > 0) { g.boat = news; g.boatT = Date.now(); }
       if (full) { g.tr[api.DEV] = (g.tr[api.DEV] || 0) + 1; api.tidy(); }
       if (plain) g.vg[plain[0]] = ymd();
-      save(); play.innerHTML = ''; keys = [];
+      save(); play.innerHTML = ''; keys = []; ring('done');
       const ws = learn ? rad.k.map(c => M.ch[c].w).filter(w => w && !S.cards[w] && !S.custom.includes(w)) : [];
       const known = Object.keys(S.mat.c).filter(c => M.ch[c]), from = caught.length ? caught : known, any = from[Math.floor(Math.random() * from.length)];
       const q = learn ? ep.q : any ? [M.ch[any].x, '', M.ch[any].xv] : null, hot = learn ? rad.k : [any];
@@ -378,9 +370,10 @@ window.makeSea = api => {
     }
     function start() {                            // the boat sails in while the first card is already there
       if (!calm()) at('.boat').animate([{translate: '-75vw 0'}, {translate: '0 0'}], {duration: 1000, easing: 'cubic-bezier(.2,.7,.3,1)'});
-      loop(); step();
+      window.snd.scene('sea'); loop(); step();
     }
     if (ep) tale.show(sea, [{title: ep.t, panels: ep.a, button: 'Ra khơi'}], start); else start();
   }
+  harbour.kit = {O, L, cloud, tale, boat};
   return harbour;
 };
