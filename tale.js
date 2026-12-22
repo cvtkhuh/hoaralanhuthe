@@ -29,7 +29,7 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
   };
   const sky = (c = 'var(--air)') => `<rect width="320" height="200" fill="${c}"/>`;
   const water = (y, c = 'var(--sea2)', t = 'var(--sea1)') => `<path class="wave" d="M0 ${y}Q20 ${y - 6} 40 ${y}T80 ${y}T120 ${y}T160 ${y}T200 ${y}T240 ${y}T280 ${y}T320 ${y}T360 ${y}T400 ${y}T440 ${y}V200H0Z" fill="${t}" ${O}/><path d="M0 ${y + 16}H320V200H0Z" fill="${c}"/><path class="glint" d="M24 ${y + 26}Q36 ${y + 21} 48 ${y + 26}M150 ${y + 34}Q164 ${y + 29} 178 ${y + 34}M256 ${y + 24}Q268 ${y + 19} 280 ${y + 24}" fill="none" stroke="var(--cloud)" stroke-width="2" stroke-linecap="round"/>`;
-  const tower = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 0L-15-92H15L22 0Q0 6-22 0Z" fill="#f4edd3" ${O}/><path d="M-19.500-34L-17-64H17L19.500-34Z" fill="var(--roof)" ${O}/><path d="M-22 0L-15-92H-6L-9 2Z" fill="#8fa9ad" opacity=".5"/><path d="M-21-91H21V-101H-21Z" fill="var(--roof)" ${O}/><path d="M-12-101V-117H12V-101Z" fill="var(--gold)" ${O}/><path d="M-15-116Q-12-132 0-134Q12-132 15-116Z" fill="var(--roof)" ${O}/></g>`;
+  const tower = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 0L-15-92H15L22 0Q0 6-22 0Z" fill="#f4edd3" ${O}/><path d="M-19.500-34L-17-64H17L19.500-34Z" fill="var(--roof)" ${O}/><path d="M-22 0L-15-92H-6L-9 2Z" fill="#8fa9ad" opacity=".5"/><path d="M-21-91H21V-101H-21Z" fill="var(--roof)" ${O}/><path d="M-12-101V-117H12V-101Z" fill="var(--gold)" ${O}/><path d="M-15-116Q-12-132 0-134Q12-132 15-116Z" fill="var(--roof)" ${O}/><path class="sn" d="M-14-120Q-10-133 0-136Q10-133 14-120q-4 6-8 0q-3 6-7 0q-4 5-7 0q-3 4-6 0Z" fill="#fff" ${O}/><path class="sn" d="M-22-101H22q-3 6-8 1q-5 5-10 0q-5 5-10-0q-6 5-14-1Z" fill="#fff" ${O}/></g>`;
   // two copies, one fall apart, so that the shower loops without a seam
   const rainy = c => `<path class="fall" d="${Array.from({length: 34}, (_, i) => { const x = (i * 53) % 420, y = (i * 37) % 200; return `M${x} ${y}l-9 22M${x + 90} ${y - 220}l-9 22`; }).join('')}" fill="none" stroke="${c}" stroke-width="1.600" stroke-linecap="round"/>`;
   const room = (wall, floor) => `<rect width="320" height="200" fill="${wall}"/><path d="M0 158H320V200H0Z" fill="${floor}" ${O}/>`;
@@ -64,10 +64,14 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
   };
   function art([bg, who, p2]) {
     const f = who.split(' ').filter(Boolean), n = f.length;
-    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${BG[bg]()}${f.map((k, i) => `<g transform="translate(${n === 1 ? 160 : 160 + (i - (n - 1) / 2) * 104},112)${k === 'muc' || i < n / 2 ? '' : ' scale(-1,1)'}"><g class="fig${k === p2 ? ' talk' : ''}" data-k="${k}"><g class="calm" style="animation-delay:-${i * 1.3}s">${WHO[k]}</g></g></g>`).join('')}</svg>`;
+    return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${paint(bg)}${f.map((k, i) => `<g transform="translate(${n === 1 ? 160 : 160 + (i - (n - 1) / 2) * 104},112)${k === 'muc' || i < n / 2 ? '' : ' scale(-1,1)'}"><g class="fig${k === p2 ? ' talk' : ''}" data-k="${k}"><g class="calm" style="animation-delay:-${i * 1.3}s">${WHO[k]}</g></g></g>`).join('')}</svg>`;
   }
+  /* falling snow for the winter set: one sheet of flakes, twice as tall as the picture, sliding down */
+  const OUT = 'village pier storm boat market sea light hill night beach net palm surf peak field'.split(' ');
+  const flakes = (() => { let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647, f = Array.from({length: 26}, () => [Math.round(r() * 320), Math.round(r() * 200), (1.1 + r() * 1.7).toFixed(1)]); const g = d => f.map(([x, y, q]) => `<circle cx="${x}" cy="${y - d}" r="${q}"/>`).join(''); return `<g class="sn fall" fill="#fff" stroke="#8fb3c8" stroke-width=".5">${g(0)}${g(200)}</g>`; })();
+  const paint = k => BG[k]() + (OUT.includes(k) ? flakes : '');
   /* the picture alone, as a backdrop for the outdoor games */
-  const back = k => `<svg class="bk" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${BG[k]()}</svg>`;
+  const back = k => `<svg class="bk" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${paint(k)}</svg>`;
   /* Demian from head to foot */
   const small = `<g transform="translate(0,-34) scale(.62)">${DEMI[0]}${DEMI[1]}</g>`, limb = (d, c, w = 9) => `<path d="${d}" fill="none" stroke="var(--pen)" stroke-width="${w + 2.4}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
   const torso = c => `<path d="M-13-4Q0-10 13-4Q16 14 11 30H-11Q-16 14-13-4Z" fill="${c}" ${O}/>`;

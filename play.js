@@ -3,7 +3,7 @@
    the surf (know a character at a glance, lean left or right), the peak (put a character together
    while floating down) and the hill garden (pick by radical, then by meaning).
    Nothing is timed, scored or lost: a wrong pick is explained and stays within reach. */
-window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, matDue, matGrade, rivals, mix, gloss, $}) => {
+window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, matDue, matGrade, rivals, mix, gloss, played, $}) => {
   const snd = window.snd, calm = () => window.fx.calm(), take = (l, n) => mix(l).slice(0, n);
   const known = () => { const k = Object.keys(S.mat.c).filter(c => M.ch[c]); return k.length >= 10 ? k : [...new Set([...k, ...M.rad.slice(0, 4).flatMap(r => r.k)])].filter(c => M.ch[c]); };
   const read = c => `${esc(c)} (${esc(M.ch[c].p)}${M.ch[c].h === '-' ? '' : ', ' + esc(M.ch[c].h)}): ${esc(M.ch[c].m)}`;
@@ -36,9 +36,9 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
     };
   }
   function end(k, got) {
-    snd.play('done');
-    frame(k, 1, 1, `<div class="one">${V.panel(CLOSE[k])}${got.length ? `<div class="leaf"><p class="note" style="margin:0">Mang về hôm nay</p><p class="han">${[...new Set(got)].map((w, i) => `<i class="home" style="--n:${i}">${esc(w)}</i>`).join(' ')}</p></div>` : ''}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[k].n}</button><button class="b o" id="mo">Thêm một lượt</button></div></div>`, k);
-    $('#bk').onclick = () => go(k); $('#mo').onclick = () => ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0);
+    snd.play('done'); played(k);
+    frame(k, 1, 1, `<div class="one">${V.panel(CLOSE[k])}${got.length ? `<div class="leaf"><p class="note" style="margin:0">Mang về hôm nay</p><p class="han">${[...new Set(got)].map((w, i) => `<i class="home" style="--n:${i}">${esc(w)}</i>`).join(' ')}</p></div>` : ''}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[k].in].n}</button><button class="b o" id="mo">Thêm một lượt</button></div></div>`, k);
+    $('#bk').onclick = () => go(V.PLACE[k].in); $('#mo').onclick = () => ({ran: dive, song: surf, dinh: fall, rau: pick})[k](); scrollTo(0, 0);
   }
   const stage = (k, bg, clue, inner, who, say, cls = '') => `<div class="desk one"><div class="clue" aria-live="polite">${clue}</div><div class="stage ${k} ${cls}" id="sg">${V.back(bg)}${inner}</div>${V.talk(who, say)}<div class="row" id="go"></div></div>`;
   const next = (f, t = 'Tiếp') => { $('#go').innerHTML = `<button class="gobtn" id="nx">${t}</button>`; $('#nx').onclick = f; $('#nx').scrollIntoView({block: 'nearest'}); };

@@ -2,6 +2,7 @@
    and the palm tree (small talk in Chinese). Each place tells its own story, one new part a day;
    parts already seen can be opened again. Nothing here is scored or changes the review schedule. */
 window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, speak, makeWriter, $}) => {
+  const PAGE = {sach: 'doc', vo: 'net', dua: 'dua'};          // the page each set of stories lives on
   const {g: GLOSS, e: PARTS} = data, snd = window.snd;
   const at = k => (S.game.life[k] || [0, ''])[0], seenToday = k => (S.game.life[k] || [0, ''])[1] === today();
   const isNew = k => at(k) < PARTS[k].length && !seenToday(k);
@@ -17,8 +18,8 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   const lookUp = e => { const b = e.target.closest('[data-w]'); if (!b) return false; document.querySelectorAll('.zh .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const [p, m] = GLOSS[b.dataset.w]; $('#gl').innerHTML = `<b>${esc(b.dataset.w)}</b> ${esc(p)}: ${esc(m)}`; return true; };
 
   function page(k) {
-    const n = at(k), now = isNew(k), P = V.PLACE[k], past = PARTS[k].slice(0, n);
-    $('#app').innerHTML = `<div class="two">${V.scene(k, HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: 'Đọc cùng Văn', vo: 'Lên sàn', dua: 'Ngồi xuống'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
+    const n = at(k), now = isNew(k), past = PARTS[k].slice(0, n);
+    $('#app').innerHTML = `<div class="two">${V.scene(PAGE[k], HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: 'Đọc cùng Văn', vo: 'Lên sàn', dua: 'Ngồi xuống'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
       ${past.length ? `<div class="sec" style="margin-top:18px"><h2>Đã qua</h2><p class="note">Chạm để xem lại và luyện thêm.</p><div class="past" id="ps">${past.map((e, i) => `<button class="b o" data-i="${i}">${esc(e.t)}</button>`).join('')}</div></div>` : ''}</div></div>`;
     if (now) $('#in').onclick = () => play(k, n);
     if (past.length) $('#ps').onclick = e => { const b = e.target.closest('button'); if (b) play(k, +b.dataset.i); };
@@ -29,10 +30,10 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const end = () => {
       if (i === at(k) && !seenToday(k)) { S.game.life[k] = [i + 1, today()]; save(); }
       snd.play('done');
-      frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[k].n}</button></div></div>`, k);
-      $('#bk').onclick = () => go(k); scrollTo(0, 0);
+      frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[PAGE[k]].in].n}</button></div></div>`, PAGE[k]);
+      $('#bk').onclick = () => go(V.PLACE[PAGE[k]].in); scrollTo(0, 0);
     };
-    frame(k, 0, 1, `<div class="one"><h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}<div class="row"><button class="gobtn" id="nx">${{sach: 'Đọc thử', vo: 'Vào tập', dua: 'Nói chuyện'}[k]}</button></div></div>`, k);
+    frame(k, 0, 1, `<div class="one"><h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}<div class="row"><button class="gobtn" id="nx">${{sach: 'Đọc thử', vo: 'Vào tập', dua: 'Nói chuyện'}[k]}</button></div></div>`, PAGE[k]);
     scrollTo(0, 0);
     if (e.a.some(p => p[1].includes('muc'))) soon(() => snd.play('meow'), 600);
     $('#nx').onclick = () => { snd.play('page'); ({sach: read, vo: train, dua: chat})[k](e, end); scrollTo(0, 0); };
@@ -42,7 +43,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const ask = [e.q[1], e.q[2], e.q[3]].map(t => [Math.random(), t]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     frame('sach', 0, 0, `<div class="desk one"><div class="board book" style="padding-left:34px"><ul class="lines" id="ln">${e.s.map(([z, v], i) => `<li><div><span class="zh">${words(z)}</span><span class="vi" hidden>${esc(v)}</span></div><button class="ear" data-i="${i}" aria-label="Nghe câu này">${EAR}</button></li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">Chạm vào một từ để xem cách đọc và nghĩa.</p></div>
       ${V.talk('van', esc(e.q[0]))}<div class="opts" id="op">${ask.map(t => `<button>${esc(t)}</button>`).join('')}</div>
-      <div class="row"><button class="b o" id="vi">Hiện nghĩa cả đoạn</button><span id="go"></span></div></div>`, 'sach');
+      <div class="row"><button class="b o" id="vi">Hiện nghĩa cả đoạn</button><span id="go"></span></div></div>`, 'doc');
     const show = () => { document.querySelectorAll('.vi').forEach(x => x.hidden = false); const b = $('#vi'); if (b) b.remove(); };
     $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.s[b.dataset.i][0]); };
     $('#vi').onclick = show;
@@ -59,7 +60,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const next = () => {
       if (n >= e.s.length) { end(); return; }
       const c = e.s[n]; let mem = false, w = null;
-      frame('vo', n, e.s.length, `<div class="desk one"><p style="margin:0 0 8px"><b>${esc(e.w[0])}</b></p><div class="board"><div class="beats" id="bt" aria-hidden="true"></div><div class="boxes"><div class="tz cur" id="tz"></div></div>${V.talk('hanh', esc(e.w[1]))}<div class="row"><button class="b" id="sk">Bước tiếp</button><button class="b o" id="ag">Xem cô làm mẫu</button></div></div></div>`, 'vo');
+      frame('vo', n, e.s.length, `<div class="desk one"><p style="margin:0 0 8px"><b>${esc(e.w[0])}</b></p><div class="board"><div class="beats" id="bt" aria-hidden="true"></div><div class="boxes"><div class="tz cur" id="tz"></div></div>${V.talk('hanh', esc(e.w[1]))}<div class="row"><button class="b" id="sk">Bước tiếp</button><button class="b o" id="ag">Xem cô làm mẫu</button></div></div></div>`, 'net');
       const hit = i => { snd.play('drum'); const d = $('#bt').children[i]; if (d) d.className = 'on'; const f = document.querySelector('.talk .who'); if (f && !window.fx.calm()) f.animate([{translate: '0 0'}, {translate: '7px -4px'}, {translate: '0 0'}], {duration: 180}); };
       let turn = 0;
       const beats = m => { $('#bt').innerHTML = '<i></i>'.repeat(m); };

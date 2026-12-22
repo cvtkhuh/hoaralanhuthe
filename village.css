@@ -21,7 +21,7 @@ textarea,input,select{background:var(--bg);border:2px solid var(--pen);border-ra
 .scene .tp{margin:0}.scene .tp svg{height:auto;aspect-ratio:8/5}
 
 /* the map */
-.vil{position:relative;container-type:inline-size;--u:.25cqw;aspect-ratio:400/440;overflow:hidden;background:var(--air);border:2.5px solid var(--pen);border-radius:4px 9px 5px 10px}
+.vil{position:relative;container-type:inline-size;--u:.25cqw;aspect-ratio:400/490;overflow:hidden;background:var(--air);border:2.5px solid var(--pen);border-radius:4px 9px 5px 10px}
 .vil>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vsky .cl{position:absolute;left:0}.vil svg{display:block;width:100%}
 .vil .on{position:absolute;pointer-events:none}
@@ -111,7 +111,7 @@ input[type=color]{flex:none;width:52px;height:44px;padding:3px;cursor:pointer}
 /* page headings and the menu carry the same names as the map */
 .ptitle{display:flex;align-items:center;gap:10px;margin:0 0 12px}.ptitle svg{width:38px;height:38px;flex:none}.ptitle h2{margin:0;font-size:26px;line-height:1.15}.ptitle span{color:var(--mute);font-size:15px;padding-top:6px}
 nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap}nav button small{display:block;font-size:12px;font-weight:500;color:var(--mute)}nav button[aria-current=true] small{color:var(--ink)}
-.cnt.new{background:var(--hot);color:#fffaf0;left:2%;right:auto;top:0;bottom:auto;padding:0 8px}.ptitle button{margin-left:auto;padding:6px 12px;min-height:40px}
+.cnt.new{background:var(--hot);color:#fffaf0;padding:0 8px}.ptitle button{margin-left:auto;padding:6px 12px;min-height:40px}
 @media(min-width:860px){header .wrap{flex-wrap:wrap;row-gap:10px}nav{flex:1 0 100%;display:flex;gap:8px;margin:0}nav button{flex:1 1 auto;justify-content:center}}
 @media(max-width:859px){nav button span{text-align:center;white-space:normal;line-height:1.15}nav button,nav button[aria-current=true]{padding:3px 1px;font-size:12px;justify-content:flex-start}.ptitle:has(button) span{display:none}.ptitle h2,.ptitle button{white-space:nowrap}nav button small{display:none}}
 
@@ -145,3 +145,23 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .no{animation:no .34s ease-out!important}
 @media(prefers-reduced-motion:reduce){.diver,.rider svg,.chute,.stage .bit{animation:none}}
 .naming{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}.naming svg{width:64px;border:2.5px solid var(--pen);border-radius:5px 8px 6px 9px;background:var(--air)}.naming label{display:block;font-weight:600;font-size:17px;line-height:1.4;margin:0 0 6px}.naming input{width:100%;box-sizing:border-box;font-size:18px}.naming .note{margin:6px 0 0}
+/* today's road, and the page every place shares */
+.now{display:grid;gap:10px;margin:0 0 14px}.now .gobtn{justify-self:start}.now .talk{margin:0}
+@media(min-width:600px){.now{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.dayh{font-size:21px;margin:14px 0 4px}.two>div>.dayh:first-child{margin-top:0}
+.day{list-style:none;margin:0;padding:0}.day li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:2px dashed var(--line)}.day li:first-child{border-top:0}
+.day i{font:700 16px/30px "Be Vietnam Pro",sans-serif;width:30px;height:30px;text-align:center;border:2px solid var(--pen);border-radius:50%;background:var(--panel)}.day .ok i{background:var(--mint)}.day .on i{background:var(--gold)}
+.day b{display:block}.day span{font-size:14px;color:var(--mute)}
+.job em{font:600 12px/1 "Be Vietnam Pro",sans-serif;background:var(--mint);border-radius:6px;padding:3px 7px;margin-left:4px;white-space:nowrap;display:inline-block;vertical-align:2px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 14px}.five button{border:2.5px solid var(--pen);border-radius:7px 11px 8px 12px;background:var(--bg);color:var(--ink);font:600 13px/1.2 "Be Vietnam Pro",sans-serif;padding:6px 2px 8px;cursor:pointer;min-height:64px}.five .han{display:block;font-size:26px;line-height:1.25;color:var(--red)}
+.tip{border-top:2px dashed var(--line);margin-top:10px}
+/* winter: snow lies on the roofs and falls slowly, a few still dots when motion is not wanted */
+.sn,.flakes{display:none}.snow .sn{display:inline}.snow .flakes{display:block}
+.fall{animation:snow 16s linear infinite}@keyframes snow{from{transform:translateY(0)}to{transform:translateY(200px)}}
+.flakes{position:absolute;inset:-240px 0 0;pointer-events:none;background-image:radial-gradient(circle at 30px 40px,#fff 0 2.500px,transparent 3px),radial-gradient(circle at 110px 150px,#fff 0 3px,transparent 3.500px),radial-gradient(circle at 180px 70px,#fff 0 2px,transparent 2.500px),radial-gradient(circle at 70px 210px,#fff 0 2px,transparent 2.500px),radial-gradient(circle at 215px 200px,#fff 0 2.500px,transparent 3px);background-size:240px 240px;animation:flakes 18s linear infinite}
+@keyframes flakes{to{transform:translateY(240px)}}
+#sea .bg .flakes{z-index:1}
+.snow .opts button{background:#fff;box-shadow:inset 0 -6px 0 #d5e3ec}
+@media(prefers-reduced-motion:reduce){.fall,.flakes{animation:none}}
+.nextup{display:block;width:100%;text-align:left;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--gold);color:var(--ink);font:16px/1.35 "Be Vietnam Pro",sans-serif;padding:8px 14px 9px;margin:0 0 12px;cursor:pointer}.nextup span{display:block;font-size:13px}.nextup::after{content:"→";float:right;font-size:20px;line-height:1;margin-top:-12px}
+.fold{border-top:2px dashed var(--line);margin-top:14px;padding-top:4px}.fold>summary{font:800 20px/1.4 "Be Vietnam Pro",sans-serif;padding:10px 0;cursor:pointer}

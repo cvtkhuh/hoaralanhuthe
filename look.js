@@ -10,6 +10,7 @@ window.look = (() => {
     {id: 'chieu', n: 'Chiều cam', d: 'Nắng cuối ngày', c: {air: '#f7a877', cloud: '#ffe9cf', sea: '#4f6d9b', hill: '#7a6a8a', grass: '#b79a62', sand: '#f3cf9b', roof: '#b8404a', trim: '#54608c', gold: '#ffd77a', wood: '#9a5c3f', paper: '#fff4e3'}},
     {id: 'nuoc', n: 'Nước trong', d: 'Ngọc lam và san hô', c: {air: '#8fe0dc', cloud: '#f6fffb', sea: '#1aa0a8', hill: '#4fb59a', grass: '#a4dba0', sand: '#fbe8c4', roof: '#f0674f', trim: '#2378a0', gold: '#ffd86b', wood: '#c08552', paper: '#fefbef'}},
     {id: 'oai', n: 'Đồng oải hương', d: 'Tím dịu trong gió', c: {air: '#b9b8ea', cloud: '#fbf8ff', sea: '#6c7fc4', hill: '#7f9f86', grass: '#b9a6d9', sand: '#efe3d2', roof: '#8a5aa8', trim: '#5b7fa8', gold: '#f7e0a0', wood: '#a07a68', paper: '#fcf9f6'}},
+    {id: 'dong', n: 'Mùa đông', d: 'Tuyết trắng khắp làng', snow: true, c: {air: '#9fc6dd', cloud: '#ffffff', sea: '#3d7390', hill: '#dbe8f0', grass: '#eff5f9', sand: '#f5f9fc', roof: '#c23f3d', trim: '#38808a', gold: '#f6d98f', wood: '#99705a', paper: '#fafcfd'}},
     {id: 'dem', n: 'Đêm hội đèn', d: 'Trời khuya, đèn vàng', c: {air: '#24386b', cloud: '#b9c2e8', sea: '#1c4c78', hill: '#2e5a60', grass: '#4f7f63', sand: '#d8c49a', roof: '#d9534a', trim: '#3f8f96', gold: '#ffd56b', wood: '#8a5a3c', paper: '#fbf3dc'}}
   ];
   const BASE = {air: '#1fa3c1', cloud: '#eef8ea', sea: '#1d6d94', hill: '#3f9a78', grass: '#8dbb6d', sand: '#ecd59a', roof: '#c9343a', trim: '#2f8f86', gold: '#f6d68a', wood: '#b5713c', paper: '#fbf6e4'};
@@ -45,6 +46,7 @@ window.look = (() => {
     /* the page around the picture: a soft tint of the set's sky, the same by day and night; only a night set stays dark */
     const outside = same ? '#b5dcf0' : lum(b.air) < .12 ? b.air : mix(b.air, '#ffffff', .38), white = contrast(outside, WHITE) >= contrast(outside, INK);
     st.setProperty('--sky', outside); st.setProperty('--head', white ? WHITE : INK); st.setProperty('--heads', white ? '0 2px 0 #3a2a26' : 'none');
+    document.documentElement.classList.toggle('snow', !!(SETS.find(s => s.id === now.id) || SETS[0]).snow);   // snow on the roofs, and falling
     const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = outside;
   }
   /* pen colours for the writing boards: plain values, the stroke library cannot read variables */

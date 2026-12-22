@@ -33,7 +33,7 @@ window.makeSea = api => {
   const boat = l => `<svg viewBox="0 0 260 186" aria-hidden="true">${man(l > 2 ? 138 : 128, l > 2 ? 78 : 86)}${HULL[l]}</svg>`;
   const cloud = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><g class="drift"><path d="M-14 66Q-2 58 4 58Q-8 42 14 40Q8 18 32 20Q34-6 62 0Q88-10 95 16Q120 8 122 32Q148 28 145 50Q160 52 158 60Q172 60 182 66Q80 72-14 66Z" fill="var(--cloud)" ${O}/><path d="M4 60Q18 44 36 56Q46 34 68 50Q88 32 102 50Q124 38 134 56Q148 52 158 62Q172 62 180 66Q80 71-12 66Z" fill="var(--cloudd)"/><path d="M34 34Q42 26 50 32M74 22Q84 14 92 24M104 40Q112 32 120 38M52 52Q56 46 64 48" ${L}/></g></g>`;
   const gull = (x, y, s) => `<path transform="translate(${x},${y}) scale(${s})" d="M-14-5Q-6-10 0 0Q7-10 15-6Q8-4 0 4Q-7-4-14-5Z" fill="var(--panel)" stroke="var(--pen)" stroke-width="1"/>`;
-  const hut = (x, y, c) => `<path d="M${x} ${y}V${y - 18}H${x + 34}V${y}Z" fill="#d9c9a0" ${O}/><path d="M${x - 5} ${y - 17}L${x + 6} ${y - 31}H${x + 30}L${x + 39} ${y - 17}Z" fill="${c}" ${O}/><path d="M${x + 12} ${y}V${y - 11}H${x + 20}V${y}" fill="var(--pen)"/>`;
+  const hut = (x, y, c) => `<path d="M${x} ${y}V${y - 18}H${x + 34}V${y}Z" fill="#d9c9a0" ${O}/><path d="M${x - 5} ${y - 17}L${x + 6} ${y - 31}H${x + 30}L${x + 39} ${y - 17}Z" fill="${c}" ${O}/><path class="sn" d="M${x - 1} ${y - 22}L${x + 6} ${y - 32}Q${x + 18} ${y - 35} ${x + 30} ${y - 32}L${x + 35} ${y - 22}q-4 5 -9 0q-4 6 -9 0q-4 5 -9 0q-4 5 -9 0Z" fill="#fff" ${O}/><path d="M${x + 12} ${y}V${y - 11}H${x + 20}V${y}" fill="var(--pen)"/>`;
   /* sky, sea floor and swell are still pictures in separate layers; what moves is a small layer of its own.
      --u is one unit of the 800-wide pictures, so the moving pieces keep their place at any size */
   const SKY = [[1.1, 300, 96, 0], [1, 246, 120, .22], [1.5, 104, 84, .4], [1.25, 78, 104, .62], [1.4, 100, 92, .83]];   // scale, height above the horizon, seconds to cross, head start
@@ -53,7 +53,7 @@ window.makeSea = api => {
     <div class="shade"><svg viewBox="0 0 60 30"><path d="M2 15Q14 2 34 8Q42 11 46 14L58 4Q54 15 58 27L46 17Q36 27 22 26Q10 25 2 15Z" fill="var(--sea4)"/></svg></div><div class="shade b"><svg viewBox="0 0 60 30"><path d="M2 15Q14 2 34 8Q42 11 46 14L58 4Q54 15 58 27L46 17Q36 27 22 26Q10 25 2 15Z" fill="var(--sea4)"/></svg></div>
     ${[[12, 9, 0], [27, 6, 3], [46, 10, 5.5], [63, 7, 1.5], [78, 9, 4], [90, 6, 6.5]].map(([x, s, d]) => `<i class="bub" style="left:${x}%;width:${s}px;height:${s}px;animation-delay:-${d}s"></i>`).join('')}
     <svg class="swell back" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 12Q25 2 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12T450 12T500 12T550 12T600 12T650 12T700 12T750 12T800 12V30H0Z" fill="var(--sea0)"/></svg><svg class="swell" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 12Q25 2 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12T450 12T500 12T550 12T600 12T650 12T700 12T750 12T800 12V30H0Z" fill="var(--sea1)"/></svg>
-    <svg class="foam" viewBox="0 0 800 40" preserveAspectRatio="xMidYMin slice"><path d="M30 10Q50 2 70 10M150 20Q172 12 190 20M250 8Q272 0 292 8M430 18Q450 10 470 18M560 9Q580 1 602 9M690 20Q712 12 732 20" fill="none" stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"/></svg></div>`;
+    <svg class="foam" viewBox="0 0 800 40" preserveAspectRatio="xMidYMin slice"><path d="M30 10Q50 2 70 10M150 20Q172 12 190 20M250 8Q272 0 292 8M430 18Q450 10 470 18M560 9Q580 1 602 9M690 20Q712 12 732 20" fill="none" stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"/></svg><div class="flakes"></div></div>`;
   /* a fish that carries strokes; red strokes = the bait already joined */
   const fishSvg = (skin, id, label) => `<svg viewBox="-3 0 226 124" role="img" aria-label="${esc(label || 'cá')}"><g class="tail"><path d="M174 62Q196 28 217 18Q207 60 217 106Q196 98 174 62Z" fill="${SKIN[skin][1]}" ${O}/><path d="M205 34L188 58M206 88L188 67" ${L}/></g><path d="M66 22Q104-6 142 26Z" fill="${SKIN[skin][1]}" ${O}/><path d="M92 20L96 10M112 20L118 11" ${L}/><path d="M4 65Q34 11 104 12Q160 15 191 62Q160 110 104 113Q36 114 4 65Z" fill="${SKIN[skin][0]}"/><path d="M10 74Q50 98 104 98Q152 96 190 62Q160 110 104 113Q42 114 10 74Z" fill="${SKIN[skin][1]}"/><path d="M4 65Q34 11 104 12Q160 15 191 62Q160 110 104 113Q36 114 4 65Z" fill="none" ${O}/><path d="M56 32Q66 60 54 92M8 70Q16 72 22 68" ${L}/><circle cx="34" cy="51" r="8" fill="#fffdf4" ${O}/><circle class="pupil" cx="33" cy="51" r="3.600" fill="var(--pen)"/><circle class="mouth" cx="7" cy="68" r="1" opacity="0"/><circle cx="38" cy="70" r="5" fill="#e8816f" opacity=".7"/><g id="${id}"></g></svg>`;
   let uid = 0;
@@ -120,7 +120,7 @@ window.makeSea = api => {
       <button class="gobtn" id="sail">Ra khơi</button></div></div>
     <p class="note" style="margin-top:14px"><b>Cách câu chữ:</b> bộ thủ là mồi, con cá mang nửa còn lại. Ghép đúng gốc với đúng cá thì chữ trở về sổ. Cứ thong thả, biển không vội.</p>
     <p class="note">${api.syncLine()}</p>
-    <div class="row"><button class="b o" id="book">Sang Quán trà</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" data-snd="text"></button></div>
+    <div class="row"><button class="b o" id="book">Mở Sổ chữ</button><button class="b o" id="again">Xem lại mở đầu</button><button class="b o" data-snd="text"></button></div>
     <div class="sec"><h2>Cuốn sổ của ông</h2><p class="note">${pages.length ? `${pages.length} trang đã có chữ. Chữ mờ là chữ biển đang mượn lại, ra khơi sẽ gặp.` : 'Những trang giấy còn trắng. Chữ câu được sẽ chép vào đây.'}</p>
       ${pages.map(x => { const e = T.rad[rid(x)]; return `<details class="leafs"><summary><span class="han hot">${esc(x.g)}</span> ${esc(e.t)}</summary><div class="chips">${x.k.map(c => `<button data-c="${esc(c)}" class="${S.mat.c[c] && S.mat.c[c].due <= t ? 'dim' : ''}">${esc(c)}</button>`).join('')}</div><p class="han" style="font-size:20px;margin:6px 0 0">${esc(e.q[0])}</p><p class="note" style="margin:2px 0 8px">${esc(e.q[2])}</p><button class="b o" data-r="${esc(rid(x))}">Đọc lại ngày này</button></details>`; }).join('')}
       ${past.length ? `<details class="leafs"><summary>Những ngày thường</summary><div class="row" style="margin:8px 0">${past.map(id => `<button class="b o" data-d="${id}">${esc(T.days[id].t)}</button>`).join('')}</div></details>` : ''}</div>
@@ -129,7 +129,7 @@ window.makeSea = api => {
     <div class="sec"><h2>Thuyền ở bến</h2><p class="note">Chọn chiếc nào hôm nay cũng được. Thuyền khác sẽ đến khi câu chuyện tới.</p>
       <div class="yard" id="yard">${BOATS.map(([n], i) => mine(i) ? `<div>${boat(i)}<b>${n}</b><button class="b ${g.boat === i ? '' : 'o'}" data-i="${i}" ${g.boat === i ? 'disabled' : ''}>${g.boat === i ? 'Đang đi' : 'Đi chiếc này'}</button></div>` : '').join('')}</div></div>`;
     $('#sail').onclick = () => trip(due.slice(0, LIMIT), withNew ? r : null, true);
-    $('#book').onclick = () => go('bothu');
+    $('#book').onclick = () => go('so');
     $('#again').onclick = () => reread(introPages('Về bến'));
     $('#map').onclick = e => { const b = e.target.closest('button'); if (!b) return; const x = M.rad[b.dataset.i]; trip([], x, !S.mat.rad[rid(x)]); };
     $('#app').querySelectorAll('.leafs').forEach(d => d.onclick = e => {
@@ -363,7 +363,7 @@ window.makeSea = api => {
     function finish() {
       const news = learn ? BOATS.findIndex(b => b[1] === rid(rad)) : -1;
       if (news > 0) { g.boat = news; g.boatT = Date.now(); }
-      if (full) { g.tr[api.DEV] = (g.tr[api.DEV] || 0) + 1; api.tidy(); }
+      if (full) { g.tr[api.DEV] = (g.tr[api.DEV] || 0) + 1; api.played('khoi'); api.tidy(); }
       if (plain) g.vg[plain[0]] = ymd();
       save(); play.innerHTML = ''; keys = []; ring('done');
       const ws = learn ? rad.k.map(c => M.ch[c].w).filter(w => w && !S.cards[w] && !S.custom.includes(w)) : [];
