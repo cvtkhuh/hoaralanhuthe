@@ -15,7 +15,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
 /* every colour that a colour set may change; look.js overrides them */
-:root{color-scheme:light;--ink:#2b1f1c;--mute:#6d5a50;--line:#cbbb9d;--grid:#e3b8ae;--sky:#b5dcf0;--head:#2b1f1c;--heads:none;--air:#1fa3c1;--cloud:#eef8ea;--cloudd:#b9e0d8;--sea0:#63b7c4;--sea1:#2c8fae;--sea2:#1d6d94;--sea3:#195c82;--sea4:#154a6c;--far:#3b7892;--rock:#4b7087;--rockd:#345469;--hill:#3f9a78;--hilld:#1f6a68;--hille:#2f8f6e;--grass:#8dbb6d;--mint:#cfe3d6;--sand:#ecd59a;--sandd:#d9c08c;--sandl:#f3e2b3;--roof:#c9343a;--roofd:#972831;--trim:#2f8f86;--trimd:#205f7a;--gold:#f6d68a;--wood:#b5713c;--woodd:#8a4f26;--panel:#fbf6e4;--bg:#fffdf6;--pen:#3a2a26;--red:#b3201c;--hot:#c9343a;--btn:#2a7d78;--plank:#a96735}
+:root{color-scheme:light;--ink:#22303b;--mute:#52626d;--pen:#2b3a45;--sky:#bfe3f5;--head:#22303b;--heads:none;--air:#1785d4;--airm:#2fb4ec;--airl:#b8f0f5;--sun:#51a4df;--cloud:#f8fbec;--cloudd:#b0d5e4;--sea0:#38b8c4;--sea1:#2c94b9;--sea2:#1f6fae;--sea3:#1d649c;--sea4:#1c5788;--far:#4ca5c5;--rock:#49769f;--rockd:#345472;--hill:#4f9d6b;--hilld:#3d7859;--hille:#499165;--grass:#93c46b;--mint:#d3e5de;--sand:#f0e2bd;--sandd:#decca4;--sandl:#f5e9cc;--roof:#cf4a3c;--roofd:#9b3e38;--hot:#c14538;--trim:#3f8fa6;--trimd:#337084;--btn:#387587;--gold:#f7d774;--wood:#a8683f;--woodd:#7c523a;--plank:#9d613b;--panel:#fbf8e8;--bg:#fdfcf6;--red:#b24134;--line:#cec5b7;--grid:#eec4b4}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .han{font-family:"Noto Serif SC","Songti SC",serif}
@@ -386,11 +386,11 @@ const gistBind=()=>{const c=$('#gc'),x=$('#gx');
     try{await gistStore.connect(t);location.reload()}catch(e){c.disabled=false;m.textContent=e.code==='revoked'?'GitHub không nhận mã này. Kiểm tra lại đã copy đủ chưa.':e.code==='not_granted'||e.code==='missing'?'Mã này chưa có quyền Gists. Tạo lại mã bằng link ở trên.':'Chưa nối được. Kiểm tra mạng rồi thử lại.'}}};
 /* the colour sets, and a few colours one may mix by hand; saved with the progress, so every device follows */
 const lookCard=()=>`<div class="card" id="looks"><h2>Màu của làng</h2><p class="note">Chọn một bộ, cả trời, biển, làng và nút đổi theo.</p>
-  <div class="sets" id="ls">${look.SETS.map(s=>`<button data-id="${s.id}" aria-pressed="${(S.game.look&&S.game.look.id||'cat')===s.id}">${look.card({id:s.id})}<b>${s.n}</b><span>${s.d}</span></button>`).join('')}</div>
+  <div class="sets" id="ls">${look.SETS.map(s=>`<button data-id="${s.id}" aria-pressed="${(S.game.look&&S.game.look.id||'nang')===s.id}">${look.card({id:s.id})}<b>${s.n}</b><span>${s.d}</span></button>`).join('')}</div>
   <details id="lm" ${S.game.look&&S.game.look.own&&Object.keys(S.game.look.own).length?'open':''}><summary>Tự pha màu</summary><p class="note" style="margin-top:0">Chạm vào ô để đổi. Màu nào khó đọc chữ, làng sẽ tự chỉnh đậm nhạt một chút.</p>
   <div class="dyes" id="ld"></div><button class="b o" id="lr">Bỏ màu tự pha</button></details></div>`;
 function lookBind(){
-  const L=()=>S.game.look=S.game.look||{id:'cat',own:{}},keep=()=>{S.game.lookT=Date.now();save()};
+  const L=()=>S.game.look=S.game.look||{id:'nang',own:{}},keep=()=>{S.game.lookT=Date.now();save()};
   const dyes=()=>{const b=look.bases(S.game.look);$('#ld').innerHTML=look.MIX.map(([k,n])=>`<label><input type="color" data-k="${k}" value="${b[k]}">${n}</label>`).join('')};
   dyes();
   $('#ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.game.look={id:b.dataset.id,own:{}};look.use(S.game.look);keep();dyes();
