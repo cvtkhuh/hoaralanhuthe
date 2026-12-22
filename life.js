@@ -1,7 +1,7 @@
 /* Free time in the village: the bookshop (reading a few lines), the dojo (strokes to a drum beat)
    and the palm tree (small talk in Chinese). Each place tells its own story, one new part a day;
    parts already seen can be opened again. Nothing here is scored or changes the review schedule. */
-window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, speak, makeWriter, $}) => {
+window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, speak, makeWriter, coin = () => {}, $}) => {
   const PAGE = {sach: 'doc', vo: 'net', dua: 'dua'};          // the page each set of stories lives on
   const {g: GLOSS, e: PARTS} = data, snd = window.snd;
   const at = k => (S.game.life[k] || [0, ''])[0], seenToday = k => (S.game.life[k] || [0, ''])[1] === today();
@@ -36,7 +36,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const e = PARTS[k][i];
     const end = () => {
       delete held[e.t];
-      if (i === at(k) && !seenToday(k)) { S.game.life[k] = [i + 1, today()]; save(); }
+      if (i === at(k) && !seenToday(k)) { S.game.life[k] = [i + 1, today()]; save(); coin(12); }
       snd.play('done');
       frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[PAGE[k]].in].n}</button></div></div>`, PAGE[k]);
       $('#bk').onclick = () => go(V.PLACE[PAGE[k]].in); scrollTo(0, 0);

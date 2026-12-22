@@ -102,7 +102,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="game.css?v=690475d3">
-<link rel="stylesheet" href="village.css?v=7ab11bc7">
+<link rel="stylesheet" href="village.css?v=d0a71e46">
 </head>
 <body>
 <header><div class="wrap"><button class="tov" data-vil></button><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
@@ -117,20 +117,21 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <main class="wrap" id="app"><p>Đang tải dữ liệu chữ…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script src="look.js?v=f06811f7"></script>
-<script src="sound.js?v=f8a78b3a"></script>
+<script src="sound.js?v=cfb324a5"></script>
 <script src="fx.js?v=f4824207"></script>
 <script src="hero.js?v=eedfb798"></script>
 <script src="who.js?v=417d2256"></script>
 <script src="tale.js?v=7a9410e1"></script>
-<script src="game.js?v=7be95533"></script>
-<script src="village.js?v=3c701c33"></script>
-<script src="life.js?v=7a473b94"></script>
+<script src="game.js?v=7e20b51d"></script>
+<script src="village.js?v=349b53e7"></script>
+<script src="life.js?v=ba866a32"></script>
+<script src="shop.js?v=f3c7d512"></script>
 <script src="play.js?v=44eed364"></script>
 <script src="lesson.js?v=245c0014"></script>
 <script src="noi.js?v=0303cfeb"></script>
 <script src="help.js?v=bff08dc4"></script>
 <script src="gist.js?v=4c335257"></script>
-<script src="sync.js?v=4541aae1"></script>
+<script src="sync.js?v=fe56f8b9"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -145,14 +146,18 @@ let sync=null,syncState='none';
 const save=()=>{store();if(sync)sync.touch()};
 /* this device's name in the trip ledger; kept outside S so a restored backup cannot copy it */
 const DEV=(()=>{let d='';try{d=localStorage.getItem('hsk-may')||'';if(!d){d='m'+Math.random().toString(36).slice(2,9);localStorage.setItem('hsk-may',d)}}catch(e){d='m'+Math.random().toString(36).slice(2,9)}return d})();
-const PRICE=[0,60,200,500,1000];
-/* fills in what older saves lack; xu is kept from the first version of the game but no longer shown */
+/* what things cost: 0-4 boats that come with the story, 5-7 boats to buy, 10 on for the village (drawn in shop.js) */
+const PRICE={0:0,1:60,2:200,3:500,4:1000,5:240,6:520,7:1100,10:50,11:140,12:300,13:650,20:80,21:120,22:160,23:420,24:220,25:360,26:780};
+/* fills in what older saves lack */
 function tidy(){
   S.mat=S.mat||{};S.mat.rad=S.mat.rad||{};S.mat.c=S.mat.c||{};
   const g=S.game=S.game||{};g.own=g.own||[0];g.big=g.big||{};g.vg=g.vg||{};g.boat=g.boat||0;g.life=g.life||{};
   const spent=()=>g.own.reduce((n,i)=>n+(PRICE[i]||0),0),sum=o=>Object.values(o).reduce((a,b)=>a+b,0);
   if(!g.led)g.led={[DEV]:(g.xu||0)+spent()};
   if(!g.tr)g.tr={[DEV]:g.trips||0};
+  /* whoever learned before coins existed is paid for it once; the same entry on every device, so it never counts twice */
+  if(g.led.goc===undefined&&!g.vg.dao){const n=o=>Object.keys(o||{}).length,les=Object.entries(g.life).filter(([k])=>/^[ab]_/.test(k)).reduce((a,[,v])=>a+v[0],0);
+    const w=2*n(S.cards)+3*n(S.mat.c)+20*les+10*sum(g.tr);if(w)g.led.goc=Math.min(500,w)}
   g.xu=Math.max(0,sum(g.led)-spent());g.trips=sum(g.tr);
 }
 tidy();
@@ -226,11 +231,12 @@ function grade(w,ok){
   const c=S.cards[w]||{b:0,n:0,wrong:0};
   if(ok){c.b=Math.min(c.b+1,IV.length-1)}else{c.b=0;c.wrong=(c.wrong||0)+1}
   c.n=(c.n||0)+1;c.due=addDays(IV[c.b]);c.last=today();c.t=Date.now();S.cards[w]=c;
-  S.revLog[today()]=(S.revLog[today()]||0)+1;save();
+  S.revLog[today()]=(S.revLog[today()]||0)+1;save();coin(ok?2:1);
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null,HELP=null,NGAY=null,HI=null,lesN=-1;const LTALE={};
+let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null,HELP=null,NGAY=null,HI=null,SHOP=null,lesN=-1;
+const coin=n=>{if(SHOP)SHOP.earn(n)};const LTALE={};
 const hint=o=>HELP&&HELP.set(o);
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
@@ -247,7 +253,7 @@ async function heal(e){
 }
 /* the browser's Back goes one screen up instead of leaving. Each screen has a depth: village, place, activity, exercise,
    a full-page story or trip; the history holds one entry per depth walked through. Only on the website. */
-const depth=()=>document.querySelector('#sea')?4:document.body.className.includes('lesson')?3:view==='home'?0:V.TOWN.includes(view)||view==='so'||view==='cai'?1:2;
+const depth=()=>document.querySelector('#sea')?4:document.body.className.includes('lesson')?3:view==='home'?0:V.TOWN.includes(view)||view==='so'||view==='cai'||view==='xay'?1:2;
 function up(){
   const s=document.querySelector('#sea');
   if(s){if(welcome)return false;const o=s.querySelector('#out')||s.querySelector('#skip');if(o){o.click();return true}for(let i=0;i<9&&s.isConnected;i++){const n=s.querySelector('#nx');if(n)n.click()}return true}
@@ -264,11 +270,11 @@ function backKey(){
 /* from anywhere to the village; what was left half done waits where it was */
 /* one line from the hero for the page just opened, sometimes with an answer; the first page of the day brings the village's greeting */
 function sayHi(v){
-  if(!HI||walking()||$('.coach'))return;const n=LES?LES.list.filter(x=>x.done).length:0,tin={vuaHoc:lesN>=0&&n>lesN};lesN=n;
+  if(!HI||walking()||$('.coach')||isNew())return;const n=LES?LES.list.filter(x=>x.done).length:0,tin={vuaHoc:lesN>=0&&n>lesN};lesN=n;
   const L=S.game.look&&S.game.look.id;if(L==='dong'){tin.mua='dong';tin.troi='tuyet'}else if(L==='he')tin.mua='ha';else if(L==='dao')tin.mua='xuan';
   const line=(k,t)=>`<div class="hiya ${k==='hai'?'me':''}">${V.face(k)}<p><b data-k="${k}">${hero.html(V.NAME[k])}</b> ${hero.html(esc(t))}</p></div>`,zh=x=>x.han?`<button class="hz" data-hz="${esc(x.han)}"><b class="han">${esc(x.han)}</b> ${esc(x.py)}<small>${esc(x.vi)}</small></button>`:'';
   let s='';const c=v==='home'&&HI.chao(tin);
-  if(c&&c.moi&&(c.k==='hai'||who.met(c.k))){s=line(c.k,c.say)+zh(c);HI.seen()}
+  if(c&&c.moi){s=(who.met(c.k)?'':who.card(c.k))+line(c.k,c.say)+zh(c);S.game.vg['q_'+c.k]=1;HI.seen()}
   else{const g=HI.greet({home:'lang',cai:'ruong'}[v]||v,tin);if(g)s=(g.me?line('hai',g.me):'')+(g.re&&who.met(g.k)?line(g.k,g.re):'')+zh(g)}
   if(!s)return;const d=document.createElement('div');d.className=$('.strip')?'hey slim':'hey';d.innerHTML=s+'<button class="heyx" aria-label="Đóng câu nói">×</button>';
   const f=$('.strip'),t=f||$('.ptitle');if(f)d.querySelectorAll('.hiya:not(.me),.hz').forEach(x=>x.remove());t?t.after(d):$('#app').prepend(d);
@@ -281,10 +287,11 @@ function toVillage(){
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vil]')){e.stopPropagation();toVillage()}},true);
 function go(v){try{turn(v)}catch(e){heal(e)}}
-function turn(v){seq++;const same=v===view&&!document.body.className;document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
+let drawn=false;
+function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua'}[v];
-  (({home,khoi,nghe,so,cai,ke,bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
+  (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(!welcome){if(!same)sayHi(v);who.greet($('#app'))}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
@@ -329,7 +336,7 @@ function scenes(){
   return{all:out,season:old.filter(d=>d.m&&d.m.includes(+today().slice(5,7)))};
 }
 function todayScene(){const {all,season}=scenes(),n=dayNo();return season.length&&n%5===0?season[(n/5)%season.length]:all[n%all.length]}
-const met=e=>S.game.vg[e.id]===ymd(),see=(e,done)=>{S.game.vg[e.id]=ymd();save();harbour.show([{title:e.t,panels:e.a,button:'Rồi sao nữa?'},{panels:e.z,button:'Thôi, mình đi tiếp'}],done)};
+const met=e=>S.game.vg[e.id]===ymd(),see=(e,done)=>{if(!met(e)&&e.id===todayScene().id)coin(5);S.game.vg[e.id]=ymd();save();harbour.show([{title:e.t,panels:e.a,button:'Rồi sao nữa?'},{panels:e.z,button:'Thôi, mình đi tiếp'}],done)};
 /* sitting around in one place: whatever was seen longest ago */
 const idle=k=>{const t=todayScene().id,l=scenes().all.filter(e=>e.k===k&&e.id!==t);return l.sort((a,b)=>(S.game.vg[a.id]||0)-(S.game.vg[b.id]||0))[0]};
 const hourName=()=>{const n=new Date().getHours();return n<4||n>=19?'Tối nay':n<11?'Sáng nay':n<14?'Trưa nay':'Chiều nay'};
@@ -343,7 +350,7 @@ function walk(){
   const end=()=>{const again=!!round;round=null;if(!again){S.game.vg.dao=Date.now();save()}go(!again&&HELP&&S.game.lv===undefined?'bac':'home')};
   const say=!n?'Tối nay trăng tròn, ông muốn mời cả làng sang ăn cơm. Con đi một vòng nhé. Nhà ai gần thì ghé trước.':left.length?`Mời được ${n} nhà rồi à? Còn ${left.length} nhà nữa. Cứ thong thả, cơm chưa chín đâu.`:'Đủ cả rồi. Về thôi con, khách đang tới.';
   $('#app').innerHTML=`<div class="now">${V.talk('ong',esc(say))}<div class="row">${left.length?'':'<button class="gobtn" id="eat">Về ăn cơm</button>'}<button class="b o" id="dx">${round?'Thôi dạo':'Bỏ qua buổi dạo'}</button></div></div>
-  ${V.map(Object.fromEntries(V.TOWN.filter(asked).map(k=>[k,'✓'])),'',harbour.kit.boat(S.game.boat))}<p class="note" id="rest">${left.length?'Chạm vào một biển tên để ghé nhà đó.':''}</p>`;
+  ${V.map(Object.fromEntries(V.TOWN.filter(asked).map(k=>[k,'✓'])),'',harbour.kit.boat(S.game.boat),SHOP.onMap())}<p class="note" id="rest">${left.length?'Chạm vào một biển tên để ghé nhà đó.':''}</p>`;
   $('#dx').onclick=end;if(!left.length)$('#eat').onclick=()=>harbour.show([{title:'Bữa cơm trăng tròn',panels:NGAY.dao[7].a.slice(0,2)},{panels:NGAY.dao[7].a.slice(2),button:round?'Về làng':'Trả lời chú Đèn'}],end);
   $('#vil').onclick=e=>{const b=e.target.closest('.spot');if(!b)return;const k=b.dataset.p,d=NGAY.dao[V.TOWN.indexOf(k)<0?0:['nha','sach','tra','vo','bai','ben','nui'].indexOf(k)];
     harbour.show(d.a.map((p,i)=>({title:i?'':V.PLACE[k].n,panels:[p],button:'Đi tiếp'})),()=>{if(round)round.add(k);else{S.game.vg['d_'+k]=1;save()}go('home')})};
@@ -355,8 +362,8 @@ function home(){
   const count={nha:due,bai:nl,ben:sea};if(LIFE)for(const [k,on] of Object.entries(LIFE.fresh()))if(on)count[{dua:'tra'}[k]||k]=count[{dua:'tra'}[k]||k]||'mới';
   const ev=NGAY&&todayScene(),was=ev&&met(ev),p=ev&&(was?ev.z[0]:ev.a[0]),go2=now?`<button class="nextup" id="goNow"><span>Việc tiếp theo hôm nay</span><b>${now.t}</b> ở ${V.PLACE[now.k].n}</button>`:'';
   $('#app').innerHTML=`${ev?`<div class="hap"><button class="pic" id="pic" aria-label="Xem chuyện hôm nay">${V.art(p)}</button><div><p class="note">${hourName()}, ở ${V.PLACE[ev.k].n}</p><h2>${hero.html(esc(ev.t))}</h2><p>${p[2]?`<b>${hero.html(V.NAME[p[2]])}:</b> `:''}${hero.html(esc(p[3]))}</p><div class="row">${was?'<button class="b o" id="goDay">Đi dạo thêm</button>':'<button class="gobtn" id="goDay">Ghé xem</button>'}</div></div></div>`:''}
-  <div class="two">${V.map(count,ev&&!was?ev.k:'',harbour.kit.boat(S.game.boat))}
-  <div><h2 class="dayh">Việc trong ngày</h2><ol class="day">${day.map((d,i)=>`<li class="${d.ok?'ok':i===i0?'on':''}"><i aria-hidden="true">${d.ok?'✓':''}</i><div><b>${d.t}</b><span>${esc(V.PLACE[d.k].n)}, ${esc(d.s)}</span></div><button class="b ${was&&i===i0?'r':'o'}" data-i="${i}" ${d.ok&&(d.v==='cat'||d.v==='cuon')?'disabled':''} aria-label="${d.t}">${d.ok&&d.v!=='cat'&&d.v!=='cuon'?'Thêm':'Vào'}</button></li>`).join('')}</ol>
+  <div class="two">${V.map(count,ev&&!was?ev.k:'',harbour.kit.boat(S.game.boat),SHOP.onMap())}
+  <div>${SHOP.purse()}<h2 class="dayh">Việc trong ngày</h2><ol class="day">${day.map((d,i)=>`<li class="${d.ok?'ok':i===i0?'on':''}"><i aria-hidden="true">${d.ok?'✓':''}</i><div><b>${d.t}</b><span>${esc(V.PLACE[d.k].n)}, ${esc(d.s)}</span></div><button class="b ${was&&i===i0?'r':'o'}" data-i="${i}" ${d.ok&&(d.v==='cat'||d.v==='cuon')?'disabled':''} aria-label="${d.t}">${d.ok&&d.v!=='cat'&&d.v!=='cuon'?'Thêm':'Vào'}</button></li>`).join('')}</ol>
   <p class="note">Rảnh thì làm, nửa tiếng là xong cả. Không rảnh thì ghé chơi một chỗ rồi về cũng được.</p>${go2}
   <p class="note" id="rest">${syncLine()}</p></div></div>`;
   if(now)$('#goNow').onclick=()=>start(now);
@@ -371,7 +378,10 @@ function pastime(){
   const f=LIFE?LIFE.fresh():{},l=[f.dua&&'dua',f.sach&&'doc',f.vo&&'net',M&&STORY&&'khoi',...(PLAY?PLAY.keys:[])].filter(Boolean);
   return l.length?l[new Date().getDate()%l.length]:'khoi';
 }
-const played=k=>{const o=S.game.life['c_'+k]||[0,''];S.game.life['c_'+k]=[o[0]+1,today()];save()};
+const played=k=>{
+  /* the first three rounds of a day of each game bring coins */
+  const x=S.game.xd&&S.game.xd.d===ymd()?S.game.xd:S.game.xd={d:ymd(),n:{}};x.n[k]=(x.n[k]||0)+1;if(x.n[k]<4&&k!=='cat'&&k!=='cuon')coin(k==='khoi'?15:8);
+  const o=S.game.life['c_'+k]||[0,''];S.game.life['c_'+k]=[o[0]+1,today()];save()};
 
 /* a place: always the same page. The lesson with its five parts, then what there is to do here */
 const SKILL=[['ngu','Ngữ pháp','文'],['nghe','Nghe','听'],['noi','Nói','说'],['doc','Đọc','读'],['viet','Viết','写']];
@@ -410,7 +420,7 @@ function learn(list){
     const w=list[wi],x=info(w),chars=[...w].filter(hasStroke);let ci=0;
     const stepNames=['Xem nét','Đồ lần 1','Đồ lần 2','Tự nhớ'];
     const doChar=()=>{
-      if(ci>=chars.length){if(!S.cards[w])S.cards[w]={b:0,n:0,wrong:0,due:addDays(1),added:today(),t:Date.now()};S.newLog[today()]=(S.newLog[today()]||0)+1;save();met.push(w);wi++;next();return}
+      if(ci>=chars.length){if(!S.cards[w])S.cards[w]={b:0,n:0,wrong:0,due:addDays(1),added:today(),t:Date.now()};S.newLog[today()]=(S.newLog[today()]||0)+1;save();met.push(w);coin(3);wi++;next();return}
       const c=chars[ci];let step=0,writer;
       frame('bai',wi+ci/chars.length,list.length,`<div class="desk"><div class="word"><p class="big han">${[...w].map(z=>z===c?`<span class="hot">${esc(z)}</span>`:esc(z)).join('')}</p><div><div class="py">${esc(x.p)}</div><div class="mean">${esc(x.m)}</div></div><button class="b o" id="sp">Nghe</button></div>
       <div class="board"><div class="steps" id="st"></div><div class="boxes"><div class="tz sand cur" id="tz"></div></div>
@@ -666,7 +676,7 @@ function confLesson(q){
 function matGrade(c,ok){
   const x=S.mat.c[c]||{b:0,n:0,wrong:0};
   if(ok)x.b=x.n?Math.min(x.b+1,IV.length-1):0;else{x.b=0;x.wrong++}
-  x.n++;x.due=addDays(IV[x.b]);x.last=today();x.t=Date.now();S.mat.c[c]=x;save();
+  x.n++;x.due=addDays(IV[x.b]);x.last=today();x.t=Date.now();S.mat.c[c]=x;save();coin(1);
 }
 /* choices for a sentence gap: look-alikes first, never two that both fit */
 function rivals(c,pool){
@@ -724,9 +734,10 @@ Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.j
   snd.use({get:()=>S.game&&S.game.mute,set:m=>{S.game.mute=m;save()}});
   V=makeVillage(harbour.kit,esc);
   window.who=makeWho({S,save,tale:harbour.kit.tale,esc,places:V.PLACE});
-  LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$}):null;
+  SHOP=makeShop({S,save,tidy,dev:DEV,kit:harbour.kit,V,esc,tell,cheer,price:PRICE,go,$});
+  LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,coin,$}):null;
   PLAY=M&&window.makePlay?makePlay({S,M,today,frame,soon,tell,cheer,esc,V,go,speak,matDue,matGrade,rivals,mix,gloss,played,easy:easyChars(),$}):null;
-  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept}):null;
+  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin}):null;
   window.LES=LES;HI=nj&&window.makeGreet?makeGreet({data:nj,day:cj,S,save,today}):null;
   if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,walk:NGAY?()=>{round=new Set();go('home')}:null,walking,$});window.help={set:HELP.set};
     HELP.known();if(LES){const open=LES.open;LES.open=(...a)=>{HELP.inLesson();open(...a)}}}

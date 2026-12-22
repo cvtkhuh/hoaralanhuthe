@@ -33,7 +33,7 @@
       for (const [k, v] of Object.entries(obj(f.life))) if (Array.isArray(v) && Number.isInteger(v[0]) && typeof v[1] === 'string' && (!life[k] || v[0] > life[k][0] || v[0] === life[k][0] && v[1] > life[k][1])) life[k] = v;
       for (const i of f.own || []) if (Number.isInteger(i) && !g.own.includes(i)) g.own.push(i);
       g.own.sort((a, b) => a - b);
-      if ((f.boatT || 0) >= (g.boatT || 0) && g.own.includes(f.boat)) { g.boat = f.boat; if (f.boatT) g.boatT = f.boatT; }
+      if ((f.boatT || 0) >= (g.boatT || 0) && Number.isInteger(f.boat)) { g.boat = f.boat; if (f.boatT) g.boatT = f.boatT; }
     }
   }
 

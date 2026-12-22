@@ -29,6 +29,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     so: {n: 'Sổ chữ', job: 'chữ hay sai, tra chữ', who: 'tu', art: ['net', 'tu hai', 'tu']},
     ruong: {n: 'Rương đồ', job: 'cài đặt', who: 'hai', art: ['shed', 'hai muc', 'hai']},
     bac: {n: 'Trình độ', job: 'bắt đầu từ đâu', who: 'den', art: ['port', 'den hai', 'den'], in: 'cai'},
+    xay: {n: 'Xây làng', job: 'đổi xu lấy đồ cho làng', who: 'den'},
     lang: {n: 'Làng', job: 'bản đồ', who: 'ong'}
   };
   PLACE.cai = PLACE.ruong;
@@ -54,6 +55,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
   const ICON = {
     home: icon(`<path d="M6 28V15H26V28Z" fill="var(--panel)" ${S}/><path d="M2 16L9 5H23L30 16Z" fill="var(--roof)" ${S}/><path d="M13 28V20H19V28Z" fill="var(--woodd)" ${S}/>`),
     get nha() { return this.home; },
+    xay: icon(`<path d="M5 13L16 4L27 13V28H5Z" fill="var(--panel)" ${S}/><path d="M2 14L16 3L30 14" fill="none" ${S}/><circle cx="16" cy="20" r="6" fill="var(--gold)" ${S}/><path d="M13 21Q14.500 18 16 20T19 20" fill="none" ${S}/>`),
     bai: icon(`<circle cx="22" cy="10" r="6" fill="var(--gold)" ${S}/><path d="M2 20Q9 15 16 20T30 20V25H2Z" fill="var(--sea0)" ${S}/><path d="M2 25Q16 20 30 25V29H2Z" fill="var(--sand)" ${S}/>`),
     ben: icon(`<path d="M16 20V3Q27 10 23 19Z" fill="var(--roof)" ${S}/><path d="M13 7Q6 13 8 19H13Z" fill="var(--panel)" ${S}/><path d="M3 20H29Q26 29 20 29H11Q5 28 3 20Z" fill="var(--wood)" ${S}/>`),
     nghe: icon(`<path d="M9 29L11.500 12H20.500L23 29Z" fill="var(--panel)" ${S}/><path d="M10.300 21L11 16H21L21.700 21Z" fill="var(--roof)" ${S}/><path d="M11 12V7H21V12Z" fill="var(--gold)" ${S}/><path d="M9.500 7Q16-1 22.500 7Z" fill="var(--roof)" ${S}/><path d="M25 7L30 5M25 11L30 13M7 7L2 5M7 11L2 13" fill="none" ${S}/>`),
@@ -97,13 +99,13 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     <path d="M140 432L147 425L154 432L152 441H142Z" fill="#f8b9a6" ${O}/><path d="M112 414Q118 406 124 414" ${L}/></svg>`;
   /* spots: the whole place is the button, the sign says what it is about */
   const SPOT = {nui: [8, 34, 384, 118], nha: [10, 146, 160, 108], sach: [230, 146, 160, 108], tra: [10, 236, 160, 110], vo: [230, 236, 160, 110], bai: [6, 372, 160, 108], ben: [226, 366, 168, 112]};
-  const map = (count, next, boatSvg) => `<div class="vil" id="vil">
+  const map = (count, next, boatSvg, extra = '') => `<div class="vil" id="vil">
     <div class="vsky">${[[.8, 414, 90, .2], [.6, 440, 120, .7]].map(([s, up, sec, a]) => `<div class="cl" style="width:calc(${200 * s / 2}*var(--u));bottom:calc(${up}*var(--u));animation-duration:${sec}s;animation-delay:-${sec * a}s"><svg viewBox="-16 -8 200 80">${cloud(0, 0, 1)}</svg></div>`).join('')}</div>
     ${land}${at(352, 306, 38, tower)}${at(84, 128, 26, '<i class="puff"></i><i class="puff b"></i><i class="puff c"></i>', 'smoke')}
     <div class="on" style="left:43%;top:8%;width:11%"><div class="bobs"><svg viewBox="-24 -30 48 62"><path d="M-22-6Q-20-28 0-28Q20-28 22-6Q14-12 7-6Q0-12-7-6Q-14-12-22-6Z" fill="var(--roof)" ${O}/><path d="M-22-6L-3 16M-7-6L-1 16M7-6L1 16M22-6L3 16" ${L}/><circle cy="19" r="4.500" fill="#f7c9a6" ${O}/><path d="M-5 30Q-6 23 0 23Q6 23 5 30Z" fill="#f4edd3" ${O}/></svg></div></div>
     ${at(20, 170, 36, tale.bust('ong'))}${at(130, 262, 36, tale.bust('vu'))}${at(354, 170, 36, tale.bust('van'))}${at(228, 262, 36, tale.bust('hanh'))}${at(60, 92, 34, tale.bust('tu'))}${at(98, 374, 36, tale.bust('na'))}${at(258, 340, 34, tale.bust('den'))}
     ${at(262, 384, 92, `<div class="bobs">${boatSvg}</div>`)}
-    <div class="flakes" aria-hidden="true"></div>
+    ${extra}<div class="flakes" aria-hidden="true"></div>
     ${TOWN.map(k => { const [x, y, w, h] = SPOT[k]; return `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt${typeof count[k] === 'number' ? '' : count[k] === '✓' ? ' ok' : ' new'}">${count[k]}</i>` : ''}</button>`; }).join('')}
     <div class="on cat fig" data-k="muc" style="left:39%;top:86%;width:8%">${tale.bust('muc')}</div></div>`;
   /* every page is headed by its name on the map; an activity also shows the way back to its place */

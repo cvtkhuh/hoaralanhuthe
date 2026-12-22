@@ -44,6 +44,8 @@ window.snd = (() => {
     reel: (c, o, t) => { for (let i = 0; i < 8; i++) hiss(c, o, t + i * .035, {f: 2600 + i * 120, q: 5, dur: .025, v: .22, attack: .002}); },
     splash: (c, o, t) => { hiss(c, o, t, {type: 'lowpass', f: 3400, to: 500, dur: .42, v: .27, attack: .01}); for (let i = 0; i < 4; i++) tone(c, o, t + .1 + i * .06, {f: 600 + Math.random() * 500, to: 1500, dur: .07, v: .06}); },
     land: (c, o, t) => { tone(c, o, t, {f: 190, to: 90, dur: .16, v: .4}); hiss(c, o, t, {f: 700, dur: .05, v: .16, attack: .002}); },
+    coin: (c, o, t) => { bar(c, o, t, 1319, .16); bar(c, o, t + .07, 1760, .18); },
+    build: (c, o, t) => { for (let i = 0; i < 3; i++) tone(c, o, t + i * .16, {f: 220, to: 120, dur: .1, v: .35}); [659, 784, 988, 1319].forEach((f, i) => bar(c, o, t + .5 + i * .09, f, .2)); },
     good: (c, o, t) => { bar(c, o, t, 659); bar(c, o, t + .1, 784); bar(c, o, t + .2, 1047, .2); },
     soft: (c, o, t) => { bar(c, o, t, 440, .15); bar(c, o, t + .16, 392, .13); },                                                              // not this time: two low notes, no buzzer
     swim: (c, o, t) => { hiss(c, o, t, {type: 'lowpass', f: 500, to: 1400, dur: .3, v: .28, attack: .1}); for (let i = 0; i < 3; i++) tone(c, o, t + .1 + i * .08, {f: 500 + i * 130, to: 1000 + i * 200, dur: .06, v: .08}); },
