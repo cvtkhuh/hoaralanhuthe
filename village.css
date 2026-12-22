@@ -215,3 +215,8 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .vil .built{z-index:0}.look1 .spot{pointer-events:none}.turn{animation:turn 20s linear infinite}@keyframes turn{to{transform:rotate(360deg)}}.sway{animation:swing 3s ease-in-out infinite}@keyframes swing{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}.swim{animation:swimx 6s ease-in-out infinite}@keyframes swimx{50%{transform:translateX(12px)}}
 .fresh{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}@keyframes pop{0%{transform:scale(0) translateY(20px)}}
 @media(prefers-reduced-motion:reduce){.turn,.sway,.swim,.fresh{animation:none}.plus{animation:none}}
+
+/* the way through the lessons, folded under the day's list */
+.road>summary{align-items:flex-start;color:var(--ink);padding:8px 0}.road .dots{display:flex;gap:5px;margin-top:7px}.road .dots i{width:16px;height:10px;border:2px solid var(--pen);border-radius:5px;background:var(--bg)}.road .dots .ok{background:var(--trim)}.road .dots .on{background:var(--gold)}
+.skl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;margin:12px 0}.skl i{height:12px;border:2px solid var(--pen);border-radius:6px;background:var(--bg);overflow:hidden}.skl i b{display:block;height:100%;background:var(--trim)}.skl small{color:var(--mute);font-size:13px}
+.big [data-tra],.crest [data-tra]{text-decoration:none}

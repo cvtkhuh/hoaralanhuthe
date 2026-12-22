@@ -78,7 +78,7 @@ window.makeSea = api => {
   const mount = () => { const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; return d; };
   const unmount = d => { d.remove(); window.snd.scene('port'); document.body.style.overflow = ''; };
   const reread = pages => { const d = mount(); tale.show(d, pages, () => unmount(d), true); };
-  harbour.show = (pages, done) => { const d = mount(); tale.show(d, pages, () => { unmount(d); done(); }, pages.length > 2); };
+  harbour.show = (pages, done, whole) => { const d = mount(); tale.show(d, pages, () => { unmount(d); done(); }, !whole && pages.length > 2); };
   harbour.intro = T && (() => reread(introPages('Về Rương đồ')));
   const introPages = last => { const p = []; for (let i = 0; i < T.intro.length; i += 2) p.push({title: i ? '' : 'Làng Cát Vàng', panels: T.intro.slice(i, i + 2)}); p[p.length - 1].button = last; return p; };
   /* the first visit: the story opens by itself and asks what to call the heroine.
@@ -91,9 +91,9 @@ window.makeSea = api => {
       leave: el => window.hero.use(el.querySelector('#nmi').value)};
     /* the choice is only tried on here; it is kept together with the name when the story closes */
     const mine = {me: window.hero.me, love: window.hero.love}, choice = (el, then) => { el.querySelector('.who2').onclick = e => { const b = e.target.closest('[data-as]'); if (!b) return; mine[b.parentNode.dataset.kind] = b.dataset.as; window.hero.as(mine); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); ring('page'); if (then) then(); }; };
-    const pages = [ask, {foot: '', panels: [['shop', '', '', 'Trong làng có một tiệm sách nhỏ. Rồi sẽ có người ở đó làm tim bạn đập nhanh hơn một chút.']], extra: `<div class="leaf who2">${tale.choose('love', 'Người ấy là')}</div>`, after: el => choice(el)}]; for (let i = 1; i < I.length; i += 2) pages.push({foot: '', panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
+    const pages = [ask]; for (let i = 1; i < I.length; i += 2) pages.push({foot: '', panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
     const close = () => { if (shut) return; shut = true; unmount(d); window.hero.load(g); };
-    tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } if (mine.me === 'm' || mine.love === 'f') { g.me = mine.me; g.love = mine.love; g.meT = Date.now(); } g.vg.intro = ymd(); save(); close(); done(); }, true);
+    tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } if (mine.me === 'm') { g.me = 'm'; g.meT = Date.now(); } g.vg.yeu = 1; g.vg.intro = ymd(); save(); close(); done(); }, true);
     return close;
   };
   /* an ordinary day: something of this season first, else whichever was longest ago */
@@ -277,7 +277,7 @@ window.makeSea = api => {
       s.querySelector('#nx').onclick = next;
       return s;
     };
-    function after(task, ok, note) {              // shared ending of every catch
+    function after(task, ok, note) { play.querySelectorAll('[data-hoi]').forEach(x => x.removeAttribute('data-hoi'));              // shared ending of every catch
       const {c} = task, retry = seen.has(c + task.t);
       if (task.t !== 'guess') {
         if (!retry && (task.grade || (task.first && !S.mat.c[c]))) matGrade(c, ok);
@@ -306,20 +306,20 @@ window.makeSea = api => {
       guess(k) {
         const {c, g: rg} = k, x = M.ch[c], ph = x.ph && x.t !== 'x' ? x.ph.split(' ') : null;
         const opt = mix([c, ...mix(rad.k.filter(z => z !== c && M.ch[z].m !== x.m && !clash(AMB, c, z))).slice(0, 2)]);
-        play.innerHTML = `<div class="order"><p><b>Cá lạ!</b> Mồi ${esc(rg)} là “${esc(rad.m)}”.${ph ? ` Thân cá <span class="han">${esc(ph[0])}</span> đọc “${esc(ph[1])}”.` : ''}</p><p>Đoán xem chữ này nói về gì?</p></div><div class="pool solo">${fish(c, rg, 'all', c.codePointAt(0), 'disabled')}</div><div class="crates">${opt.map(z => `<button data-c="${esc(z)}">${esc(M.ch[z].m)}</button>`).join('')}</div>`;
+        play.innerHTML = `<div class="order" data-hoi><p><b>Cá lạ!</b> Mồi ${esc(rg)} là “${esc(rad.m)}”.${ph ? ` Thân cá <span class="han">${esc(ph[0])}</span> đọc “${esc(ph[1])}”.` : ''}</p><p>Đoán xem chữ này nói về gì?</p></div><div class="pool solo">${fish(c, rg, 'all', c.codePointAt(0), 'disabled')}</div><div class="crates">${opt.map(z => `<button data-c="${esc(z)}">${esc(M.ch[z].m)}</button>`).join('')}</div>`;
         idle(); setKeys('.crates button');
         at('.crates').onclick = e => { const b = e.target.closest('button'); if (!b) return; at('.crates').remove(); if (b.dataset.c === c && !calm()) { at('.fish').animate([{translate: '0 0'}, {translate: '0 -34px', rotate: '-8deg'}, {translate: '0 0'}], {duration: 480, easing: 'ease-out'}); window.fx.splash(...mid(at('.fish'), .3)); } after(k, b.dataset.c === c, b.dataset.c === c ? 'Đoán đúng.' : 'Chưa đúng, xem vì sao:'); };
       },
       cast(k) {                                   // bait is on the hook: which body completes the order?
         const {c, g: rg} = k, r = M.rad.find(r => r.g === rg && r.k.includes(c));
         const o = mix([c, ...mix(r.k.filter(z => z !== c && M.ch[z].m !== M.ch[c].m && !clash(AMB, c, z))).slice(0, 3)]);
-        play.innerHTML = `<div class="order">${want(c)}</div><div class="pool">${o.map((z, i) => fish(z, rg, 'rest', i)).join('')}</div>`;
+        play.innerHTML = `<div class="order" data-hoi>${want(c)}</div><div class="pool">${o.map((z, i) => fish(z, rg, 'rest', i)).join('')}</div>`;
         hang(c, rg); setKeys('.fish');
         pick(k, z => z === c ? `Câu được ${c}.` : `Con đó ghép với mồi thành ${z} (${M.ch[z].m}). Sổ đang thiếu ${c}.`);
       },
       net(k) {                                    // whole characters: which one fits the sentence?
         const {c} = k, x = M.ch[c], o = rivals(c, k.pool);
-        play.innerHTML = `<div class="order"><p><small>Trong sổ có câu bị nhoè:</small></p><p class="sen han">${blank(x)(c)}</p><p><small>${esc(x.xv)}</small></p></div><div class="pool">${o.map((z, i) => fish(z, '', 'all', i)).join('')}</div>`;
+        play.innerHTML = `<div class="order" data-hoi><p><small>Trong sổ có câu bị nhoè:</small></p><p class="sen han">${blank(x)(c)}</p><p><small>${esc(x.xv)}</small></p></div><div class="pool">${o.map((z, i) => fish(z, '', 'all', i)).join('')}</div>`;
         idle(); setKeys('.fish');
         pick(k, z => z === c ? `Vớt đúng ${c}.` : `Bạn vớt ${z} (${M.ch[z].m}). Câu này cần ${c}.`);
       },
@@ -328,7 +328,7 @@ window.makeSea = api => {
         const all = [...new Set(M.rad.map(r => r.g))].filter(z => z !== rg && !clash(SAME, z, rg)), f = M.fam.find(f => f.k.includes(c));
         const near = f ? f.k.map(z => M.ch[z].s).filter(z => all.includes(z)) : [];
         const o = mix([rg, ...[...new Set([...mix(near).slice(0, 2), ...mix(all)])].slice(0, 3)]);
-        play.innerHTML = `<div class="order">${want(c)}</div><div class="pool solo">${fish(c, rg, 'rest', c.codePointAt(0), 'disabled')}</div><div class="bait"><p>Chọn mồi cho con cá này</p><div>${o.map(z => `<button data-g="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>`;
+        play.innerHTML = `<div class="order" data-hoi>${want(c)}</div><div class="pool solo">${fish(c, rg, 'rest', c.codePointAt(0), 'disabled')}</div><div class="bait"><p>Chọn mồi cho con cá này</p><div>${o.map(z => `<button data-g="${esc(z)}">${esc(z)}</button>`).join('')}</div></div>`;
         idle(); setKeys('.bait button');
         at('.bait').onclick = async e => {
           const b = e.target.closest('button'); if (!b) return; at('.bait').onclick = null; keys = [];
@@ -359,7 +359,7 @@ window.makeSea = api => {
         if (!open) return;
         const c = order.pop(); if (!c) { done = total; bar(); finish(); return; }
         const x = M.ch[c]; if (window.help) window.help.set({c: [c], w: x.w, q: big.n});
-        play.innerHTML = `<div class="order"><p><small>Đàn cá hay trêu, con nào cũng na ná nhau</small></p><p class="sen han">${blank(x)(c)}</p><p><small>${esc(x.xv)}</small></p></div><div class="pool">${mix(big.k).map((z, i) => fish(z, '', 'all', i)).join('')}</div>`;
+        play.innerHTML = `<div class="order" data-hoi><p><small>Đàn cá hay trêu, con nào cũng na ná nhau</small></p><p class="sen han">${blank(x)(c)}</p><p><small>${esc(x.xv)}</small></p></div><div class="pool">${mix(big.k).map((z, i) => fish(z, '', 'all', i)).join('')}</div>`;
         idle(); setKeys('.fish');
         pick({c}, z => z === c ? '' : `Đó là ${z} (${M.ch[z].m}). Câu này cần ${c}.`, (k, ok, n) => {
           ok ? good() : bad(); if (!g.mute) speak(c);

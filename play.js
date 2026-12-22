@@ -88,12 +88,12 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
     const one = () => {
       h.n = n; if (n >= list.length) { end('song', got); return; }
       const c = list[n], x = M.ch[c], sound = n % 2 === 0 && !fresh(c), val = z => sound ? M.ch[z].p : M.ch[z].m, foe = mix([...rivals(c), ...known()]).find(z => z !== c && val(z) !== val(c)), o = mix([c, foe]);
-      frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest"><span class="han">${esc(c)}</span>${sound ? '' : py(c)}</div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa {chị|anh}!' : '{Chị|Anh} nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
+      frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest" data-hoi><span class="han">${esc(c)}</span>${sound ? '' : py(c)}</div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa {chị|anh}!' : '{Chị|Anh} nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
       hint(c, sound ? 'Nhìn phần gợi âm của chữ: nó thường đọc gần giống cả chữ.' : 'Nhìn bộ thủ: nó cho biết chữ nói về chuyện gì.');
       const lean = i => {
         const b = $('#ln').children[i], z = b.dataset.c, r = $('#rd'); if (b.disabled) return; b.disabled = true; r.style.transform = `translateX(${i ? 62 : -62}%) rotate(${i ? 14 : -14}deg)`;
         if (z !== c) { b.className = 'n'; snd.play('plop'); soon(() => r.style.transform = '', 500); tell(`Bên đó là ${read(z)}. Nghiêng lại nào.`, 'bad'); return; }
-        b.className = 'y'; for (const q of $('#ln').children) q.disabled = true; document.onkeydown = null; got.push(c); snd.play('wave'); speak(x.w || c); tell(read(c), 'good'); $('#sg').classList.add('ride'); n++;
+        b.className = 'y'; for (const q of $('#ln').children) q.disabled = true; $('.crest').removeAttribute('data-hoi'); document.onkeydown = null; got.push(c); snd.play('wave'); speak(x.w || c); tell(read(c), 'good'); $('#sg').classList.add('ride'); n++;
         next(one, n < list.length ? 'Đón sóng sau' : 'Vào bờ');
       };
       $('#ln').onclick = e => { const b = e.target.closest('button'); if (b) lean([...$('#ln').children].indexOf(b)); };

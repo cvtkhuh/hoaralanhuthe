@@ -25,7 +25,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
 
   function page(k) {
     const n = at(k), now = isNew(k), past = PARTS[k].slice(0, n);
-    $('#app').innerHTML = `<div class="two">${V.scene(PAGE[k], HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: 'Đọc cùng Văn', vo: 'Lên sàn', dua: 'Ngồi xuống'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
+    $('#app').innerHTML = `<div class="two">${V.scene(PAGE[k], HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: window.hero.text('Đọc cùng Văn'), vo: 'Lên sàn', dua: 'Ngồi xuống'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
       ${past.length ? `<div class="sec" style="margin-top:18px"><h2>Đã qua</h2><p class="note">Chạm để xem lại và luyện thêm.</p><div class="past" id="ps">${past.map((e, i) => `<button class="b o" data-i="${i}">${esc(e.t)}</button>`).join('')}</div></div>` : ''}</div></div>`;
     if (now) $('#in').onclick = () => play(k, n);
     if (past.length) $('#ps').onclick = e => { const b = e.target.closest('button'); if (b) play(k, +b.dataset.i); };

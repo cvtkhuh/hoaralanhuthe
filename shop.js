@@ -23,9 +23,9 @@ window.makeShop = ({S, save, tidy, dev, kit, V, esc, tell, cheer, price, go, $})
   };
   const GOODS = [
     {n: 'Khu vui chơi', d: 'Cả làng, nhất là Na, chờ mấy thứ này.', l: [
-      [10, 'Xích đu bãi biển', 'Đẩy nhẹ thôi, Phong hay ngã.', 62, 336, 40], [11, 'Cầu trượt sóng', 'Trượt xuống là tới nước.', 148, 392, 40], [12, 'Nhà hơi hình mèo', 'Huy Hùng cho rằng đây là tượng của nó.', 6, 344, 46], [13, 'Đu quay trên đồi', 'Lên cao nhất là thấy hải đăng.', 338, 78, 60]]},
+      [10, 'Xích đu bãi biển', 'Đẩy nhẹ thôi, Phong hay ngã.', 138, 344, 40], [11, 'Cầu trượt sóng', 'Trượt xuống là tới nước.', 148, 392, 40], [12, 'Nhà hơi hình mèo', 'Huy Hùng cho rằng đây là tượng của nó.', 6, 344, 46], [13, 'Đu quay trên đồi', 'Lên cao nhất là thấy hải đăng.', 338, 78, 60]]},
     {n: 'Nhà và vườn', d: 'Sửa sang cho nhà ông và con đường làng.', l: [
-      [20, 'Giàn hoa giấy', 'Ông ngồi dưới này đọc báo.', 134, 192, 38], [21, 'Đèn lồng dọc đường', 'Tối về không vấp nữa.', 182, 206, 40], [24, 'Ao cá chép', 'Có biển “Mèo xin đi vòng”.', 184, 330, 44], [22, 'Luống hướng dương', 'Sáng nào cũng quay về phía biển.', 2, 140, 40], [23, 'Nhà trên cây', 'Phong xin một chìa khoá.', 4, 82, 48], [25, 'Chòi ngắm sao', 'Có sẵn ống nhòm và chỗ cho hai người.', 240, 116, 42], [26, 'Cối xay gió', 'Quay cả khi trời lặng. Không ai biết vì sao.', 118, 60, 54]]}
+      [20, 'Giàn hoa giấy', 'Ông ngồi dưới này đọc báo.', 134, 192, 38], [21, 'Đèn lồng dọc đường', 'Tối về không vấp nữa.', 182, 206, 40], [24, 'Ao cá chép', 'Có biển “Mèo xin đi vòng”.', 184, 330, 44], [22, 'Luống hướng dương', 'Sáng nào cũng quay về phía biển.', 2, 140, 40], [23, 'Nhà trên cây', 'Phong xin một chìa khoá.', 4, 82, 48], [25, 'Chòi ngắm sao', 'Có sẵn ống nhòm và chỗ cho hai người.', 274, 116, 42], [26, 'Cối xay gió', 'Quay cả khi trời lặng. Không ai biết vì sao.', 118, 60, 54]]}
   ];
   const BOATS = [[5, 'Xuồng mèo', 'Có tai, có ria, và rất tự hào.'], [6, 'Thuyền hoa', 'Đi tới đâu cánh hoa rơi tới đó.'], [7, 'Tàu mây', 'Chạy êm tới mức cá không hay biết.']];
   const has = i => S.game.own.includes(i), g = () => S.game, svg = i => `<svg viewBox="0 0 100 100" aria-hidden="true">${ART[i]}</svg>`;

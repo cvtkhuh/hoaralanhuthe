@@ -136,10 +136,11 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
       const q = TEST[i]; if (!q) { told(Math.min(best, 5), true); return; }
       if (q.l !== at) { at = q.l; miss = right = 0; }
       const opts = mix(q.a.map((t, j) => [t, !j]));
-      frame('bac', i, TEST.length, `<div class="desk one"><p class="note" style="margin:0">Câu ${i + 1}, mức HSK ${q.l}</p><div class="card"><p class="sen han" style="margin:0">${esc(q.z).replace(/ /g, '').replace(/__/g, '<u>&nbsp;</u>')}</p><button class="b o" id="py">Hiện pinyin</button><p style="margin:12px 0 0"><b>${esc(q.q)}</b></p></div><div class="opts" id="op">${opts.map(([t]) => `<button>${esc(t)}</button>`).join('')}</div>${V.talk('den', 'Không biết thì bấm “Chưa biết”, đừng đoán mò.')}<div class="row" id="go"><button class="b o" id="dk">Chưa biết</button><button class="b o" id="en">Dừng ở đây</button></div></div>`, 'bac');
+      frame('bac', i, TEST.length, `<div class="desk one"><p class="note" style="margin:0">Câu ${i + 1}, mức HSK ${q.l}</p><div class="card" data-hoi><p class="sen han" style="margin:0">${esc(q.z).replace(/ /g, '').replace(/__/g, '<u>&nbsp;</u>')}</p><button class="b o" id="py">Hiện pinyin</button><p style="margin:12px 0 0"><b>${esc(q.q)}</b></p></div><div class="opts" id="op">${opts.map(([t]) => `<button>${esc(t)}</button>`).join('')}</div>${V.talk('den', 'Không biết thì bấm “Chưa biết”, đừng đoán mò.')}<div class="row" id="go"><button class="b o" id="dk">Chưa biết</button><button class="b o" id="en">Dừng ở đây</button></div></div>`, 'bac');
       ctx = {t: 'Câu này', h: `Đây là câu thử mức HSK ${q.l}. Chọn theo hiểu biết của mình, máy chỉ dùng để gợi ý trình độ.<details><summary>Xem đáp án và vì sao</summary><p><b>${esc(q.a[0])}</b>. ${esc(q.w)}</p></details>`};
       $('#py').onclick = () => { $('#py').outerHTML = `<p class="py" style="margin:6px 0 0">${esc(q.p).replace(/__/g, '…')}</p>`; };
       const answer = (ok, b) => {
+        $('[data-hoi]').removeAttribute('data-hoi');
         $('#op').onclick = null; [...$('#op').children].forEach((x, j) => { x.disabled = true; if (opts[j][1]) x.className = 'y'; else if (x === b) x.className = 'n'; });
         const m = $('#msg'); if (m) { m.className = 'msg ' + (ok ? 'good' : 'bad'); m.textContent = q.w; } window.snd.play(ok ? 'good' : 'soft');
         if (ok) right++; else miss++; if (right === 2) best = q.l; i++;

@@ -11,7 +11,7 @@ window.makeWho = ({S, save, tale, esc, places}) => {
     na: {r: 'cô bé hàng xóm, quấn bạn như em ruột', at: 'bai', d: 'Thích vẽ trên cát, hỏi cả ngày không hết câu hỏi, và ngủ gật rất nhanh.', hi: 'Em là Na nè! {Chị|Anh} đi đâu cho em đi với!'},
     vu: {r: 'chủ quán trà đầu làng, bạn mới của bạn', at: 'tra', d: 'Từ Quảng Tây sang, nói tiếng Việt còn hơi ngập ngừng. Dạy bạn tiếng Trung đổi lấy tiếng Việt.', hi: 'Chào bạn, tôi là Lâm Vũ. Tôi nói chậm, bạn đừng cười nhé.'},
     phong: {r: 'bạn thân của bạn từ hồi còn chạy chân đất', at: 'tra', d: 'Hay nằm dưới gốc dừa cạnh quán trà. Ý tưởng nào cũng hay, tới lúc làm thì buồn ngủ.', hi: 'Tao nè. Khỏi giới thiệu, ai trong làng chẳng biết tao.'},
-    bach: {r: 'chủ tiệm sách Gió Lùa, ba của Văn', at: 'sach', d: 'Nhớ từng cuốn nằm ở kệ nào, chỉ hay quên giá.', hi: 'Vào đi cháu. Đọc xong rồi mua cũng được, không mua cũng được.'},
+    bach: {r: 'chủ tiệm sách Gió Lùa, bạn đánh cờ của ông', at: 'sach', d: 'Nhớ từng cuốn nằm ở kệ nào, chỉ hay quên giá.', hi: 'Vào đi cháu. Đọc xong rồi mua cũng được, không mua cũng được.'},
     van: {r: '[con trai|con gái] bác Bách, và là người bạn thầm thích', at: 'sach', d: 'Dịch sách ở bàn sau kệ, ít nói, hay cười trước khi nói. Bạn chưa kể với ai. Cả làng hình như biết rồi.', hi: 'Mình là Văn. Bạn… hay ghé tiệm, mình có thấy.'},
     hanh: {r: 'cô giáo dạy karate ở võ đường gần nhà', at: 'vo', d: 'Nghiêm lúc tập, hết giờ thì hay cho kẹo gừng. Cô bảo gió cũng là học trò.', hi: 'Chào em. Lưng thẳng lên rồi mình nói chuyện.'},
     den: {r: 'người gác hải đăng, bạn đi biển của ông', at: 'ben', d: 'Thức khi cả làng ngủ. Biết dăm câu tiếng Trung học lỏm từ các bạn thuyền.', hi: 'Chú trông ngọn đèn kia kìa. Đêm nào thấy sáng là chú còn thức.'},
@@ -22,7 +22,7 @@ window.makeWho = ({S, save, tale, esc, places}) => {
   /* who speaks or stands in what was just drawn; the ones never met introduce themselves above it */
   function greet(root) {
     const spots = $$(root, '.tp .fig[data-k],.talk svg.who[data-k]').filter(x => !x.closest('.hello,#sheet,.coach')); if (!spots.length) return;
-    const fresh = [...new Set(spots.map(x => x.dataset.k))].filter(k => P[k] && !met(k)); if (!fresh.length) return;
+    const fresh = [...new Set(spots.map(x => x.dataset.k))].filter(k => P[k] && !met(k) && !(k === 'van' && window.hero.hid)); if (!fresh.length) return;
     for (const k of fresh) { vg()['q_' + k] = 1; const x = spots.find(z => z.dataset.k === k).closest('.tp,div.talk'); x.insertAdjacentHTML('beforebegin', card(k)); }
     save();
   }
@@ -33,7 +33,7 @@ window.makeWho = ({S, save, tale, esc, places}) => {
     dlg.showModal(); window.snd.play('page');
   }
   document.addEventListener('click', e => {
-    const x = e.target.closest && e.target.closest('[data-k]'); if (!x || !P[x.dataset.k] || !x.closest('.tp,.talk,.hello,.album') || x.closest('button:not(.whob)')) return;
+    const x = e.target.closest && e.target.closest('[data-k]'); if (!x || !P[x.dataset.k] || x.dataset.k === 'van' && window.hero.hid || !x.closest('.tp,.talk,.hello,.album') || x.closest('button:not(.whob)')) return;
     show(x.dataset.k);
   });
   /* everyone met so far; the others stay a shape until they turn up. A player from before the walk knows the village already */
