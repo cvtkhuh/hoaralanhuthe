@@ -126,6 +126,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="game.js"></script>
 <script src="village.js"></script>
 <script src="life.js"></script>
+<script src="play.js"></script>
 <script src="gist.js"></script>
 <script src="sync.js"></script>
 <script>
@@ -213,13 +214,13 @@ function grade(w,ok){
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null,LIFE=null;
+let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null;
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
 const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),400)};
 function go(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(V&&V.ROUND[v]?'quanh':v));
-  (({home,khoi,bothu,nghe,sai,cai,quanh})[v]||(()=>LIFE.page(v)))();
+  (({home,khoi,bothu,nghe,sai,cai,quanh})[v]||(()=>(PLAY&&PLAY.keys.includes(v)?PLAY:LIFE).page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go('quanh');scrollTo(0,0)}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
@@ -346,8 +347,8 @@ function review(list,mode){
 
 /* the second map: places to spend free time, each with its own way of practising */
 function quanh(){
-  snd.scene('beach');const f=LIFE.fresh(),l=Object.keys(f);
-  $('#app').innerHTML=`<div class="two">${V.around(l,f)}<div>${l.map(k=>`<div class="job"><span class="ic">${V.face(V.PLACE[k].who)}</span><div><b>${V.PLACE[k].n}: ${V.PLACE[k].job}</b><span>${esc(LIFE.line(k))}</span></div><button class="b ${f[k]?'r':'o'}" data-p="${k}">Ghé</button></div>`).join('')}</div></div>`;
+  snd.scene('beach');const f=LIFE.fresh(),l=[...Object.keys(f),...(PLAY?PLAY.keys:[])],what=k=>f[k]===undefined?PLAY.line(k):LIFE.line(k);
+  $('#app').innerHTML=`<div class="two">${V.around(l,f)}<div>${l.map(k=>`<div class="job"><span class="ic">${V.face(V.PLACE[k].who)}</span><div><b>${V.PLACE[k].n}: ${V.PLACE[k].job}</b><span>${esc(what(k))}</span></div><button class="b ${f[k]?'r':'o'}" data-p="${k}">Ghé</button></div>`).join('')}</div></div>`;
   $('#app').onclick=e=>{const b=e.target.closest('[data-p]');if(b&&view==='quanh')go(b.dataset.p)};
 }
 
@@ -575,6 +576,7 @@ Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(
   snd.use({get:()=>S.game&&S.game.mute,set:m=>{S.game.mute=m;save()}});
   V=makeVillage(harbour.kit,esc);
   LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$}):null;
+  PLAY=M&&window.makePlay?makePlay({S,M,today,frame,soon,tell,cheer,esc,V,go,speak,matDue,matGrade,rivals,mix,gloss,$}):null;
   if(!LIFE)$('#nav [data-v=quanh]').remove();
   document.querySelectorAll('#nav button').forEach(b=>b.firstElementChild.outerHTML=V.ICON[b.dataset.v]);
   go('home');

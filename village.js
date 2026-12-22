@@ -14,6 +14,10 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     sach: {n: 'Tiệm sách', job: 'đọc đoạn ngắn', who: 'van', art: ['shop', 'van', 'van']},
     vo: {n: 'Võ đường', job: 'nét và nhịp viết', who: 'hanh', art: ['dojo', 'hanh', 'hanh']},
     dua: {n: 'Gốc dừa', job: 'trò chuyện', who: 'phong', art: ['palm', 'phong vu', 'phong']},
+    ran: {n: 'Rạn san hô', job: 'lặn tìm chữ', who: 'phong', art: ['reef', 'hai', 'hai']},
+    song: {n: 'Bãi sóng', job: 'nhận mặt chữ', who: 'na', art: ['surf', 'na', 'na']},
+    dinh: {n: 'Đỉnh Gió', job: 'nhảy dù, ghép chữ', who: 'hanh', art: ['peak', 'hanh', 'hanh']},
+    rau: {n: 'Đồi rau', job: 'hái chữ theo gốc', who: 'tu', art: ['field', 'tu', 'tu']},
     quanh: {n: 'Quanh làng', job: 'dạo chơi, chuyện mới', who: 'hai'},
     lang: {n: 'Làng', job: 'bản đồ', who: 'ong'}
   };
@@ -42,6 +46,10 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     sai: icon(`<path d="M3 6Q16 14 29 6L26 27Q16 31 6 27Z" fill="var(--mint)" ${S}/><path d="M8 9L13 28M14 11L20 28M20 10L25 25M25 9L19 28M18 11L11 28M11 10L7 24M5 17Q16 22 27 17M6 23Q16 27 26 23" fill="none" stroke="var(--pen)" stroke-width="1.300"/>`),
     bothu: icon(`<path d="M5 13H23V20Q22 27 14 27Q6 27 5 20Z" fill="var(--panel)" ${S}/><path d="M23 15Q30 14 29 19Q28 23 22 22" fill="none" ${S}/><path d="M10 9Q8 6 11 3M16 9Q14 6 17 3" fill="none" ${S}/><path d="M9 18H18M13.500 15V23" stroke="var(--red)" stroke-width="2.200" stroke-linecap="round"/>`),
     quanh: icon(`<path d="M2 27L12 9L18 18L22 12L30 27Z" fill="var(--hill)" ${S}/><path d="M9 14.500L12 9L15 13.500L12 16Z" fill="var(--cloud)" ${S}/><circle cx="25" cy="6" r="3" fill="var(--gold)" ${S}/><path d="M16 27Q14 23 18 22Q21 20 18 18" fill="none" stroke="var(--sand)" stroke-width="3" stroke-linecap="round"/>`),
+    ran: icon(`<path d="M16 29Q15 20 9 15M15 22Q20 14 18 6M16 25Q23 21 26 12M11 17Q5 16 4 10M18 12Q23 9 23 4" fill="none" stroke="var(--pen)" stroke-width="6.500" stroke-linecap="round"/><path d="M16 29Q15 20 9 15M15 22Q20 14 18 6M16 25Q23 21 26 12M11 17Q5 16 4 10M18 12Q23 9 23 4" fill="none" stroke="var(--roof)" stroke-width="3" stroke-linecap="round"/>`),
+    song: icon(`<path d="M2 28V20Q8 5 20 6Q30 8 29 18Q24 12 20 16Q17 22 30 25V28Z" fill="var(--sea0)" ${S}/><path d="M7 14Q13 5 20 6Q30 8 29 18Q26 12 20 11Q13 10 7 14Z" fill="var(--cloud)" ${S}/>`),
+    dinh: icon(`<path d="M3 14Q4 3 16 3Q28 3 29 14Q25 11 21 14Q16 11 11 14Q7 11 3 14Z" fill="var(--roof)" ${S}/><path d="M3 14L15 25M11 14L15 25M21 14L17 25M29 14L17 25" fill="none" ${S}/><circle cx="16" cy="27" r="2.500" fill="var(--gold)" ${S}/>`),
+    rau: icon(`<path d="M16 18Q4 16 4 5Q15 6 16 18Q17 6 28 5Q28 16 16 18Z" fill="var(--grass)" ${S}/><path d="M5 19H27L24 29H8Z" fill="var(--wood)" ${S}/><path d="M7 24H25" ${S}/>`),
     sach: icon(`<path d="M16 8Q9 3 3 6V26Q9 23 16 28Q23 23 29 26V6Q23 3 16 8Z" fill="var(--panel)" ${S}/><path d="M16 8V28M7 12H12M7 17H12M20 12H25M20 17H25" fill="none" ${S}/>`),
     vo: icon(`<path d="M5 5H13L16 12L19 5H27L29 27H3Z" fill="#fffaf0" ${S}/><path d="M13 5L18 18M19 5L13 18" fill="none" ${S}/><path d="M3 18H29V23H3Z" fill="var(--pen)" ${S}/><path d="M15 22L12 29M17 22L20 29" fill="none" stroke="var(--pen)" stroke-width="3.500"/>`),
     dua: icon(`<path d="M14 29Q15 18 17 12L20 13Q18 20 19 29Z" fill="var(--wood)" ${S}/><path d="M18 12Q10 3 3 10Q11 9 18 12Q10 12 8 20Q14 15 18 12Q24 13 27 20Q28 12 18 12Q24 5 30 9Q24 1 18 12Z" fill="var(--hill)" ${S}/>`),
@@ -94,8 +102,8 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     <div class="on" style="left:46%;top:13%;width:11%"><div class="bobs"><svg viewBox="-24 -30 48 62"><path d="M-22-6Q-20-28 0-28Q20-28 22-6Q14-12 7-6Q0-12-7-6Q-14-12-22-6Z" fill="var(--roof)" ${O}/><path d="M-22-6L-3 16M-7-6L-1 16M7-6L1 16M22-6L3 16" ${L}/><circle cy="19" r="4.500" fill="#f7c9a6" ${O}/><path d="M-5 30Q-6 23 0 23Q6 23 5 30Z" fill="#f4edd3" ${O}/></svg></div></div>
     ${at(128, 206, 38, tale.bust('van'))}${at(356, 204, 38, tale.bust('hanh'))}${at(98, 336, 38, tale.bust('phong'))}
     ${list.map(k => { const [x, y, w, h] = ROUND[k]; return `<button class="spot" data-p="${k}" style="left:${x / 4}%;top:${y / 4.4}%;width:${w / 4}%;height:${h / 4.4}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${fresh[k] ? '<i class="cnt new">mới</i>' : ''}</button>`; }).join('')}</div>`;
-  const AT = {khoi: 'ben', nghe: 'den', bothu: 'tra', sai: 'luoi', cai: 'ruong', quanh: 'quanh', sach: 'sach', vo: 'vo', dua: 'dua'};
+  const AT = {khoi: 'ben', nghe: 'den', bothu: 'tra', sai: 'luoi', cai: 'ruong', quanh: 'quanh', sach: 'sach', vo: 'vo', dua: 'dua', ran: 'ran', song: 'song', dinh: 'dinh', rau: 'rau'};
   /* every page is headed by the name on the map; what one studies there comes second */
   const title = v => AT[v] ? `<div class="ptitle">${ICON[v]}<h2>${PLACE[AT[v]].n}</h2><span>${PLACE[AT[v]].job}</span>${ROUND[v] ? '<button class="b o" data-up>Quanh làng</button>' : ''}</div>` : '';
-  return {AT, ROUND, around, title, PLACE, ICON, pick, talk, scene, map, face: tale.face1, NAME: tale.NAME, panel: tale.panel};
+  return {AT, ROUND, around, title, PLACE, ICON, pick, talk, scene, map, face: tale.face1, NAME: tale.NAME, panel: tale.panel, back: tale.back, pose: tale.pose};
 };
