@@ -104,7 +104,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     ${land}${at(352, 306, 38, tower)}${at(84, 128, 26, '<i class="puff"></i><i class="puff b"></i><i class="puff c"></i>', 'smoke')}
     <div class="on" style="left:43%;top:8%;width:11%"><div class="bobs"><svg viewBox="-24 -30 48 62"><path d="M-22-6Q-20-28 0-28Q20-28 22-6Q14-12 7-6Q0-12-7-6Q-14-12-22-6Z" fill="var(--roof)" ${O}/><path d="M-22-6L-3 16M-7-6L-1 16M7-6L1 16M22-6L3 16" ${L}/><circle cy="19" r="4.500" fill="#f7c9a6" ${O}/><path d="M-5 30Q-6 23 0 23Q6 23 5 30Z" fill="#f4edd3" ${O}/></svg></div></div>
     ${at(20, 170, 36, tale.bust('ong'))}${at(130, 262, 36, tale.bust('vu'))}${at(354, 170, 36, tale.bust('van'))}${at(228, 262, 36, tale.bust('hanh'))}${at(60, 92, 34, tale.bust('tu'))}${at(98, 374, 36, tale.bust('na'))}${at(258, 340, 34, tale.bust('den'))}
-    ${at(262, 384, 92, `<div class="bobs">${boatSvg}</div>`)}
+    ${at(262, 384, 92, `<div class="bobs">${boatSvg}</div>`, 'myboat')}
     ${extra}<div class="flakes" aria-hidden="true"></div>
     ${TOWN.map(k => { const [x, y, w, h] = SPOT[k]; return `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt${typeof count[k] === 'number' ? '' : count[k] === '✓' ? ' ok' : ' new'}">${count[k]}</i>` : ''}</button>`; }).join('')}
     <div class="on cat fig" data-k="muc" style="left:39%;top:86%;width:8%">${tale.bust('muc')}</div></div>`;
