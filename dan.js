@@ -15,6 +15,12 @@ window.makeDan = ({data, S, save, today, frame, tell, cheer, esc, V, go, speak, 
   const times = i => (S.game.life['dan_' + i] || [0])[0], one = l => l[Math.floor(Math.random() * l.length)];
   /* a string sounds; false when the sound is off */
   function sound(i, v = .75, wait = 0) { const b = window.snd.bus(); if (!b) return false; nhac.pluck(b.ac, b.to, b.ac.currentTime + .005 + wait, F[i], v, Math.random() < .3 ? .02 : 0); return true; }
+  /* two people play a tune by themselves: the đàn, and a soft guitar an octave below; stops when `sel` leaves the page */
+  window.makeDan.duet = (n, sel) => {
+    const me = ++run, T = TUNE[n], beat = 60000 / T.bpm; let t = 200; nhac.hush(true);
+    T.l.flat().forEach(([i, len]) => { setTimeout(() => { const b = window.snd.bus(); if (me !== run || !$(sel) || !b) return; const c = b.ac.currentTime + .01; nhac.pluck(b.ac, b.to, c, F[i], .7, len > 1 ? .02 : 0); nhac.pluck(b.ac, b.to, c + .02, F[i] / 2, .4); if (len > 1) nhac.pluck(b.ac, b.to, c + beat / 1000, F[(i + 2) % 5] / 2, .3); }, t); t += len * beat; });
+    setTimeout(() => { if (me === run) nhac.hush(false); }, t + 800);
+  };
   let run = 0;                                       // a number for whatever is playing by itself; a new page or a tap stops it
   const harp = () => `<div class="harp" id="hp" role="group" aria-label="Mười dây đàn">${F.map((_, i) => `<button class="str" data-i="${i}" aria-label="Dây ${i + 1}" style="--t:${(4.4 - i * .28).toFixed(1)}px;--b:${18 + i * 5.5}%"><span class="han">${NUM[i]}</span><i></i><u></u></button>`).join('')}</div>`;
   const shake = (i, cls = '') => { const e = $(`#hp [data-i="${i}"]`); if (!e) return; e.classList.remove('hit', 'miss'); void e.offsetWidth; e.classList.add('hit'); if (cls) e.classList.add(cls); clearTimeout(e.t); e.t = setTimeout(() => e.classList.remove('hit', 'miss'), 520); };

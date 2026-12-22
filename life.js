@@ -2,14 +2,14 @@
    and the palm tree (small talk in Chinese). Each place tells its own story, one new part a day;
    parts already seen can be opened again. Nothing here is scored or changes the review schedule. */
 window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, speak, makeWriter, coin = () => {}, $}) => {
-  const PAGE = {sach: 'doc', vo: 'net', dua: 'dua'};          // the page each set of stories lives on
+  const PAGE = {sach: 'doc', vo: 'net', dua: 'dua', pv: 'pv'};          // the page each set of stories lives on
   const {g: GLOSS, e: PARTS} = data, snd = window.snd;
   const at = k => (S.game.life[k] || [0, ''])[0], seenToday = k => (S.game.life[k] || [0, ''])[1] === today();
-  const isNew = k => at(k) < PARTS[k].length && !seenToday(k);
+  const isNew = k => at(k) < PARTS[k].length && (k === 'pv' || !seenToday(k));
   const fresh = () => Object.fromEntries(Object.keys(PARTS).map(k => [k, isNew(k)]));
   const line = k => isNew(k) ? PARTS[k][at(k)].t : seenToday(k) ? 'Hôm nay đã ghé, mai có chuyện mới' : 'Ghé chơi, xem lại chuyện cũ';
-  const HELLO = {sach: ['Mình vừa dịch thêm vài câu. Demian đọc thử nhé?', 'Hôm nay đọc đủ rồi. Ngồi chơi, hoặc lật lại trang cũ.'], vo: ['Vào sàn đi em. Chào đã, rồi tập.', 'Hôm nay tập đủ rồi. Muốn ôn bài cũ thì cứ lên sàn.'], dua: ['Ngồi đi mày. Hôm nay nói tiếng Trung nhé!', 'Mai lại ra đây nhé. Giờ kể lại chuyện cũ cũng được.']};
-  const ABOUT = {sach: 'Đọc vài câu ngắn, chạm vào từ chưa biết để xem nghĩa, rồi trả lời một câu.', vo: 'Mỗi buổi một loại nét, ba chữ. Viết đúng một nét thì trống đánh một tiếng. Trống chờ bạn, không giục.', dua: 'Nghe bạn hỏi bằng tiếng Trung rồi chọn câu đáp cho hợp.'};
+  const HELLO = {sach: ['Mình vừa dịch thêm vài câu. Demian đọc thử nhé?', 'Hôm nay đọc đủ rồi. Ngồi chơi, hoặc lật lại trang cũ.'], vo: ['Vào sàn đi em. Chào đã, rồi tập.', 'Hôm nay tập đủ rồi. Muốn ôn bài cũ thì cứ lên sàn.'], pv: ['Mày qua đây tao nói nhỏ. Chuyện này tao chỉ kể với mình mày.', 'Chuyện cũ hả? Kể lại thì được, nhưng đừng cười to quá.'], dua: ['Ngồi đi mày. Hôm nay nói tiếng Trung nhé!', 'Mai lại ra đây nhé. Giờ kể lại chuyện cũ cũng được.']};
+  const ABOUT = {sach: 'Đọc vài câu ngắn, chạm vào từ chưa biết để xem nghĩa, rồi trả lời một câu.', vo: 'Mỗi buổi một loại nét, ba chữ. Viết đúng một nét thì trống đánh một tiếng. Trống chờ bạn, không giục.', pv: 'Chuyện của Phong và Lâm Vũ, còn bạn là người giữ bí mật ở giữa. Xem chuyện, rồi đáp lại hai người bằng tiếng Trung.', dua: 'Nghe bạn hỏi bằng tiếng Trung rồi chọn câu đáp cho hợp.'};
   const EAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12H10L17 5V27L10 20H4Z" fill="var(--gold)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/><path d="M21 11Q25 16 21 21M25 7Q32 16 25 25" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round"/></svg>';
   const join = s => s.replace(/ /g, ''), low = () => (S.game.lv !== undefined && S.game.lv < 2);
   /* below HSK 2 every word carries its sound */
@@ -25,7 +25,7 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
 
   function page(k) {
     const n = at(k), now = isNew(k), past = PARTS[k].slice(0, n);
-    $('#app').innerHTML = `<div class="two">${V.scene(PAGE[k], HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: window.hero.text('Đọc cùng Văn'), vo: 'Lên sàn', dua: 'Ngồi xuống'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
+    $('#app').innerHTML = `<div class="two">${V.scene(PAGE[k], HELLO[k][now ? 0 : 1])}<div><div class="card">${now ? `<h2>${esc(PARTS[k][n].t)}</h2><p>${ABOUT[k]}</p><button class="gobtn" id="in">${{sach: window.hero.text('Đọc cùng Văn'), vo: 'Lên sàn', dua: 'Ngồi xuống', pv: n ? 'Xem tiếp' : 'Nghe Phong kể'}[k]}</button>` : `<h2>${n >= PARTS[k].length ? 'Chuyện cũ kể lại' : 'Mai có chuyện mới'}</h2><p>${ABOUT[k]}</p>`}</div>
       ${past.length ? `<div class="sec" style="margin-top:18px"><h2>Đã qua</h2><p class="note">Chạm để xem lại và luyện thêm.</p><div class="past" id="ps">${past.map((e, i) => `<button class="b o" data-i="${i}">${esc(e.t)}</button>`).join('')}</div></div>` : ''}</div></div>`;
     if (now) $('#in').onclick = () => play(k, n);
     if (past.length) $('#ps').onclick = e => { const b = e.target.closest('button'); if (b) play(k, +b.dataset.i); };
@@ -36,16 +36,16 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const e = PARTS[k][i];
     const end = () => {
       delete held[e.t];
-      if (i === at(k) && !seenToday(k)) { S.game.life[k] = [i + 1, today()]; save(); coin(12); }
+      if (i === at(k) && isNew(k)) { S.game.life[k] = [i + 1, today()]; save(); coin(12); }
       snd.play('done');
-      frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row"><button class="gobtn" id="bk">Về ${V.PLACE[V.PLACE[PAGE[k]].in].n}</button></div></div>`, PAGE[k]);
-      $('#bk').onclick = () => go(V.PLACE[PAGE[k]].in); scrollTo(0, 0);
+      frame(k, 1, 1, `<div class="one">${panels(e.z)}<div class="row">${k === 'pv' && i + 1 < PARTS[k].length ? '<button class="gobtn" id="on">Xem tiếp phần sau</button>' : ''}${e.m ? `<button class="b o" id="mu">${esc(e.m[1])}</button>` : ''}<button class="${k === 'pv' && i + 1 < PARTS[k].length ? 'b o' : 'gobtn'}" id="bk">Về ${V.PLACE[V.PLACE[PAGE[k]].in].n}</button></div></div>`, PAGE[k]);
+      $('#bk').onclick = () => go(V.PLACE[PAGE[k]].in); if ($('#on')) $('#on').onclick = () => play(k, i + 1); if (e.m) { $('#mu').onclick = () => window.makeDan.duet(e.m[0], '#mu'); soon(() => window.makeDan.duet(e.m[0], '#mu'), 900); } scrollTo(0, 0);
     };
-    if (held[e.t]) { ({vo: train, dua: chat})[k](e, end); scrollTo(0, 0); return; }
-    frame(k, 0, 1, `<div class="one"><h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}<div class="row"><button class="gobtn" id="nx">${{sach: 'Đọc thử', vo: 'Vào tập', dua: 'Nói chuyện'}[k]}</button></div></div>`, PAGE[k]);
+    if (held[e.t]) { ({vo: train, dua: chat, pv: chat})[k](e, end); scrollTo(0, 0); return; }
+    frame(k, 0, 1, `<div class="one"><h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}<div class="row"><button class="gobtn" id="nx">${{sach: 'Đọc thử', vo: 'Vào tập', dua: 'Nói chuyện', pv: 'Tới lượt bạn'}[k]}</button></div></div>`, PAGE[k]);
     scrollTo(0, 0);
     if (e.a.some(p => p[1].includes('muc'))) soon(() => snd.play('meow'), 600);
-    $('#nx').onclick = () => { snd.play('page'); ({sach: read, vo: train, dua: chat})[k](e, end); scrollTo(0, 0); };
+    $('#nx').onclick = () => { snd.play('page'); ({sach: read, vo: train, dua: chat, pv: chat})[k](e, end); scrollTo(0, 0); };
   }
 
   function read(e, end) {
@@ -98,12 +98,13 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   }
 
   function chat(e, end) {
+    const k0 = PARTS.pv && PARTS.pv.includes(e) ? 'pv' : 'dua';
     let n = held[e.t] || 0;
     const next = () => {
       held[e.t] = n; if (n >= e.s.length) { end(); return; }
       const [who, z, v, ...o] = e.s[n], opts = [0, 2, 4].map(i => [Math.random(), o[i], o[i + 1], i === 0]).sort((a, b) => a[0] - b[0]), bg = e.a[0][0];
-      frame('dua', n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" ${low() ? '' : 'hidden'}>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
-        <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${opt(x[1])}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, 'dua');
+      frame(k0, n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" ${low() ? '' : 'hidden'}>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
+        <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${opt(x[1])}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, k0);
       hint('Câu này', `<p>${gloss([z, ...opts.map(x => x[1])])}</p><details><summary>Xem đáp án và vì sao</summary><p>Câu hỏi nghĩa là: ${esc(v)}</p>${opts.map(x => `<p>${x[3] ? '<b>Hợp:</b> ' : ''}<span class="han">${esc(join(x[1]))}</span><br>${esc(x[2])}</p>`).join('')}</details>`);
       const say = () => hear(z); $('#er').onclick = say; $('#zh').onclick = lookUp; soon(say, 350);
       $('#op').onclick = ev => {

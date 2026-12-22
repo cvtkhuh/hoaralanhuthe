@@ -102,7 +102,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="game.css?v=690475d3">
-<link rel="stylesheet" href="village.css?v=81322541">
+<link rel="stylesheet" href="village.css?v=86ac2d54">
 </head>
 <body>
 <header><div class="wrap"><button class="tov" data-vil></button><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
@@ -124,17 +124,17 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="hero.js?v=b45a7e79"></script>
 <script src="dress.js?v=418b4364"></script>
 <script src="who.js?v=d201a285"></script>
-<script src="tale.js?v=8858c55d"></script>
+<script src="tale.js?v=4f502cdd"></script>
 <script src="game.js?v=70cd8058"></script>
-<script src="village.js?v=03593aa5"></script>
-<script src="life.js?v=19a0d98a"></script>
+<script src="village.js?v=87616d5d"></script>
+<script src="life.js?v=c5e59ebf"></script>
 <script src="shop.js?v=9270ea61"></script>
 <script src="play.js?v=06124102"></script>
-<script src="dan.js?v=afe9e08c"></script>
+<script src="dan.js?v=646545d0"></script>
 <script src="lesson.js?v=44cd55f8"></script>
 <script src="noi.js?v=0303cfeb"></script>
 <script src="tra.js?v=a47b6dc4"></script>
-<script src="help.js?v=4a3254bd"></script>
+<script src="help.js?v=4c3f4a85"></script>
 <script src="gist.js?v=4c335257"></script>
 <script src="sync.js?v=83c93fda"></script>
 <script>
@@ -307,7 +307,7 @@ const VAN=/"(?:[a-z]+ )*van(?: [a-z]+)*"|Văn|\[anh\|/;const shy=x=>hero.hid&&VA
 let drawn=false;
 function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;nhac.hush(false);nhac.at(V&&V.PLACE[v]&&V.PLACE[v].in||v);document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
-  const story={doc:'sach',net:'vo',dua:'dua'}[v];
+  const story={doc:'sach',net:'vo',dua:'dua',pv:'pv'}[v];
   (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),dan:()=>DAN?DAN.page():go('tra'),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(!welcome){if(!same)sayHi(v);who.greet($('#app'))}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
@@ -349,7 +349,7 @@ function plan(){
     {k:'nha',v:'cuon',t:'Chép lại trang sổ nhoè',s:due?`${due} từ đang mờ dần`:'hôm nay sổ còn rõ cả',ok:!due},
     {k:'bai',v:'cat',t:'Ra cát viết chữ với Na',s:nl?`${nl} từ mới`:'đủ rồi, mai viết tiếp',ok:!nl},
     ...(LES&&(les||lesDid)?[{k:les?les.place:'nha',lesson:les,t:les?hero.html(esc(les.t)):'Chuyện trong làng',s:les&&kept(les.id)?'đang nghe dở, vào là tiếp':test?'cả làng tụ lại, xem mình nhớ được đến đâu':lesDid?'hôm nay đã ghé, còn chuyện này nữa':'một chuyện để nghe và nói theo',ok:lesDid}]:[]),
-    {k:V.PLACE[fun].in,v:fun,t:fun==='khoi'?'Ra khơi':V.PLACE[fun].n,s:'chơi một lượt cho vui',ok:V.TOWN.flatMap(k=>V.PLACE[k].do).some(k=>k!=='cuon'&&k!=='cat'&&did('c_'+k))||['sach','vo','dua'].some(did)}];
+    {k:V.PLACE[fun].in,v:fun,t:fun==='khoi'?'Ra khơi':V.PLACE[fun].n,s:'chơi một lượt cho vui',ok:V.TOWN.flatMap(k=>V.PLACE[k].do).some(k=>k!=='cuon'&&k!=='cat'&&did('c_'+k))||['sach','vo','dua','pv'].some(did)}];
   const dao=S.game.vg.dao,d0=dao>1&&new Date(dao);
   if(d0&&d0.toDateString()===new Date().toDateString()&&!(S.game.lv>0))day.splice(0,day.length,...['fun','les','cat','cuon'].map(w=>day.find(d=>w==='les'?'lesson' in d:w==='fun'?!('lesson' in d)&&d.v!=='cat'&&d.v!=='cuon':d.v===w)).filter(Boolean));
   const start=d=>d.lesson&&!d.ok?LES.open(d.lesson.id,null,'home'):go(d.lesson?d.k:d.v);
@@ -390,7 +390,7 @@ function home(){
   if(walking()){walk();return}
   snd.scene('beach');
   const due=dueList().length,nl=Math.min(newLeft(),newQueue().length),sea=M?matDue().length:0,{day,now,start}=plan(),i0=day.indexOf(now);
-  const count={nha:due,bai:nl,ben:sea};if(LIFE)for(const [k,on] of Object.entries(LIFE.fresh()))if(on)count[{dua:'tra'}[k]||k]=count[{dua:'tra'}[k]||k]||'mới';
+  const count={nha:due,bai:nl,ben:sea};if(LIFE)for(const [k,on] of Object.entries(LIFE.fresh()))if(on)count[{dua:'tra',pv:'tra'}[k]||k]=count[{dua:'tra',pv:'tra'}[k]||k]||'mới';
   const ev=NGAY&&todayScene(),was=ev&&met(ev),p=ev&&(was?ev.z[0]:ev.a[0]),go2=now?`<button class="nextup" id="goNow"><span>Việc tiếp theo hôm nay</span><b>${now.t}</b> ở ${V.PLACE[now.k].n}</button>`:'';
   $('#app').innerHTML=`${ev?`<div class="hap"><button class="pic" id="pic" aria-label="Xem chuyện hôm nay">${V.art(p)}</button><div><p class="note">${hourName()}, ở ${V.PLACE[ev.k].n}</p><h2>${hero.html(esc(ev.t))}</h2><p>${p[2]?`<b>${hero.html(V.NAME[p[2]])}:</b> `:''}${hero.html(esc(p[3]))}</p><div class="row">${was?'<button class="b o" id="goDay">Đi dạo thêm</button>':'<button class="gobtn" id="goDay">Ghé xem</button>'}</div></div></div>`:''}
   <div class="two">${V.map(count,ev&&!was?ev.k:'',harbour.kit.boat(S.game.boat),SHOP.onMap())}
@@ -406,7 +406,7 @@ function home(){
 function pastime(){
   if(M&&STORY&&!S.game.trips&&!Object.keys(S.mat.rad).length)return 'khoi';
   if(M&&matDue().length)return new Date().getDate()%2?'ran':'khoi';
-  const f=LIFE?LIFE.fresh():{},l=[f.dua&&'dua',f.sach&&'doc',f.vo&&'net',M&&STORY&&'khoi',...(PLAY?PLAY.keys:[]),DAN&&'dan'].filter(Boolean);
+  const f=LIFE?LIFE.fresh():{},l=[f.pv&&'pv',f.dua&&'dua',f.sach&&'doc',f.vo&&'net',M&&STORY&&'khoi',...(PLAY?PLAY.keys:[]),DAN&&'dan'].filter(Boolean);
   return l.length?l[new Date().getDate()%l.length]:'khoi';
 }
 const played=k=>{
@@ -420,7 +420,7 @@ function place(k){
   snd.scene({bai:'beach',ben:'port'}[k]||'');const P=V.PLACE[k],all=LES?LES.list.filter(b=>b.place===k):[],nx=LES&&LES.next(k),cur=nx&&all.find(b=>b.id===nx.id),old=LES&&!cur&&LES.offer(k),st=LES&&LES.stage(),test=st&&st.test&&st.test.place===k?st.test:null,past=all.filter(b=>b.done);
   const due=dueList().length,nl=Math.min(newLeft(),newQueue().length),f=LIFE?LIFE.fresh():{},r=M&&nextRad(),sea=M?matDue().length:0;
   const state={cuon:[due?`${due} từ cần viết lại`:'hôm nay sổ còn rõ cả',due],cat:[nl?`${nl} từ mới hôm nay`:'hôm nay đủ rồi, mai học tiếp',nl],khoi:[sea?`${sea} chữ quen đang bơi quanh vịnh`:r?`bộ ${r.g} ${r.m} đang chờ`:'ngắm biển một vòng',1],nghe:['10 từ đã học, nghe rồi viết',Object.keys(S.cards).length],ke:[r?`hôm nay kể về bộ ${r.g}, ${r.m}`:'đã kể hết các gốc chữ',M]};
-  const can=a=>['doc','net','dua'].includes(a)?!!LIFE:['song','ran','dinh','rau'].includes(a)?!!PLAY:a==='dan'?!!DAN:true;
+  const can=a=>['doc','net','dua','pv'].includes(a)?!!LIFE:['song','ran','dinh','rau'].includes(a)?!!PLAY:a==='dan'?!!DAN:true;
   const {now,start}=plan();
   /* what is going on here comes first; the lesson grows out of it, its five parts stay one tap away */
   const did=['a_','b_'].some(x=>(S.game.life[x+k]||[0,''])[1]===today()),tale=cur&&!did&&LTALE[cur.id],sit=NGAY&&idle(k);
@@ -755,7 +755,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=820136ef').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=673b087f').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=f7bd6045').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=bbe0e134').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=1b9e7dda').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=673b087f').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=f7bd6045').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=bbe0e134').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=1b9e7dda').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;

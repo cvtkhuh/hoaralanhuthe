@@ -7,7 +7,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     // the seven places on the map; each has a lesson (grammar, listening, speaking, reading, writing) and its own things to do
     nha: {n: 'Nhà ông', job: 'nhà cửa, bữa cơm', who: 'ong', art: ['home', 'ong muc', 'ong'], hi: 'Vào đi con. Ông vừa đặt ấm nước.', do: ['cuon']},
     sach: {n: 'Tiệm sách', job: 'học hành, kể chuyện', who: 'van', art: ['shop', 'van', 'van'], hi: 'Demian tới rồi à? Mình để dành cho bạn cái ghế cạnh cửa sổ.', do: ['doc']},
-    tra: {n: 'Quán trà', job: 'mua bán, hẹn bạn', who: 'vu', art: ['tea', 'vu', 'vu'], hi: 'Trà vừa pha. Phong với bé Na đang ngồi ngoài gốc dừa đấy.', do: ['dua', 'dan', 'ke']},
+    tra: {n: 'Quán trà', job: 'mua bán, hẹn bạn', who: 'vu', art: ['tea', 'vu', 'vu'], hi: 'Trà vừa pha. Phong với bé Na đang ngồi ngoài gốc dừa đấy.', do: ['pv', 'dua', 'dan', 'ke']},
     vo: {n: 'Võ đường', job: 'sức khoẻ, thân thể', who: 'hanh', art: ['dojo', 'hanh', 'hanh'], hi: 'Cởi dép, cúi chào, rồi vào sàn.', do: ['net']},
     bai: {n: 'Bãi biển', job: 'vui chơi, thời tiết', who: 'na', art: ['beach', 'hai na', 'na'], hi: '{Chị|Anh} Demian ơi, triều rút rồi! Hôm nay mình chơi gì?', do: ['cat', 'song', 'ran']},
     ben: {n: 'Bến thuyền', job: 'đi lại, giờ giấc', who: 'den', art: ['pier', 'den', 'den'], hi: 'Gió nhẹ, sóng êm. Cháu ra khơi hay ngồi nghe đài với chú?', do: ['khoi', 'nghe']},
@@ -20,6 +20,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     khoi: {n: 'Câu chữ', job: 'ghép chữ theo bộ thủ', ky: 'Mặt chữ', who: 'hai', in: 'ben'},
     nghe: {n: 'Bộ đàm', job: 'nghe rồi viết', ky: 'Nghe', who: 'den', art: ['radio', 'den', 'den'], in: 'ben'},
     dua: {n: 'Gốc dừa', job: 'trò chuyện với bạn', ky: 'Nghe, nói', who: 'phong', art: ['palm', 'phong vu', 'phong'], in: 'tra'},
+    pv: {n: 'Phong và Vũ', job: 'một chuyện tình có mặt nạ mèo', ky: 'Nghe, nói', who: 'phong', art: ['palm', 'phong hai', 'phong'], in: 'tra'},
     dan: {n: 'Lớp đàn của Vũ', job: 'gảy đàn tranh, không học gì cả', ky: 'Nghỉ ngơi', who: 'vu', art: ['tea', 'vu', 'vu'], in: 'tra'},
     ke: {n: 'Vũ kể bộ thủ', job: 'một gốc chữ mỗi ngày', ky: 'Mặt chữ', who: 'vu', art: ['tea', 'vu', 'vu'], in: 'tra'},
     doc: {get n() { return window.hero.text('Đọc cùng Văn'); }, job: 'đọc đoạn ngắn', ky: 'Đọc', who: 'van', art: ['shop', 'van', 'van'], in: 'sach'},
