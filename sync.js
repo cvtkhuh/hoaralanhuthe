@@ -26,6 +26,8 @@
       mergeMax(g.led, f.led); mergeMax(g.tr, f.tr); mergeMax(g.big, f.big); mergeMax(g.vg, f.vg);
       if (f.look && typeof f.look === 'object' && (f.lookT || 0) > (g.lookT || 0)) { g.look = f.look; g.lookT = f.lookT; }
       if (f.do && typeof f.do === 'object' && (f.doT || 0) > (g.doT || 0)) { g.do = window.dress ? window.dress.clean(f.do) : f.do; g.doT = f.doT; }
+      // moments kept in the album: the later one of a kind wins, taking one out counts too
+      for (const [k, v] of Object.entries(obj(f.anh))) if (/^[a-z]+\d+$/.test(k) && v && v.t > 0 && typeof v.d === 'string' && !((g.anh = g.anh || {})[k] && g.anh[k].t >= v.t)) g.anh[k] = {t: v.t, d: v.d.slice(0, 10), ...(v.x ? {x: 1} : {o: window.dress ? window.dress.clean(v.o) : v.o || {}})};
       if (typeof f.name === 'string' && (f.nameT || 0) > (g.nameT || 0)) { g.name = f.name.slice(0, 64); g.nameT = f.nameT; }
       if ((f.meT || 0) > (g.meT || 0)) { for (const k of ['me', 'love']) if (f[k] === 'm' || f[k] === 'f') g[k] = f[k]; g.meT = f.meT; }
       if (Number.isInteger(f.lv) && f.lv >= 0 && f.lv < 6 && (f.lvT || 0) > (g.lvT || 0)) { g.lv = f.lv; g.lvT = f.lvT; }
@@ -41,7 +43,7 @@
   /* the state cut into documents, each well under the store's size limit */
   const PARTS = 8, slot = w => w.codePointAt(0) % PARTS;
   function split(S) {
-    const g = S.game, out = {main: {custom: S.custom, deck: S.deck, perDay: S.perDay, setT: S.setT || 0, newLog: S.newLog, revLog: S.revLog, mat: {rad: S.mat.rad, c: S.mat.c}, game: {led: g.led, tr: g.tr, big: g.big, vg: g.vg, own: g.own, boat: g.boat, boatT: g.boatT || 0, look: g.look, lookT: g.lookT || 0, name: g.name || '', nameT: g.nameT || 0, ...(g.doT ? {do: g.do || {}, doT: g.doT} : {}), ...(g.meT ? {me: g.me || 'f', love: g.love || 'm', meT: g.meT} : {}), ...(Number.isInteger(g.lv) ? {lv: g.lv, lvT: g.lvT || 0} : {}), life: g.life}}};
+    const g = S.game, out = {main: {custom: S.custom, deck: S.deck, perDay: S.perDay, setT: S.setT || 0, newLog: S.newLog, revLog: S.revLog, mat: {rad: S.mat.rad, c: S.mat.c}, game: {led: g.led, tr: g.tr, big: g.big, vg: g.vg, own: g.own, boat: g.boat, boatT: g.boatT || 0, look: g.look, lookT: g.lookT || 0, name: g.name || '', nameT: g.nameT || 0, ...(g.anh ? {anh: g.anh} : {}), ...(g.doT ? {do: g.do || {}, doT: g.doT} : {}), ...(g.meT ? {me: g.me || 'f', love: g.love || 'm', meT: g.meT} : {}), ...(Number.isInteger(g.lv) ? {lv: g.lv, lvT: g.lvT || 0} : {}), life: g.life}}};
     for (const [w, c] of Object.entries(S.cards)) (out['cards' + slot(w)] ||= {cards: {}}).cards[w] = c;
     return out;
   }

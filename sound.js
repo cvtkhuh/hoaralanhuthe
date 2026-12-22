@@ -101,7 +101,8 @@ window.snd = (() => {
   }
   const gulls = () => { clearTimeout(gullTimer); gullTimer = setTimeout(() => { if (level >= .1 && !document.body.classList.contains('talking')) play('gull'); gulls(); }, 9000 + Math.random() * 14000); };
   const LEVEL = {sea: .42, port: .32, beach: .3, '': .06};                      // '' = the sea heard from indoors
-  const scene = name => { level = LEVEL[name] || 0; surf(); if (level) gulls(); else clearTimeout(gullTimer); };
+  let named = ''; const at = () => named;
+  const scene = name => { named = name; level = LEVEL[name] || 0; surf(); if (level) gulls(); else clearTimeout(gullTimer); };
   function duck(on) { clearTimeout(unduck); if (window.nhac) window.nhac.duck(on); if (ac) out.gain.setTargetAtTime(on ? .14 : .75, ac.currentTime, on ? .12 : .25); if (on) unduck = setTimeout(() => duck(false), 7000); }
 
   const ICON = m => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--pen)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H10L18 5V27L10 20H4Z" fill="${m ? '#cbbb9d' : 'var(--gold)'}"/><path d="${m ? 'M22 12L29 20M29 12L22 20' : 'M22 11Q25 16 22 21M26 7Q32 16 26 25'}"/></svg>`;
@@ -120,5 +121,5 @@ window.snd = (() => {
   for (const n of ['pointerup', 'touchend', 'keydown']) addEventListener(n, wake, {capture: true, passive: true});
   addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else { seenClock = -1; seenAt = performance.now(); asked = 0; if (!off()) ac.resume().then(surf, () => {}); } });
   const live = () => !!ac && ac.state === 'running' && !off(), bus = () => { if (!off() && (!ac || ac.state !== 'running')) wake(); return ac && !off() ? {ac, to: out} : null; };
-  return {play, scene, duck, live, bus, button, paint, use(s) { state = s; paint(); }, names: Object.keys(SOUND), recipe: SOUND, state: () => ac && ac.state};
+  return {play, scene, at, duck, live, bus, button, paint, use(s) { state = s; paint(); }, names: Object.keys(SOUND), recipe: SOUND, state: () => ac && ac.state};
 })();

@@ -75,7 +75,9 @@ window.dress = (() => {
     return svg + after;
   }
   return {ITEMS, KIND, COLOR, CNAME, WHOM, BY, kinds, clean, put, of,
-    use(o) { worn = clean(o); }, try(k, o) { tried = k ? {k, o} : null; },
+    use(o) { worn = clean(o); },
+    /* draws something with the clothes of another day */
+    as(o, f) { const w = worn, t = tried; worn = clean(o); tried = null; try { return f(); } finally { worn = w; tried = t; } }, try(k, o) { tried = k ? {k, o} : null; },
     only: (k, s) => { const v = of(k)[s]; return v ? draw(v, '', s) : ''; }, has: (k, s) => !!of(k)[s], shirt: () => { const v = of('hai').ao; return v ? COLOR[v % 10] : ''; },
     /* the item alone, for a card */
     pic: (i, col) => { const x = BY[i], box = {mu: '-46 -58 92 60', kinh: '-26 -18 52 34', tai: '-32 0 64 36', co: '-34 26 68 66', ao: '-46 28 92 68'}[x[1]]; return `<svg viewBox="${box}" aria-hidden="true">${x[5](COLOR[col])}</svg>`; }};

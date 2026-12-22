@@ -102,7 +102,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="game.css?v=690475d3">
-<link rel="stylesheet" href="village.css?v=86ac2d54">
+<link rel="stylesheet" href="village.css?v=c5fbb82c">
 </head>
 <body>
 <header><div class="wrap"><button class="tov" data-vil></button><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
@@ -118,11 +118,11 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <main class="wrap" id="app"><p>Đang tải dữ liệu chữ…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script src="look.js?v=f06811f7"></script>
-<script src="sound.js?v=bdf0644f"></script>
+<script src="sound.js?v=7a5d12cb"></script>
 <script src="nhac.js?v=7c0635de"></script>
 <script src="fx.js?v=f4824207"></script>
 <script src="hero.js?v=b45a7e79"></script>
-<script src="dress.js?v=418b4364"></script>
+<script src="dress.js?v=3150e719"></script>
 <script src="who.js?v=d201a285"></script>
 <script src="tale.js?v=4f502cdd"></script>
 <script src="game.js?v=70cd8058"></script>
@@ -131,12 +131,13 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="shop.js?v=9270ea61"></script>
 <script src="play.js?v=06124102"></script>
 <script src="dan.js?v=646545d0"></script>
+<script src="canh.js?v=5390cf2e"></script>
 <script src="lesson.js?v=44cd55f8"></script>
 <script src="noi.js?v=0303cfeb"></script>
 <script src="tra.js?v=a47b6dc4"></script>
 <script src="help.js?v=4c3f4a85"></script>
 <script src="gist.js?v=4c335257"></script>
-<script src="sync.js?v=83c93fda"></script>
+<script src="sync.js?v=bac53686"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -241,8 +242,11 @@ function grade(w,ok){
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,DAN=null,LES=null,MEO=null,HELP=null,NGAY=null,HI=null,SHOP=null,ROBE=null,lesN=-1;
+let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,DAN=null,MOM=null,momAt='',LES=null,MEO=null,HELP=null,NGAY=null,HI=null,SHOP=null,ROBE=null,lesN=-1;
 const coin=n=>{if(SHOP)SHOP.earn(n)};const LTALE={};
+/* a lesson, a review or a test that has just ended leaves a small moment waiting behind the way out */
+let lesSeen=null;const lesDone=()=>new Set(LES?LES.list.filter(b=>b.done).map(b=>b.id):[]);
+const lesCoin=(n,why='')=>{coin(n);if(!MOM)return;const now=lesDone(),b=LES.list.find(x=>now.has(x.id)&&lesSeen&&!lesSeen.has(x.id));lesSeen=now;if(b)momAt=b.place;else if(/ôn|chặng|thử sức/.test(why))momAt=nhac.state().place};
 const hint=o=>HELP&&HELP.set(o);
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
@@ -309,7 +313,7 @@ function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;draw
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua',pv:'pv'}[v];
   (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),dan:()=>DAN?DAN.page():go('tra'),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
-  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(!welcome){if(!same)sayHi(v);who.greet($('#app'))}}
+  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(!welcome){if(!same)sayHi(v);who.greet($('#app'));if(momAt&&!walking()){const k=momAt;momAt='';MOM.after(k)}}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 const VILBTN='<button class="tov" data-vil></button>';
@@ -569,7 +573,7 @@ function lookBind(){
   $('#lr').onclick=()=>{L().own={};look.use(S.game.look);keep();dyes()};
 }
 function cai(){
-  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}${nhac.card()}<div class="card"><h2>Tủ đồ</h2><p>Mũ, kính, khuyên tai, quần áo cho bạn và cả làng. Huy Hùng cũng có phần.</p><div class="row"><button class="b r" data-do="hai">Mở tủ đồ</button></div></div>${who.album()}${HELP?HELP.card():''}<div class="card"><h2>Nhân vật</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div id="who2">${V.choose('me','Bạn là')}${hero.hid?'':V.choose('love','Người mình thích ở tiệm sách')}</div><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
+  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}${nhac.card()}<div class="card"><h2>Tủ đồ</h2><p>Mũ, kính, khuyên tai, quần áo cho bạn và cả làng. Huy Hùng cũng có phần.</p><div class="row"><button class="b r" data-do="hai">Mở tủ đồ</button></div></div>${MOM?MOM.card():''}${who.album()}${HELP?HELP.card():''}<div class="card"><h2>Nhân vật</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div id="who2">${V.choose('me','Bạn là')}${hero.hid?'':V.choose('love','Người mình thích ở tiệm sách')}</div><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
   <h2>Chữ mang ra bãi cát</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -755,7 +759,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=673b087f').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=f7bd6045').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=bbe0e134').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=1b9e7dda').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=673b087f').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=f7bd6045').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=bbe0e134').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=1b9e7dda').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
@@ -773,9 +777,10 @@ Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.j
   LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,coin,$}):null;
   PLAY=M&&window.makePlay?makePlay({S,M,today,frame,soon,tell,cheer,esc,V,go,speak,matDue,matGrade,rivals,mix,gloss,played,easy:easyChars(),$}):null;
   DAN=dj&&window.makeDan?makeDan({data:dj,S,save,today,frame,tell,cheer,esc,V,go,speak,played,$}):null;
-  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin,known,knew}):null;
+  MOM=mj&&window.makeMoments?makeMoments({data:mj,S,save,today,esc,V,kit:harbour.kit,speak,$}):null;
+  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin:lesCoin,known,knew}):null;
   if(window.startTra)startTra({dict:TD,speak});
-  window.LES=LES;HI=nj&&window.makeGreet?makeGreet({data:nj,day:cj,S,save,today}):null;
+  window.LES=LES;lesSeen=lesDone();window.MOM=MOM;HI=nj&&window.makeGreet?makeGreet({data:nj,day:cj,S,save,today}):null;
   if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,walk:NGAY?()=>{round=new Set();go('home')}:null,walking,$});window.help={set:HELP.set};
     HELP.known();if(LES){const open=LES.open;const shown=new Set(ls.l.filter(e=>e.pl==='sach'||VAN.test(JSON.stringify(e))).map(e=>e.id).concat('on:sach',(ls.c||[]).filter(e=>VAN.test(JSON.stringify(e))).map(e=>'thu:'+e.id)));
     LES.open=(...a)=>{if(hero.hid&&shown.has(a[0])){meet(()=>LES.open(...a));return}HELP.inLesson();open(...a)}}}
