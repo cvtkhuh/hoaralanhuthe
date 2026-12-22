@@ -88,7 +88,7 @@ window.snd = (() => {
   const scene = name => { level = LEVEL[name] || 0; surf(); if (level) gulls(); else clearTimeout(gullTimer); };
   function duck(on) { clearTimeout(unduck); if (ac) out.gain.setTargetAtTime(on ? .14 : .75, ac.currentTime, on ? .12 : .25); if (on) unduck = setTimeout(() => duck(false), 7000); }
 
-  const ICON = m => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#3a2a26" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H10L18 5V27L10 20H4Z" fill="${m ? '#cbbb9d' : '#f6d68a'}"/><path d="${m ? 'M22 12L29 20M29 12L22 20' : 'M22 11Q25 16 22 21M26 7Q32 16 26 25'}"/></svg>`;
+  const ICON = m => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--pen)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H10L18 5V27L10 20H4Z" fill="${m ? '#cbbb9d' : 'var(--gold)'}"/><path d="${m ? 'M22 12L29 20M29 12L22 20' : 'M22 11Q25 16 22 21M26 7Q32 16 26 25'}"/></svg>`;
   const paint = root => (root || document).querySelectorAll('[data-snd]').forEach(b => { const m = off(); b.setAttribute('aria-pressed', !m); b.setAttribute('aria-label', m ? 'Bật âm thanh' : 'Tắt âm thanh'); b.innerHTML = b.dataset.snd === 'text' ? (m ? 'Bật âm thanh' : 'Tắt âm thanh') : ICON(m); });
   const button = '<button class="sndb" data-snd></button>';
   new MutationObserver(l => { for (const m of l) for (const n of m.addedNodes) if (n.nodeType === 1 && (n.matches('[data-snd]') || n.querySelector('[data-snd]'))) { paint(n.parentNode || document); return; } }).observe(document.documentElement, {childList: true, subtree: true});

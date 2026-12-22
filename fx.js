@@ -5,7 +5,7 @@ window.fx = (() => {
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const add = (cls, x, y, color) => { const d = document.createElement('i'); d.className = 'fx ' + cls; d.style.left = x + 'px'; d.style.top = y + 'px'; if (color) d.style.background = color; document.body.append(d); return d; };
   const run = (d, frames, duration, easing) => { const a = d.animate(frames, {duration, easing, fill: 'both'}); a.onfinish = a.oncancel = () => d.remove(); };
-  function ring(x, y, size = 1, color = '#eef8ea') {
+  function ring(x, y, size = 1, color = 'var(--cloud)') {
     if (calm()) return;
     const d = add('ring', x, y); d.style.borderColor = color;
     run(d, [{transform: 'scale(.15)', opacity: 1}, {transform: `scale(${size})`, opacity: 0}], 480, 'ease-out');
@@ -25,11 +25,11 @@ window.fx = (() => {
     ring(x, y, 1.5 * size);
     for (let i = 0; i < 9; i++) {
       const dx = (i - 4) * 8 * size + Math.random() * 6, h = (26 + Math.random() * 34) * size;
-      run(add('dot', x, y, i % 3 ? '#eef8ea' : '#8fd3dc'), [{transform: 'translate(0,0) scale(1)', easing: 'ease-out'}, {transform: `translate(${dx * .6}px,${-h}px) scale(1.1)`, easing: 'ease-in', offset: .45}, {transform: `translate(${dx}px,10px) scale(.5)`}], 480 + Math.random() * 140, 'linear');
+      run(add('dot', x, y, i % 3 ? 'var(--cloud)' : '#8fd3dc'), [{transform: 'translate(0,0) scale(1)', easing: 'ease-out'}, {transform: `translate(${dx * .6}px,${-h}px) scale(1.1)`, easing: 'ease-in', offset: .45}, {transform: `translate(${dx}px,10px) scale(.5)`}], 480 + Math.random() * 140, 'linear');
     }
   }
   const CAN = 'button,summary,a[href],.fig';
-  const INK = ['#c9343a', '#3a2a26', '#f6d68a'], WATER = ['#eef8ea', '#8fd3dc', '#f6d68a'];
+  const INK = ['var(--roof)', 'var(--pen)', 'var(--gold)'], WATER = ['var(--cloud)', '#8fd3dc', 'var(--gold)'];
   function press(b, x, y) {
     if (b.disabled || calm()) return;
     const fig = b.classList.contains('fig');

@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&family=Noto+Serif+SC:wght@600;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--sky:#1fa3c1;--bg:#fffdf6;--panel:#fbf6e4;--ink:#2b1f1c;--mute:#6d5a50;--red:#b3201c;--line:#cbbb9d;--grid:#e3b8ae;--pen:#3a2a26}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sky:#173a57}}:root[data-theme=dark]{--sky:#173a57}
+/* every colour that a colour set may change; look.js overrides them */
+:root{color-scheme:light;--ink:#2b1f1c;--mute:#6d5a50;--line:#cbbb9d;--grid:#e3b8ae;--sky:#1fa3c1;--head:#fffaf0;--heads:0 2px 0 #3a2a26;--air:#1fa3c1;--cloud:#eef8ea;--cloudd:#b9e0d8;--sea0:#63b7c4;--sea1:#2c8fae;--sea2:#1d6d94;--sea3:#195c82;--sea4:#154a6c;--far:#3b7892;--rock:#4b7087;--rockd:#345469;--hill:#3f9a78;--hilld:#1f6a68;--hille:#2f8f6e;--grass:#8dbb6d;--mint:#cfe3d6;--sand:#ecd59a;--sandd:#d9c08c;--sandl:#f3e2b3;--roof:#c9343a;--roofd:#972831;--trim:#2f8f86;--trimd:#205f7a;--gold:#f6d68a;--wood:#b5713c;--woodd:#8a4f26;--panel:#fbf6e4;--bg:#fffdf6;--pen:#3a2a26;--red:#b3201c;--hot:#c9343a;--btn:#2a7d78;--plank:#a96735}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
 .han{font-family:"Noto Serif SC","Songti SC",serif}
@@ -106,6 +106,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 </head>
 <body>
 <header><div class="wrap"><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
+<button class="sndb" id="hue" aria-label="Đổi màu của làng"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4Q29 4 29 15Q29 21 22 20Q17 19 18 24Q19 28 14 28Q3 26 3 16Q4 5 16 4Z" fill="var(--panel)" stroke="var(--pen)" stroke-width="2"/><circle cx="10" cy="13" r="2.800" fill="var(--roof)"/><circle cx="17" cy="9.500" r="2.800" fill="var(--gold)"/><circle cx="23.500" cy="13" r="2.800" fill="var(--sea1)"/><circle cx="10" cy="20.500" r="2.800" fill="var(--hill)"/></svg></button>
 <button class="sndb" data-snd></button>
 <nav id="nav" aria-label="Các nơi trong làng">
 <button data-v="home" aria-current="true"><i></i>Làng</button>
@@ -117,6 +118,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 </nav></div></header>
 <main class="wrap" id="app"><p>Đang tải dữ liệu chữ…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
+<script src="look.js"></script>
 <script src="sound.js"></script>
 <script src="fx.js"></script>
 <script src="tale.js"></script>
@@ -149,11 +151,13 @@ function tidy(){
   g.xu=Math.max(0,sum(g.led)-spent());g.trips=sum(g.tr);
 }
 tidy();
+look.use(S.game.look);
 const SYNC={none:'Tiến độ đang lưu trên máy này.',busy:'Đang đồng bộ giữa các máy…',ok:'Đã đồng bộ. Mở trên máy khác sẽ thấy cùng tiến độ.',off:'Chưa kết nối được để đồng bộ. Tiến độ vẫn lưu trên máy này và sẽ tự gộp sau.'};
 const syncLine=()=>`<span data-sync>${SYNC[syncState]}</span>`;
 function syncStatus(s){syncState=s;document.querySelectorAll('[data-sync]').forEach(e=>e.textContent=SYNC[s])}
 /* progress arrived from another device: redraw only a resting page, never a lesson, a trip or a form */
 function syncChanged(){
+  look.use(S.game.look);
   if(document.querySelector('#sea')||!document.querySelector('#app').matches(':has(#goRev,#map,#cp)'))return;
   const y=scrollY;go(view);scrollTo(0,y);
 }
@@ -161,7 +165,7 @@ let M=null,STORY=null;let WORDS=[],DICT={},CH={};const shards={};
 const stroke=c=>{const i=c.codePointAt(0)%16;shards[i]=shards[i]||fetch('d/s'+i+'.json').then(r=>r.json());return shards[i].then(s=>{if(!s[c])throw new Error('no data');return s[c]})};
 const hasStroke=c=>!!CH[c];
 /* ink on the notebook, or a wet line in the sand */
-const colors=sand=>sand?{strokeColor:'#5a3719',outlineColor:'#cfae6e',drawingColor:'#5a3719',highlightColor:'#2f8f86',radicalColor:null}:{strokeColor:'#2b1f1c',outlineColor:'#dccfb4',drawingColor:'#b3201c',highlightColor:'#2f6b2f',radicalColor:null};
+const colors=sand=>Object.assign({highlightColor:'#2f8f86',radicalColor:null},look.pens(sand));
 function info(w){return DICT[w]||{w,p:'',m:'(từ tự thêm)',l:0}}
 function dueList(){const t=today();return Object.keys(S.cards).filter(w=>S.cards[w].due<=t).sort((a,b)=>S.cards[a].due<S.cards[b].due?-1:1)}
 function newQueue(){
@@ -214,6 +218,7 @@ const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidt
 function go(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===v);
   ({home,khoi,bothu,nghe,sai,cai})[v]();scrollTo(0,0)}
+document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 /* a lesson takes the whole screen: the menu goes away, the sun shows how far the day has come */
 function frame(k,at,tot,html,back){
@@ -223,7 +228,7 @@ function frame(k,at,tot,html,back){
 }
 const tell=(text,cls)=>{const m=$('#msg');if(!m)return;m.className='msg '+(cls||'');m.textContent=text;if(cls)snd.play(cls==='good'?'good':'soft');const f=document.querySelector('.talk .who');
   if(cls&&f&&!fx.calm())f.animate([{translate:'0 0'},{translate:cls==='good'?'0 -10px':'-4px 0'},{translate:cls==='good'?'0 0':'4px 0'},{translate:'0 0'}],{duration:380,easing:'ease-out'})};
-const cheer=(el,wet)=>{const b=el&&el.getBoundingClientRect();if(b)wet?fx.splash(b.left+b.width/2,b.top+b.height*.7,1.2):fx.burst(b.left+b.width/2,b.top+b.height/2,['#c9343a','#f6d68a','#2f8f86'],10)};
+const cheer=(el,wet)=>{const b=el&&el.getBoundingClientRect();if(b)wet?fx.splash(b.left+b.width/2,b.top+b.height*.7,1.2):fx.burst(b.left+b.width/2,b.top+b.height/2,['var(--roof)','var(--gold)','var(--trim)'],10)};
 const wordRow=l=>l.map((w,i)=>`<i class="home" style="--n:${i}">${esc(w)}</i>`).join(' ');
 
 function home(){
@@ -366,8 +371,23 @@ const gistBind=()=>{const c=$('#gc'),x=$('#gx');
   if(c)c.onclick=async()=>{const t=$('#gt').value.trim(),m=$('#gm');if(!t){m.textContent='Dán mã vào ô trên đã nhé.';return}
     c.disabled=true;m.textContent='Đang nối…';
     try{await gistStore.connect(t);location.reload()}catch(e){c.disabled=false;m.textContent=e.code==='revoked'?'GitHub không nhận mã này. Kiểm tra lại đã copy đủ chưa.':e.code==='not_granted'||e.code==='missing'?'Mã này chưa có quyền Gists. Tạo lại mã bằng link ở trên.':'Chưa nối được. Kiểm tra mạng rồi thử lại.'}}};
+/* the colour sets, and a few colours one may mix by hand; saved with the progress, so every device follows */
+const lookCard=()=>`<div class="card" id="looks"><h2>Màu của làng</h2><p class="note">Chọn một bộ, cả trời, biển, làng và nút đổi theo.</p>
+  <div class="sets" id="ls">${look.SETS.map(s=>`<button data-id="${s.id}" aria-pressed="${(S.game.look&&S.game.look.id||'cat')===s.id}">${look.card({id:s.id})}<b>${s.n}</b><span>${s.d}</span></button>`).join('')}</div>
+  <details id="lm" ${S.game.look&&S.game.look.own&&Object.keys(S.game.look.own).length?'open':''}><summary>Tự pha màu</summary><p class="note" style="margin-top:0">Chạm vào ô để đổi. Màu nào khó đọc chữ, làng sẽ tự chỉnh đậm nhạt một chút.</p>
+  <div class="dyes" id="ld"></div><button class="b o" id="lr">Bỏ màu tự pha</button></details></div>`;
+function lookBind(){
+  const L=()=>S.game.look=S.game.look||{id:'cat',own:{}},keep=()=>{S.game.lookT=Date.now();save()};
+  const dyes=()=>{const b=look.bases(S.game.look);$('#ld').innerHTML=look.MIX.map(([k,n])=>`<label><input type="color" data-k="${k}" value="${b[k]}">${n}</label>`).join('')};
+  dyes();
+  $('#ls').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.game.look={id:b.dataset.id,own:{}};look.use(S.game.look);keep();dyes();
+    for(const x of $('#ls').children)x.setAttribute('aria-pressed',x===b)};
+  $('#ld').oninput=e=>{const l=L();l.own=l.own||{};l.own[e.target.dataset.k]=e.target.value;look.use(l)};
+  $('#ld').onchange=keep;
+  $('#lr').onclick=()=>{L().own={};look.use(S.game.look);keep();dyes()};
+}
 function cai(){
-  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}<div class="card">
+  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card">
   <h2>Chọn chữ để học</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -387,9 +407,9 @@ function cai(){
   $('#sv').onclick=()=>{S.deck=$('#dk').value;S.perDay=Math.max(1,Math.min(30,+$('#pd').value||3));S.setT=Date.now();
     const add=$('#cu').value.split(/[\s,，、;；]+/).map(s=>s.trim()).filter(s=>/\p{Script=Han}/u.test(s));
     for(const w of add)if(!S.custom.includes(w))S.custom.push(w);save();const y=scrollY;cai();scrollTo(0,y);$('#msg').textContent=`Đã lưu${add.length?', thêm '+add.length+' từ':''}.`};
-  gistBind();
+  gistBind();lookBind();
   $('#bk').onclick=()=>navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#msg').textContent='Đã copy bản sao lưu.',()=>{$('#rs').value=JSON.stringify(S);$('#rs').select()});
-  $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
+  $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();look.use(S.game.look);go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
 }
 
 
