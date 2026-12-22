@@ -3,9 +3,12 @@
    the surf (know a character at a glance, lean left or right), the peak (put a character together
    while floating down) and the hill garden (pick by radical, then by meaning).
    Nothing is timed, scored or lost: a wrong pick is explained and stays within reach. */
-window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, matDue, matGrade, rivals, mix, gloss, played, $}) => {
+window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, matDue, matGrade, rivals, mix, gloss, played, easy = [], $}) => {
   const snd = window.snd, calm = () => window.fx.calm(), take = (l, n) => mix(l).slice(0, n);
-  const known = () => { const k = Object.keys(S.mat.c).filter(c => M.ch[c]); return k.length >= 10 ? k : [...new Set([...k, ...M.rad.slice(0, 4).flatMap(r => r.k)])].filter(c => M.ch[c]); };
+  /* met in the notebook, in the sand or on a trip; filled up to a dozen with the easiest ones for the learner's level */
+  const mine = () => [...new Set([...Object.keys(S.mat.c), ...Object.keys(S.cards).flatMap(w => [...w])])].filter(c => M.ch[c]);
+  const known = () => { const k = mine(), l = (S.game.lv || 0) + 1; return k.length >= 12 ? k : [...k, ...easy.filter(([c, at]) => at < l + 1 && !k.includes(c)).map(x => x[0]).concat(easy.map(x => x[0]).filter(c => !k.includes(c))).filter((c, i, a) => a.indexOf(c) === i).slice(0, 14 - k.length)]; };
+  const fresh = c => !mine().includes(c), py = c => fresh(c) ? `<span class="py">${esc(M.ch[c].p)}</span>` : '';
   const read = c => `${esc(c)} (${esc(M.ch[c].p)}${M.ch[c].h === '-' ? '' : ', ' + esc(M.ch[c].h)}): ${esc(M.ch[c].m)}`;
   const HOW = {
     ran: {go: 'Lặn xuống', about: 'Dưới rạn hơi tối. Rê đèn để soi các con trai, chạm vào con mang đúng chữ đang tìm. Chữ sắp quên ra trước, tìm được là tính vào lượt ôn.', hi: 'Chữ chìm lâu quá thì nhoè. Xuống soi đèn thử xem.'},
@@ -15,12 +18,12 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
   };
   const OPEN = {
     ran: [['reef', 'phong hai', 'phong', 'Tao giữ dây trên này. Giật hai cái là kéo, giật ba cái là tao ngủ quên.'], ['reef', 'hai', '', 'Dưới nước chỉ còn tiếng thở. Demian bật đèn, một đàn cá nhỏ tản ra.']],
-    song: [['surf', 'phong hai', 'phong', 'Bí quyết là đừng nghĩ. Tao không nghĩ gì nên tao giỏi lắm.'], ['surf', 'na hai', 'na', 'Chị Demian đứng được lâu ghê! Em đếm được tới bảy!']],
+    song: [['surf', 'phong hai', 'phong', 'Bí quyết là đừng nghĩ. Tao không nghĩ gì nên tao giỏi lắm.'], ['surf', 'na hai', 'na', '{Chị|Anh} Demian đứng được lâu ghê! Em đếm được tới bảy!']],
     dinh: [['peak', 'hanh hai', 'hanh', 'Hít vào. Chạy ba bước. Phần còn lại gió lo.'], ['peak', 'van hai', 'van', 'Mình đứng đây ghi lại thôi. Có người phải ở lại kể chứ.']],
     rau: [['field', 'tu hai', 'tu', 'Rau dại trên này ngon hơn rau chợ. Nhớ chừa gốc lại cho nó mọc.'], ['field', 'ong hai', 'ong', 'Chậm thôi. Ông với đồi đều không đi đâu cả.']]
   };
   const CLOSE = {
-    ran: ['reef', 'hai phong', 'phong', 'Lên rồi à? Tao có ngủ đâu. Tao nhắm mắt nghe sóng.'], song: ['surf', 'hai na', 'na', 'Tóc chị dựng đứng luôn! Mai cho em thử nha!'],
+    ran: ['reef', 'hai phong', 'phong', 'Lên rồi à? Tao có ngủ đâu. Tao nhắm mắt nghe sóng.'], song: ['surf', 'hai na', 'na', 'Tóc {chị|anh} dựng đứng luôn! Mai cho em thử nha!'],
     dinh: ['hill', 'hai van', 'van', 'Cái dù mắc vào cây ổi nhà bà Tư. Bà bảo tiện, đang cần cái phơi đồ.'], rau: ['home', 'tu ong', 'ong', 'Canh rau dại. Lâu lắm rồi ông mới ăn lại vị này.']
   };
   const N = {ran: 6, song: 10, dinh: 5, rau: 3};
@@ -52,7 +55,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
     const one = () => {
       if (n >= list.length) { end('ran', got); return; }
       const c = list[n], graded = due.includes(c), spots = take(SPOTS, 6), o = [c, ...take([...new Set([...rivals(c), ...known()])].filter(z => z !== c && M.ch[z].m !== M.ch[c].m), 5)], cs = mix(o); let first = true;
-      frame('ran', n, list.length, stage('ran', 'reef', `<small>Tìm con trai mang chữ</small>${meaning(c)}`, `<div class="diver">${V.pose('dive')}</div>${cs.map((z, i) => `<button class="shell" data-c="${esc(z)}" style="left:${spots[i][0]}%;top:${spots[i][1]}%" aria-label="Con trai mang chữ ${esc(z)}">${SHELL}<b class="han">${esc(z)}</b></button>`).join('')}<div class="torch" aria-hidden="true"></div>`, 'phong', n ? 'Tao vẫn giữ dây đây. Soi tiếp đi.' : 'Rê đèn đi mày. Thấy đúng chữ thì chạm vào.'), 'ran');
+      frame('ran', n, list.length, stage('ran', 'reef', `<small>Tìm con trai mang chữ</small>${meaning(c)}${py(c)}`, `<div class="diver">${V.pose('dive')}</div>${cs.map((z, i) => `<button class="shell" data-c="${esc(z)}" style="left:${spots[i][0]}%;top:${spots[i][1]}%" aria-label="Con trai mang chữ ${esc(z)}">${SHELL}${cs.some(fresh) ? `<i>${esc(M.ch[z].p)}</i>` : ''}<b class="han">${esc(z)}</b></button>`).join('')}<div class="torch" aria-hidden="true"></div>`, 'phong', n ? 'Tao vẫn giữ dây đây. Soi tiếp đi.' : 'Rê đèn đi mày. Thấy đúng chữ thì chạm vào.'), 'ran');
       hint(c, 'Đọc nghĩa ở trên, nghĩ xem bộ thủ nào hợp, rồi rê đèn tìm chữ có bộ ấy.');
       const sg = $('#sg'), light = (x, y) => { sg.style.setProperty('--x', x + '%'); sg.style.setProperty('--y', y + '%'); }; light(50, 12);
       const beam = e => { const b = sg.getBoundingClientRect(); light((e.clientX - b.left) / b.width * 100, (e.clientY - b.top) / b.height * 100); };
@@ -79,8 +82,8 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
     const list = take(known(), N.song), got = []; let n = 0;
     const one = () => {
       if (n >= list.length) { end('song', got); return; }
-      const c = list[n], x = M.ch[c], sound = n % 2 === 0, val = z => sound ? M.ch[z].p : M.ch[z].m, foe = mix([...rivals(c), ...known()]).find(z => z !== c && val(z) !== val(c)), o = mix([c, foe]);
-      frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest"><span class="han">${esc(c)}</span></div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa chị!' : 'Chị nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
+      const c = list[n], x = M.ch[c], sound = n % 2 === 0 && !fresh(c), val = z => sound ? M.ch[z].p : M.ch[z].m, foe = mix([...rivals(c), ...known()]).find(z => z !== c && val(z) !== val(c)), o = mix([c, foe]);
+      frame('song', n, list.length, stage('song', 'surf', `<small>${sound ? 'Chữ này đọc là gì?' : 'Chữ này nghĩa là gì?'}</small>`, `<div class="crest"><span class="han">${esc(c)}</span>${sound ? '' : py(c)}</div><div class="rider" id="rd">${V.pose('surf')}</div>`, 'na', n ? 'Sóng nữa kìa {chị|anh}!' : '{Chị|Anh} nghiêng bên nào, ván đi bên đó nha!') .replace('<div class="talk">', `<div class="lean" id="ln">${o.map((z, i) => `<button data-c="${esc(z)}"><i aria-hidden="true">${i ? '→' : '←'}</i>${esc(val(z))}</button>`).join('')}</div><div class="talk">`), 'song');
       hint(c, sound ? 'Nhìn phần gợi âm của chữ: nó thường đọc gần giống cả chữ.' : 'Nhìn bộ thủ: nó cho biết chữ nói về chuyện gì.');
       const lean = i => {
         const b = $('#ln').children[i], z = b.dataset.c, r = $('#rd'); if (b.disabled) return; b.disabled = true; r.style.transform = `translateX(${i ? 62 : -62}%) rotate(${i ? 14 : -14}deg)`;
@@ -104,7 +107,7 @@ window.makePlay = ({S, M, today, frame, soon, tell, cheer, esc, V, go, speak, ma
       if (n >= list.length) { end('dinh', got); return; }
       const c = list[n], [s, p] = parts(c), others = mix(all.filter(z => z !== c && M.ch[z].h !== M.ch[c].h).map(parts)), sig = [...new Set(others.map(o => o[0]))].filter(g => g !== s && !clashSig(g, s)).slice(0, 2), pho = [...new Set(others.map(o => o[1]))].filter(g => g !== p && !all.some(z => { const q = parts(z); return q[0] === s && q[1] === g; })).slice(0, 2);
       const cs = mix([s, p, ...sig, ...pho].filter((z, i, a) => a.indexOf(z) === i)); let have = 0;
-      frame('dinh', n, list.length, stage('dinh', 'peak', `<small>Ghép chữ</small>${meaning(c)}`, `<div class="chute">${V.pose('chute')}</div><div class="join2" id="jn"><i></i><em>+</em><i></i></div>${cs.map((z, i) => `<button class="bit han" data-c="${esc(z)}" style="left:${AIR[i][0]}%;top:${AIR[i][1]}%;animation-delay:-${i * .9}s">${esc(z)}</button>`).join('')}`, 'van', 'Bắt phần gợi nghĩa trước. Nghĩ xem chữ này nói về chuyện gì.'), 'dinh');
+      frame('dinh', n, list.length, stage('dinh', 'peak', `<small>Ghép chữ</small>${meaning(c)}${fresh(c) ? `<span class="han">${esc(c)}</span>${py(c)}` : ''}`, `<div class="chute">${V.pose('chute')}</div><div class="join2" id="jn"><i></i><em>+</em><i></i></div>${cs.map((z, i) => `<button class="bit han" data-c="${esc(z)}" style="left:${AIR[i][0]}%;top:${AIR[i][1]}%;animation-delay:-${i * .9}s">${esc(z)}</button>`).join('')}`, 'van', 'Bắt phần gợi nghĩa trước. Nghĩ xem chữ này nói về chuyện gì.'), 'dinh');
       hint(c, 'Mảnh gợi nghĩa là bộ thủ, mảnh gợi âm đọc gần giống cả chữ.'); $('#sg').style.setProperty('--h', n / list.length);
       $('#sg').onclick = e => {
         const b = e.target.closest('.bit'); if (!b || b.disabled) return; const z = b.dataset.c, want = have ? p : s;

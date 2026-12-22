@@ -21,7 +21,7 @@ window.makeSea = api => {
     <path d="M-20 46Q-24 18-10 11Q2 7 13 12Q23 20 20 46Z" fill="#f4edd3" ${O}/><path d="M-20 46Q-23 24-14 15Q-10 32-4 46Z" fill="#cfd8c4"/><path d="M2 18Q4 30 3 44M-13 28Q-9 34-10 42" ${L}/>
     <path d="M9 17Q20 30 32 20L36 25Q24 41 6 32Z" fill="#f4edd3" ${O}/><circle cx="34" cy="20" r="4.6" fill="#f0b994" ${O}/>
     <path d="M-12 9Q0 20 13 10L15 16Q2 26-13 17Z" fill="var(--roof)" ${O}/><path class="flap" d="M-10 17L-17 30L-9 28L-6 20Z" fill="var(--roof)" ${O}/>
-    <path d="M-13-8Q-14 11 1 13Q15 12 14-8Z" fill="#f7c9a6" ${O}/><path d="M-14-9Q-23 6-17 20Q-8 22-4 15Q-9 4-5-8Z" fill="#4a342c" ${O}/><path d="M-15 17Q-9 22-14 26Q-8 31-13 37Q-19 33-17 28Q-21 23-15 17Z" fill="#4a342c" ${O}/><g class="blink"><circle cx="3" cy="3" r="1.5" fill="var(--pen)"/><circle cx="10" cy="3" r="1.5" fill="var(--pen)"/></g><path d="M5 8Q7.500 10 9.500 7.500" ${L}/><circle cx="-1" cy="7" r="2.400" fill="#ee9a86"/>
+    <path d="M-13-8Q-14 11 1 13Q15 12 14-8Z" fill="#f7c9a6" ${O}/>${window.hero.me === 'm' ? `<path d="M-14-9Q-19 0-15 7Q-10 6-9-1Q-6-3-5-8Z" fill="#4a342c" ${O}/>` : `<path d="M-14-9Q-23 6-17 20Q-8 22-4 15Q-9 4-5-8Z" fill="#4a342c" ${O}/><path d="M-15 17Q-9 22-14 26Q-8 31-13 37Q-19 33-17 28Q-21 23-15 17Z" fill="#4a342c" ${O}/>`}<g class="blink"><circle cx="3" cy="3" r="1.5" fill="var(--pen)"/><circle cx="10" cy="3" r="1.5" fill="var(--pen)"/></g><path d="M5 8Q7.500 10 9.500 7.500" ${L}/><circle cx="-1" cy="7" r="2.400" fill="#ee9a86"/>
     <path d="M-28-5Q-12-18 1-31Q14-18 30-6Q2 4-28-5Z" fill="#f3dc9c" ${O}/><path d="M-28-5Q-12-18 1-31Q-4-14-6-1.500Q-18-2-28-5Z" fill="#d2b06a"/><path d="M-18-9Q2-3 21-10M-10-17Q2-13 13-18" ${L}/><path d="M-28-5Q-12-18 1-31Q14-18 30-6Q2 4-28-5Z" fill="none" ${O}/></g></g>`;
   const eye = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="12" ry="8" fill="var(--panel)" ${O}/><circle cx="${x + 2}" cy="${y}" r="4.500" fill="var(--pen)"/>`;
   const HULL = [
@@ -75,6 +75,7 @@ window.makeSea = api => {
   const mount = () => { const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; return d; };
   const unmount = d => { d.remove(); window.snd.scene('port'); document.body.style.overflow = ''; };
   const reread = pages => { const d = mount(); tale.show(d, pages, () => unmount(d), true); };
+  harbour.show = (pages, done) => { const d = mount(); tale.show(d, pages, () => { unmount(d); done(); }, pages.length > 2); };
   harbour.intro = T && (() => reread(introPages('Về Rương đồ')));
   const introPages = last => { const p = []; for (let i = 0; i < T.intro.length; i += 2) p.push({title: i ? '' : 'Làng Cát Vàng', panels: T.intro.slice(i, i + 2)}); p[p.length - 1].button = last; return p; };
   /* the first visit: the story opens by itself and asks what to call the heroine.
@@ -82,12 +83,14 @@ window.makeSea = api => {
   harbour.welcome = (done, elsewhere) => {
     const d = mount(), g = G(), I = T.intro; let shut = false;
     const ask = {title: 'Làng Cát Vàng', panels: I.slice(0, 1), button: 'Vào chuyện',
-      extra: `<form class="leaf naming" id="nm"><svg viewBox="-34 -44 68 88" aria-hidden="true">${tale.head('hai')}</svg><div><label for="nmi">Bạn là cô gái trong chuyện này. Cả làng gọi bạn là gì?</label><input id="nmi" maxlength="${window.hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${window.hero.OWN}"><p class="note">Để trống thì bạn tên ${window.hero.OWN}. Sau này đổi lại được ở Rương đồ.</p></div></form>${elsewhere ? '<button class="b o" id="els" style="margin-top:10px">Tôi đã chơi ở máy khác</button>' : ''}`,
-      after: el => { el.querySelector('#nm').onsubmit = e => { e.preventDefault(); el.querySelector('#nx').click(); }; const b = el.querySelector('#els'); if (b) b.onclick = () => { close(); elsewhere(); }; },
+      extra: `<form class="leaf naming" id="nm"><svg viewBox="-34 -44 68 88" aria-hidden="true">${tale.head('hai')}</svg><div><label for="nmi">Bạn là nhân vật chính của chuyện này. Cả làng gọi bạn là gì?</label><input id="nmi" maxlength="${window.hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${window.hero.OWN}"><p class="note">Để trống thì bạn tên ${window.hero.OWN}. Mọi lựa chọn đều đổi lại được ở Rương đồ.</p></div></form><div class="leaf who2">${tale.choose('me', 'Bạn là')}</div>${elsewhere ? '<button class="b o" id="els" style="margin-top:10px">Tôi đã chơi ở máy khác</button>' : ''}`,
+      after: el => { choice(el, () => { el.querySelector('#nm svg').innerHTML = tale.head('hai'); }); el.querySelector('#nm').onsubmit = e => { e.preventDefault(); el.querySelector('#nx').click(); }; const b = el.querySelector('#els'); if (b) b.onclick = () => { close(); elsewhere(); }; },
       leave: el => window.hero.use(el.querySelector('#nmi').value)};
-    const pages = [ask]; for (let i = 1; i < I.length; i += 2) pages.push({panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
-    const close = () => { if (shut) return; shut = true; unmount(d); window.hero.use(g.name); };
-    tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } g.vg.intro = ymd(); save(); close(); done(); }, true);
+    /* the choice is only tried on here; it is kept together with the name when the story closes */
+    const mine = {me: window.hero.me, love: window.hero.love}, choice = (el, then) => { el.querySelector('.who2').onclick = e => { const b = e.target.closest('[data-as]'); if (!b) return; mine[b.parentNode.dataset.kind] = b.dataset.as; window.hero.as(mine); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); ring('page'); if (then) then(); }; };
+    const pages = [ask, {panels: [['shop', '', '', 'Trong làng có một tiệm sách nhỏ. Rồi sẽ có người ở đó làm tim bạn đập nhanh hơn một chút.']], extra: `<div class="leaf who2">${tale.choose('love', 'Người ấy là')}</div>`, after: el => choice(el)}]; for (let i = 1; i < I.length; i += 2) pages.push({panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
+    const close = () => { if (shut) return; shut = true; unmount(d); window.hero.load(g); };
+    tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } if (mine.me === 'm' || mine.love === 'f') { g.me = mine.me; g.love = mine.love; g.meT = Date.now(); } g.vg.intro = ymd(); save(); close(); done(); }, true);
     return close;
   };
   /* an ordinary day: something of this season first, else whichever was longest ago */
@@ -155,11 +158,13 @@ window.makeSea = api => {
       if (!rg) t = 'net'; else if (t === 'bait' && !(x.s === rg && /[gs]/.test(x.t))) t = 'cast';
       q.push({t, c, g: rg, grade: true});
     }
+    const maiden = full && learn && !g.trips && !Object.keys(S.mat.rad).length, kin = rad ? maiden ? rad.k.slice(0, Math.min(4, Math.ceil(rad.k.length / 2))) : rad.k : [];
+    if (full) for (const r of M.rad.filter(r => S.mat.rad[rid(r)])) for (const c of r.k) if (!S.mat.c[c] && q.filter(x => x.late).length < 4 && !q.some(x => x.c === c)) q.push({t: 'cast', c, g: r.g, first: true, late: true});
     if (rad) {
       if (learn) {
         q.push({t: 'isle'});
-        for (let i = 0; i < rad.k.length; i += 3) {
-          const part = rad.k.slice(i, i + 3);
+        for (let i = 0; i < kin.length; i += maiden ? 2 : 3) {
+          const part = kin.slice(i, i + (maiden ? 2 : 3));
           part.forEach(c => q.push({t: 'guess', c, g: rad.g}));
           mix(part).forEach(c => q.push({t: 'cast', c, g: rad.g, first: true}));
         }
@@ -167,7 +172,7 @@ window.makeSea = api => {
       } else mix(rad.k).forEach((c, i) => q.push({t: i % 2 ? 'net' : 'cast', c, g: rad.g}));
     }
     const total = Math.max(1, q.filter(x => x.c).length + (full ? 1 : 0));
-    const big = full ? M.conf[g.trips % M.conf.length] : null;
+    const big = full && !maiden ? M.conf[g.trips % M.conf.length] : null;
 
     const sea = mount();
     sea.innerHTML = `${scenery}<div class="top"><button id="out">Về bến</button><div class="pg" aria-hidden="true"><i style="left:0"></i></div>${window.snd.button}<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button></div><div class="dusk"></div><div class="boat">${boat(g.boat)}</div><svg class="line"><path d=""/></svg><div id="play"></div>`;

@@ -10,10 +10,10 @@
 window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: safe, V, go, speak, makeWriter, $}) => {
   /* {for a woman|for a man} follows the hero, [..|..] follows Văn; the game swaps them where it swaps the name.
      A game that does not know them yet gets the first form. */
-  const first = s => s.replace(/[{\[]([^{}[\]|]*)\|[^{}[\]|]*[}\]]/g, '$1'), old = window.hero.text && window.hero.text('{1|2}') === '{1|2}';
-  if (old) for (const e of data.l) for (const p of [...e.a, ...e.z]) p[3] = first(p[3]);
+  const lead = s => s.replace(/[{\[]([^{}[\]|]*)\|[^{}[\]|]*[}\]]/g, '$1'), plainGame = !window.hero.text || window.hero.text('{1|2}') === '{1|2}';
+  if (plainGame) for (const e of data.l) for (const p of [...e.a, e.b, ...e.z]) p[3] = lead(p[3]);
   const {g: GLOSS, hv: HV, l: L} = data, snd = window.snd, esc = s => window.hero.html(safe(s));
-  const PARTS = ['ngu', 'nghe', 'noi', 'doc', 'viet'], NAME = {ngu: 'Ngữ pháp', nghe: 'Nghe', noi: 'Nói', doc: 'Đọc', viet: 'Viết', khoi: 'Khởi động'};
+  const PARTS = ['ngu', 'nghe', 'noi', 'doc', 'viet'], NAME = {ngu: 'Ngữ pháp', nghe: 'Nghe', noi: 'Nói', doc: 'Đọc', viet: 'Viết', khoi: 'Đố nhanh', ke: 'Chuyện làng'};
   const WHO = {nha: 'ong', bai: 'na', ben: 'den', tra: 'vu', sach: 'van', vo: 'hanh', nui: 'tu'};
   const SAY = {
     ong: [['Ừ, đúng nó đấy.', 'Con nhớ giỏi hơn ông.'], ['Không sao, thử câu khác xem.', 'Chỗ này ông cũng hay nhầm.']],
@@ -52,13 +52,13 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
   const HINT = 'Chạm vào một từ để xem cách đọc và nghĩa.';
   const lookUp = e => { const b = e.target.closest('[data-w]'); if (!b) return false; document.querySelectorAll('.zh .on').forEach(x => x.classList.remove('on')); b.classList.add('on'); const [p, m] = GLOSS[b.dataset.w]; $('#gl').innerHTML = `<b>${esc(b.dataset.w)}</b> ${esc(p)}: ${esc(m)}`; return true; };
 
-  /* ---- warm-up: two tips, one tone, one Hán Việt word, then something from lessons already done ---- */
+  /* ---- three short breaks inside a lesson: a character tip, tone or Hán Việt by turns, one question from a lesson already done ---- */
   function warmUp(e) {
-    const old = L.filter(x => x !== e && isDone(x)), q = mix(e.m).slice(0, 2).map(c => ['tip', c]);
-    const t = !e.id.startsWith('am-') && mix([...old, e].flatMap(x => x.m).filter(c => meo[c] && meo[c].t))[0]; if (t) q.push(['tone', t]);
-    if (HV.length && e.l > 1) q.push(['hv', HV[(L.indexOf(e) * 7 + new Date().getDate()) % HV.length]]);
+    const old = L.filter(x => x !== e && isDone(x)), q = mix(e.m || []).slice(0, 1).map(c => ['tip', c]);
+    const t = !e.id.startsWith('am-') && mix([...old, e].flatMap(x => x.m || []).filter(c => meo[c] && meo[c].t))[0]; const odd = L.indexOf(e) % 2; if (t && (odd || e.l === 1)) q.push(['tone', t]);
+    if (HV.length && e.l > 1 && !(t && odd)) q.push(['hv', HV[(L.indexOf(e) * 7 + new Date().getDate()) % HV.length]]);
     const here = [1, 3].map(b => old.find(x => x.pl === e.pl && x.i === e.i - b)), away = mix(old.filter(x => x.pl !== e.pl))[0];
-    for (const o of [...here, away]) if (o) { const s = mix([...o.st.ngu, ...o.st.viet].filter(x => x[0] === 'c' || x[0] === 'x' || x[0] === 'u'))[0]; if (s) q.push([...s, 'old']); }
+    for (const o of mix([...here, away].filter(Boolean)).slice(0, 1)) { const s = mix([...o.st.ngu, ...o.st.viet].filter(x => x[0] === 'c' || x[0] === 'x' || x[0] === 'u'))[0]; if (s) q.push([...s, 'old']); }
     return q;
   }
 
@@ -67,7 +67,8 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     tip: 'Đọc mẹo, hình dung ra hình, rồi chọn chữ khớp với hình ấy. Các chữ còn lại trông gần giống nên dễ nhầm.',
     tone: 'Dấu của âm Hán Việt gợi ý thanh điệu tiếng Trung. Nhìn dấu, đoán thanh, rồi bấm.',
     hv: 'Nhiều từ Hán Việt giữ đúng nghĩa trong tiếng Trung, một số thì lệch hẳn. Đoán nghĩa thật của từ này.',
-    intro: 'Đây là các dạng câu của bài thi HSK 3, câu hỏi do game tự đặt. Không bấm giờ, không chấm điểm.',
+    open: 'Xem chuyện hôm nay, rồi bấm “Tiếp”. Các câu hỏi phía sau đều xoay quanh chuyện này hoặc mẫu câu của buổi.',
+    mid: 'Nghỉ một nhịp, xem chuyện tới đâu rồi.',
     teach: 'Đọc phần giải thích, chạm vào từ để xem cách đọc và nghĩa, bấm loa để nghe từng ví dụ.',
     pair: 'Hai câu gần giống nhau, chỉ một câu đúng ngữ pháp. Câu kia là lỗi hay gặp khi dịch thẳng từ tiếng Việt.',
     c: 'Đọc nghĩa tiếng Việt trước, rồi chọn từ hợp với chỗ trống. Chọn sai thì chọn lại, không mất gì.',
@@ -111,27 +112,38 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     return k === 's' ? `${han(c)}<br>${esc(d)}` : '';
   }
   function guide(s, e, t) {
-    if (!window.help) return; const o = SRC[s[0] + s[1]] || (e.e.length ? e : null), why = reason(s, e), gram = o && !['tip', 'tone', 'hv', 'teach', 'y', 'write', 'ask', 'read'].includes(s[0]);
+    if (!window.help) return; const o = SRC[s[0] + s[1]] || (e.e.length ? e : null), why = reason(s, e), gram = o && !['tip', 'tone', 'hv', 'teach', 'y', 'write', 'ask', 'read', 'open', 'mid'].includes(s[0]);
     window.help.set({t, h: `<p>${HOW[s[0]]}</p>${gram ? `<p><b>Ngữ pháp liên quan:</b> ${mixed(o.g)}</p>${o.w.map(w => `<p>${mixed(w)}</p>`).join('')}` : ''}${why ? `<details><summary>Xem đáp án và giải thích</summary><p>${why}</p></details>` : ''}`});
   }
 
   function open(id, part, back) {
     const e = L.find(x => x.id === id); PY = e.l === 1; const K = e.pl, who = WHO[K], exam = e.id.startsWith('de-') && !e.e.length, doc = !!e.p;
-    const lead = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(lead[k] || []), ...e.st[k]].map(s => [k, s]);
-    const order = exam ? ['ngu', 'nghe', 'doc', 'viet', 'noi'] : doc ? ['doc', 'nghe', 'noi', 'ngu', 'viet'] : PARTS;
-    const steps = part ? of(part) : [...(exam ? [['khoi', ['intro']]] : warmUp(e).map(s => ['khoi', s])), ...order.flatMap(of)];
+    const first = {ngu: exam || doc ? [] : [['teach']], doc: doc ? [['read']] : []}, of = k => [...(first[k] || []), ...e.st[k]].map(s => [k, s]);
+    /* the whole lesson: the story opens, the kinds of question take turns, the story goes on half way.
+       An ordinary lesson keeps its spare questions (second cloze, second ordering, meaning by ear) for the single parts and for reviews. */
+    const whole = () => {
+      const spread = l => { const by = Object.values(l.reduce((o, s) => { (o[s[0]] = o[s[0]] || []).push(s); return o; }, {})); return l.map((s, j) => by.flatMap(b => b[j] ? [b[j]] : [])).flat(); };
+      const take = k => (exam || k === 'doc' ? spread(e.st[k]) : k === 'viet' && doc ? e.st.viet : e.st[k].filter((s, j, l) => s[0] === 'u' ? l.slice(0, j).filter(z => z[0] === 'u').length < 2 : s[0] !== 'h' && l.findIndex(z => z[0] === s[0]) === j)).map(s => [k, s]);
+      const turn = (exam ? ['nghe', 'doc', 'viet', 'noi'] : doc ? ['doc', 'nghe', 'noi', 'viet'] : ['ngu', 'nghe', 'noi', 'doc', 'viet']).map(take), rest = warmUp(e).map(s => ['khoi', s]), q = [];
+      if (doc || exam) rest.push(...mix(e.st.ngu.slice()).slice(0, 1).map(s => ['ngu', s])); const last = turn.flat().filter(x => x[1][0] === 'write');
+      for (let j = 0; turn.some(l => l[j]); j++) for (const l of turn) if (l[j] && l[j][1][0] !== 'write') q.push(l[j]);
+      rest.forEach((x, j) => q.splice(Math.round(q.length * (j + 1) / (rest.length + 1)), 0, x));
+      q.splice(Math.ceil(q.length / 2), 0, ['ke', ['mid']]);
+      return [['ke', ['open']], ...(exam ? [] : [[doc ? 'doc' : 'ngu', [doc ? 'read' : 'teach']]]), ...q, ...last];
+    };
+    const steps = part ? of(part) : whole();
     const tot = steps.length + 1; let n = 0, now = '';
     const end = () => {
       mark(e, part); snd.play('done'); scrollTo(0, 0);
-      const left = part && list.find(x => x.id === id).parts.find(x => !x.done), take = (doc ? e.p : e.e)[0];
-      frame(K, 1, 1, `<div class="one">${left ? V.talk(who, `Xong phần ${NAME[part]}. Còn phần ${left.n}, học tiếp hay để lát nữa cũng được.`) : panels(e.z) + (take ? `<div class="leaf"><p class="note" style="margin:0">Ghi vào vở</p><p class="han">${esc(join(take[0]))}</p><p class="mean">${esc(take[1])}</p></div>` : '')}<div class="row">${left ? `<button class="gobtn" id="mo">Học tiếp phần ${left.n}</button>` : ''}<button class="${left ? 'b o' : 'gobtn'}" id="bk">Xong</button></div></div>`, back);
+      const left = part && list.find(x => x.id === id).parts.find(x => !x.done);
+      frame(K, 1, 1, `<div class="one">${left ? V.talk(who, `Xong phần ${NAME[part]}. Còn phần ${left.n}, học tiếp hay để lát nữa cũng được.`) : panels(e.z)}<div class="row">${left ? `<button class="gobtn" id="mo">Học tiếp phần ${left.n}</button>` : ''}<button class="${left ? 'b o' : 'gobtn'}" id="bk">Xong</button></div></div>`, back);
       if (left) $('#mo').onclick = () => open(id, left.k, back); $('#bk').onclick = () => go(back);
     };
     const next = () => { if (n >= steps.length) { end(); return; } const [k, s] = steps[n]; now = k; ACT[s[0]](s, n + 1); guide(s, e, NAME[k]); scrollTo(0, 0); };
     const on = () => { n++; next(); };
     const show = (k, html) => frame(K, k, tot, `<div class="desk one">${html}</div>`, back);
     const foot = (t = 'Tiếp') => { const g = $('#go'); if (!g || $('#nx')) return; g.innerHTML = `<button class="gobtn" id="nx">${t}</button>`; $('#nx').onclick = on; $('#nx').scrollIntoView({block: 'nearest'}); };
-    const sure = ok => { const s = mix(SAY[who][ok ? 0 : 1])[0]; return old ? first(s) : s; };
+    const sure = ok => { const s = mix(SAY[who][ok ? 0 : 1])[0]; return plainGame ? lead(s) : s; };
     /* one question, several answers; a wrong one stays marked and the learner tries again */
     function choose(opts, right, why, done) {
       const box = $('#op');
@@ -171,7 +183,8 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
     }
 
     const ACT = {
-      intro(_, k) { show(k, `${head(esc(e.t))}${panels(e.a)}<div class="board book" style="padding-left:34px;margin-top:12px">${e.w.map(w => `<p>${mixed(w)}</p>`).join('')}</div><div class="row" id="go"></div>`); foot('Bắt đầu'); },
+      open(_, k) { show(k, `<h2 style="margin:0 0 10px">${esc(e.t)}</h2>${panels(e.a)}${exam ? `<p class="note">${e.w.map(mixed).join(' ')}</p>` : ''}<div class="row" id="go"></div>`); foot(); },
+      mid(_, k) { show(k, `${panels([e.b])}<div class="row" id="go"></div>`); foot('Rồi sao nữa'); },
       tip([, c], k) {
         const x = meo[c], opts = mix(x.a);
         show(k, `${head('mẹo này của chữ nào?')}<div class="board"><p style="font-size:19px;margin:0">${mixed(x.q.replace(/ Đó là chữ nào\?$/, ''))}</p></div>${V.talk(who, 'Nhớ hình trước, rồi hãy nhìn đáp án.')}${optHTML(opts, zi)}${WHY}`);
@@ -188,7 +201,8 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
         choose(opts, m, note(f ? `Từ này dễ gạt người Việt: “${esc(h)}” không cho ra nghĩa đúng. <b>${esc(z)}</b> là “${esc(m)}”.` : `Từ này giúp mình: “${esc(h)}” đúng là nghĩa ấy.`), () => hear(z));
       },
       teach(_, k) {
-        show(k, `${head(esc(e.t))}${panels(e.a)}<div class="board book" style="padding-left:34px;margin-top:12px"><h2 style="margin:0 0 6px">${mixed(e.g)}</h2>${e.w.map(w => `<p>${mixed(w)}</p>`).join('')}<ul class="lines" id="ln">${e.e.map(([z, v], j) => `<li><div><span class="zh">${words(z)}</span><span class="vi">${esc(v)}</span></div>${ear(j)}</li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div><div class="row" id="go"></div>`);
+        const cut = e.id.startsWith('am-') ? e.w.length : 1, main = e.w.slice(0, cut), more = e.w.slice(cut);
+        show(k, `${head(esc(e.t))}${part ? panels(e.a) : ''}<div class="board book" style="padding-left:34px;margin-top:12px"><h2 style="margin:0 0 6px">${mixed(e.g)}</h2>${main.map(w => `<p>${mixed(w)}</p>`).join('')}${more.length ? `<details><summary>Giảng thêm</summary>${more.map(w => `<p>${mixed(w)}</p>`).join('')}</details>` : ''}<ul class="lines" id="ln">${e.e.map(([z, v], j) => `<li><div><span class="zh">${words(z)}</span><span class="vi">${esc(v)}</span></div>${ear(j)}</li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div><div class="row" id="go"></div>`);
         $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.e[b.dataset.i][0]); }; foot('Tập thử');
       },
       pair([, ...b], k) {
@@ -235,7 +249,7 @@ window.makeLesson = ({data, meo, S, save, today, frame, soon, tell, cheer, esc: 
       o([, p, z, v], k) { say(k, 'nhìn tranh, kể một hai câu', panels([p]), 'Ai ở đâu, đang làm gì? Nói gì cũng được, miễn hợp với tranh.', z, v); },
       a([, q, v, tip, z], k) { say(k, 'trả lời câu hỏi', `<div class="board" style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;margin-bottom:10px"><div><p class="zh" id="qz" style="margin:0">${words(q)}</p><span class="vi">${esc(v)}</span></div><span id="lis">${ear(0)}</span></div>`, tip, z, 'Đây chỉ là một cách trả lời. Câu trả lời của bạn có thể khác.'); $('#lis').onclick = () => hear(q); $('#qz').onclick = lookUp; soon(() => hear(q), 350); },
       read(_, k) {
-        show(k, `${head(esc(e.t))}${panels(e.a)}<div class="board book" style="padding-left:34px;margin-top:12px"><ul class="lines" id="ln">${e.p.map(([z, v], j) => `<li><div><span class="zh">${words(z)}</span><span class="vi" hidden>${esc(v)}</span></div>${ear(j)}</li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div><div class="row"><button class="b o" id="vi">Hiện nghĩa cả đoạn</button><span id="go"></span></div>`);
+        show(k, `${head(esc(e.t))}${part ? panels(e.a) : ''}<div class="board book" style="padding-left:34px;margin-top:12px"><ul class="lines" id="ln">${e.p.map(([z, v], j) => `<li><div><span class="zh">${words(z)}</span><span class="vi" hidden>${esc(v)}</span></div>${ear(j)}</li>`).join('')}</ul><p class="gloss" id="gl" aria-live="polite">${HINT}</p></div><div class="row"><button class="b o" id="vi">Hiện nghĩa cả đoạn</button><span id="go"></span></div>`);
         $('#ln').onclick = ev => { if (lookUp(ev)) return; const b = ev.target.closest('.ear'); if (b) hear(e.p[b.dataset.i][0]); };
         $('#vi').onclick = () => { document.querySelectorAll('.vi').forEach(x => x.hidden = false); $('#vi').remove(); }; foot('Đọc xong rồi');
       },

@@ -39,7 +39,7 @@ textarea,input,select{background:var(--bg);border:2px solid var(--pen);border-ra
 .who{display:block;border:2.5px solid var(--pen);border-radius:5px 8px 6px 9px;background:var(--air)}
 
 /* someone beside you */
-.talk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
+.talk:has(.msg:empty){visibility:hidden}.talk{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;margin:12px 0}
 .talk .who{width:52px;height:64px}
 .bubble{position:relative;background:var(--bg);border:2.5px solid var(--pen);border-radius:12px 9px 14px 8px;padding:7px 12px 9px;min-height:62px}
 .bubble::before{content:"";position:absolute;left:-9px;top:24px;width:14px;height:14px;background:var(--bg);border:solid var(--pen);border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
@@ -128,7 +128,7 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .past{display:flex;flex-wrap:wrap;gap:8px}
 
 /* outdoor games: a painted stage with things to touch */
-.clue{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 8px;font-size:21px;line-height:1.3}.clue small{flex:1 0 100%;font-size:14px;color:var(--mute)}.clue span{font-size:16px;color:var(--mute)}.clue .han{font-size:28px}
+.clue{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 8px;font-size:21px;line-height:1.3}.clue .py,.shell i,.crest .py,.opts .py{font-style:normal;font-family:inherit;color:var(--mute);font-size:15px}.shell i{position:absolute;left:0;right:0;top:12px;font-size:12px;text-align:center}.crest .py{display:block;font-size:19px;line-height:1.2;text-align:center}.clue small{flex:1 0 100%;font-size:14px;color:var(--mute)}.clue span{font-size:16px;color:var(--mute)}.clue .han{font-size:28px}
 .stage{position:relative;height:clamp(270px,48vh,460px);overflow:hidden;border:2.5px solid var(--pen);border-radius:4px 9px 5px 10px;touch-action:none;user-select:none;-webkit-user-select:none}
 .stage:not(.ran){touch-action:pan-y}.lean .y:disabled{opacity:1}.stage .bk{position:absolute;inset:0;width:100%;height:100%}.stage button{position:absolute;translate:-50% -50%;border:0;background:none;padding:0;cursor:pointer;color:#22303b}
 .torch{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 58px,#052039d9 118px)}.up .torch{opacity:0;transition:opacity .4s}
@@ -170,7 +170,7 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .hlp,.strip .hlp,#sea .top .hlp{font:900 24px/1 "Be Vietnam Pro",sans-serif;color:var(--ink)}
 .ask-sheet{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 48px);overflow:auto;border:3px solid var(--pen);border-radius:12px 16px 11px 15px;background:var(--bg);color:var(--ink);padding:16px 18px 20px}
 .ask-sheet::backdrop{background:rgb(20 30 40/.45)}
-.ask-sheet .head{display:flex;align-items:center;gap:12px;justify-content:space-between;position:sticky;top:-16px;background:var(--bg);margin:-16px 0 0;padding:14px 0 8px;z-index:1}.ask-sheet h2{margin:0}.ask-sheet h3{margin:18px 0 6px;font-size:19px}
+.ask-sheet .head{display:flex;align-items:center;gap:12px;justify-content:space-between;position:sticky;top:-16px;background:var(--bg);margin:-16px 0 0;padding:14px 0 8px;z-index:1}.ask-sheet .head .b{flex:none}.ask-sheet h2{margin:0}.ask-sheet h3{margin:18px 0 6px;font-size:19px}
 .ask-sheet ul,.plan{margin:0;padding-left:20px}.ask-sheet li,.plan li{margin:6px 0}
 .why{margin:6px 0 10px}.why .chr{font-size:54px;font-weight:900;line-height:1.1}.why p{margin:8px 0}
 .ask-sheet details{border:2px solid var(--line);border-radius:9px;padding:0 12px;margin:10px 0}.ask-sheet details[open]{padding-bottom:10px}.ask-sheet summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer}.ask-sheet summary::before{content:"▸";margin-right:8px}.ask-sheet details[open]>summary::before{content:"▾"}
@@ -180,3 +180,15 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .lv button{text-align:left}.lv small{display:block;font-weight:500;opacity:.8}.lv [aria-pressed=true]{outline:3px solid var(--roof);outline-offset:2px}
 @media(max-width:859px){.coach{bottom:calc(84px + env(safe-area-inset-bottom))}body.lesson .coach{bottom:12px}}
 @media(max-width:560px){.first{display:block}.first button{margin-top:8px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:420px;margin:0 0 12px}.pair button{display:grid;justify-items:center;gap:4px;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--panel);color:var(--ink);font:700 16px/1.3 "Be Vietnam Pro",sans-serif;padding:8px;cursor:pointer}.pair svg{height:104px}.pair [aria-pressed=true]{outline:4px solid var(--roof);outline-offset:2px}.ask2{margin:12px 0 8px;font-weight:700}
+/* today in the village */
+.hap{display:grid;border:2.5px solid var(--pen);border-radius:10px 14px 9px 13px;background:var(--panel);overflow:hidden;margin:0 0 14px}.hap>div{padding:12px 14px 14px}.hap h2{margin:0 0 4px}.hap p{margin:0 0 10px}.hap .note{margin:0 0 2px}
+.pic{border:0;border-bottom:2.5px solid var(--pen);padding:0;background:none;cursor:pointer;display:block;width:100%}.pic svg{display:block;width:100%;height:auto;aspect-ratio:2/1}
+@media(min-width:760px){.hap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.pic{border:0;border-right:2.5px solid var(--pen)}.pic svg{height:100%;aspect-ratio:auto;min-height:230px}.hap>div{align-self:center;padding:18px 24px}}
+.sub{margin-top:12px}.sub>summary{color:var(--mute);font-size:15px;min-height:40px;display:flex;align-items:center;cursor:pointer}.sub>summary::before{content:"▸";margin-right:8px}.sub[open]>summary::before{content:"▾"}
+.cnt.ok{background:var(--mint);bottom:46px;right:4%}.nextup{margin:16px 0 0}
+/* who is who */
+.hello{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;border:2.5px dashed var(--pen);border-radius:10px 13px 9px 12px;background:var(--mint);padding:9px 12px;margin:0 0 10px;color:var(--ink);font-size:16px;line-height:1.4}.hello .who{width:52px;height:64px;margin:0!important;justify-self:start}.hello p{margin:3px 0 0}.tps .hello{margin:0}
+.tp [data-k],.talk [data-k],.hello [data-k]{cursor:pointer}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px;margin-top:10px}.whob{border:0;background:none;padding:0;font:600 14px/1.25 inherit;font-family:inherit;color:inherit;display:grid;justify-items:center;gap:5px;text-align:center}button.whob{cursor:pointer}.whob .who{width:72px;height:88px}.whob>*{pointer-events:none}.dimmed{color:var(--mute);font-weight:400}.dimmed .who{background:none;border-style:dashed}.dimmed .who *{fill:var(--line)!important;stroke:none!important}
+.whocard{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}.whocard .bust{width:110px;height:auto}.whocard p{margin:0 0 8px}

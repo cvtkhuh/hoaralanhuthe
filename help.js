@@ -3,14 +3,14 @@
    spoken by the villagers: a short walk round the map, one hello in every place, one line before each activity.
    Also the learner's level: chosen from a list or suggested by a few questions, changed any time in Rương đồ.
    What was seen is kept in S.game.vg as g_<key>; g_tat = no more hints, g_lai = show them all again. The level is S.game.lv (levels already known). */
-window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, speak, mix, info, about, $}) => {
+window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, speak, mix, info, about, walk: walk2, walking, $}) => {
   const H = s => window.hero.html(s), vg = () => S.game.vg;
   /* times, because devices keep the larger number: "once more from the start" is a newer time, not an erased one */
   const since = k => (vg()['g_' + k] || 0) > (vg().g_lai || 0), seen = k => since('tat') || since(k), mark = k => { if (!since(k)) { vg()['g_' + k] = Date.now(); save(); } };
 
   /* who says hello at the first visit, and what the place is for */
   const HOW = {
-    home: ['ong', ['Mục Hôm nay xếp sẵn việc theo thứ tự. Làm từ trên xuống là đủ khoảng 30 phút.', 'Nút đỏ là việc nên làm ngay bây giờ.', 'Bảy biển tên trên bản đồ là bảy nơi. Nơi nào cũng có bài học đủ ngữ pháp, nghe, nói, đọc, viết, mỗi nơi một chủ đề, thêm vài việc để chơi.', 'Số trên biển là số từ đang chờ. “mới” là hôm nay ở đó có chuyện mới.']],
+    home: ['ong', ['Bức tranh đầu trang là chuyện hôm nay trong làng. Ghé xem, hoặc cứ đi chơi đâu tuỳ thích.', 'Bảy biển tên trên bản đồ là bảy nơi. Nơi nào cũng có người để gặp, có chuyện để nghe, có việc để chơi. Bài học nằm trong các chuyện ấy.', 'Việc trong ngày gom lại những gì nên làm hôm nay, khoảng nửa tiếng. Muốn học thẳng thì bấm Vào ở đó.', 'Số trên biển là số từ đang chờ. “mới” là hôm nay ở đó có chuyện mới.']],
     nha: ['ong', ['Nhà ông có bài học về nhà cửa và bữa cơm.', 'Cuốn sổ của ông giữ mọi từ con đã học. Từ nào sắp quên thì nhoè đi, con viết lại là rõ. Ngày nào cũng nên ghé đây trước.']],
     sach: ['van', ['Tiệm sách có bài học về chuyện học hành và kể chuyện.', 'Đọc cùng Văn là vài câu ngắn mỗi ngày. Chạm vào từ chưa biết để xem nghĩa.']],
     tra: ['vu', ['Quán trà có bài học về mua bán và hẹn bạn.', 'Mỗi ngày Vũ kể một bộ thủ, tức là một gốc chữ. Biết gốc thì gặp chữ lạ cũng đoán được.', 'Gốc dừa là chỗ trò chuyện với bạn bằng tiếng Trung.']],
@@ -19,7 +19,7 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
     ben: ['den', ['Bến thuyền có bài học về đi lại và giờ giấc.', 'Câu chữ là ra khơi ghép chữ: bộ thủ làm mồi, nửa chữ còn lại là con cá.', 'Bộ đàm là để luyện tai: nghe rồi viết lại.']],
     nui: ['tu', ['Trên núi có bài học về mùa, cây cối và chợ.', 'Nhảy dù là ghép chữ từ hai phần, gợi nghĩa và gợi âm.', 'Hái rau là tìm các chữ có chung một gốc.']],
     so: ['tu', ['Gõ chữ, pinyin, âm Hán Việt hoặc nghĩa để tra.', 'Chữ hay sai gom về đây, bấm vá lưới để viết lại một lượt.', 'Bên dưới là các bộ thủ, cặp chữ dễ nhầm và họ chữ cùng âm. Chạm vào dòng tên để mở.']],
-    cai: ['hai', ['Đổi màu của làng, đổi tên, đổi trình độ, chọn số từ mới mỗi ngày.', 'Xem lại mở đầu và hướng dẫn cũng ở đây.', 'Nên copy bản sao lưu thỉnh thoảng, để đổi máy không mất tiến độ.']],
+    cai: ['hai', ['Đổi màu của làng, đổi tên, đổi trình độ, chọn số từ mới mỗi ngày.', 'Xem lại mở đầu hoặc dạo lại quanh làng cũng từ đây.', 'Nên copy bản sao lưu thỉnh thoảng, để đổi máy không mất tiến độ.']],
     bac: ['den', ['Chọn dòng gần đúng nhất. Chưa chắc thì bấm thử sức, vài câu thôi và bỏ qua được.', 'Chọn sai cũng không sao, đổi lại lúc nào cũng được. Từ và chữ đã học vẫn giữ nguyên.']],
     cuon: ['ong', ['Nhìn pinyin và nghĩa, viết từng nét vào ô bằng ngón tay hoặc chuột.', 'Bí thì bấm Gợi ý để hiện nét mờ, hoặc Xem đáp án. Từ đó mai sẽ quay lại.', 'Viết đúng thì từ quay lại sau 1, 3, 7, 14, 30 rồi 60 ngày.']],
     cat: ['na', ['Mỗi chữ có bốn bước: xem nét, đồ hai lần, rồi tự nhớ mà viết.', 'Đọc phần cấu tạo và mẹo nhớ ở dưới trước khi viết, nhớ nhanh hơn nhiều.', 'Đã biết chữ này rồi thì bấm Bước tiếp.']],
@@ -55,7 +55,7 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
     if (c && c.h) q = `<h3>${H(esc(c.t || 'Câu này'))}</h3><div class="why">${H(c.h)}</div>`;
     else if (c && c.c) { const x = c.w && c.w.length > 1 && info(c.w), l = (x && x.p ? `<p><b class="han" style="font-size:26px">${esc(c.w)}</b> ${esc(x.p)}: ${esc(x.m)}</p>` : '') + c.c.map(z => `<div class="why">${about(z)}</div>`).join(''), say = `<button class="b o" data-say="${esc(c.w || c.c.join(''))}">Nghe</button>`;
       q = `<h3>Câu này</h3>${c.q ? `<p>${H(esc(c.q))}</p>` : ''}${c.open ? l + say : `<details><summary>Xem đáp án và vì sao</summary>${l}${say}</details>`}`; }
-    dlg.innerHTML = `<div class="head"><h2 id="hpt">${esc(nameOf(k))}</h2><button class="b o" data-x>Đóng</button></div>${q}<h3>Cách ${['home', ...V.TOWN, 'so', 'cai', 'bac'].includes(k) ? 'dùng nơi này' : 'chơi'}</h3><ul>${lines(k)}</ul>${busy ? '' : '<div class="row"><button class="b o" data-tour>Xem lại hướng dẫn từ đầu</button></div>'}`;
+    dlg.innerHTML = `<div class="head"><h2 id="hpt">${esc(nameOf(k))}</h2><button class="b o" data-x>Đóng</button></div>${q}<h3>Cách ${['home', ...V.TOWN, 'so', 'cai', 'bac'].includes(k) ? 'dùng nơi này' : 'chơi'}</h3><ul>${lines(k)}</ul>${busy ? '' : '<div class="row"><button class="b o" data-tour>Dạo lại quanh làng</button></div>'}`;
     dlg.showModal(); dlg.scrollTop = 0; window.snd.play('page');
   }
   document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-help]'); if (b) sheet(); });
@@ -75,24 +75,22 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
     draw();
   }
   const TOUR = () => [
-    ['ong', 'Demian đây rồi. Để ông chỉ cho mấy chỗ trong làng, nhanh thôi.', '.now'],
-    ['ong', 'Mỗi ngày con cứ theo mục Hôm nay, từ trên xuống. Đủ khoảng nửa tiếng là nghỉ được.', '.day'],
-    ['na', 'Còn đây là bản đồ! Nơi nào cũng có bài học và trò chơi, chị thích ghé đâu trước cũng được.', '#vil'],
-    ['tu', 'Chữ nào hay sai thì nằm trong Sổ chữ. Quên chữ gì cứ vào đó tra.', '#nav [data-v=so]'],
-    ['van', 'Bí ở đâu thì bấm dấu hỏi. Nó luôn nằm ở góc này, kể cả giữa bài học.', 'header [data-help]']];
-  const again = () => { vg().g_lai = Date.now(); save(); go('home'); };
+    ['ong', 'Mỗi ngày trong làng có một chuyện. Con ghé xem, hoặc cứ đi chơi đâu tuỳ thích.', '.hap'],
+    ['na', 'Muốn gặp ai thì chạm vào nhà người đó. Em hay ở bãi biển nha!', '#vil'],
+    ['ong', 'Còn mấy việc này giúp ông chép lại cuốn sổ. Lúc nào rảnh thì làm, nửa tiếng là xong cả.', '.day'],
+    ['van', 'Không biết chơi thế nào thì bấm dấu hỏi. Nó luôn nằm ở góc này.', 'header [data-help]']];
+  const again = () => { vg().g_lai = Date.now(); save(); if (walk2) walk2(); else go('home'); };
 
   /* called after every page and every lesson screen is drawn */
   function page(v) {
     ctx = null; lesson = false; place = v; quiet();
-    if (v === 'home') { if (!seen('home') && vg().intro) walk(TOUR(), () => mark('home')); return; }
+    if (v === 'home') { if (!walking() && !seen('home') && vg().intro) walk(TOUR(), () => mark('home')); return; }
     if (seen(v) || !HOW[v]) return;
-    if (V.TOWN.includes(v)) { mark(v); walk([[HOW[v][0], HOW[v][1].join(' '), '']], () => {}); }
-    else if (v === 'khoi' || v === 'so') note(v);
+    if (v === 'khoi' || v === 'so') note(v);
   }
   function screen(k, view) {
     ctx = null; quiet(); place = lesson ? 'bai-hoc' : k === 'luoi' ? 'cuon' : view === 'so' ? 'ke' : HOW[view] ? view : 'home';
-    if (['cuon', 'cat', 'ke', 'bai-hoc', 'nghe'].includes(place) && !seen(place)) note(place);
+    if (['cuon', 'cat', 'ke', 'nghe'].includes(place) && !seen(place)) note(place);
   }
   /* one line before an activity met for the first time; it stays out of the way of the exercise */
   function note(k) {
@@ -119,7 +117,7 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
   const known = () => { if (LES && S.game.lv === undefined && !vg().g_bac && [S.cards, S.mat.c, S.mat.rad].some(o => Object.keys(o).length)) LES.skip(1); };
   function level() {
     const cur = S.game.lv;
-    $('#app').innerHTML = `<div class="two"><div>${V.talk('den', cur === undefined ? 'Trước khi đi, cho chú hỏi: cháu biết tiếng Trung đến đâu rồi?' : 'Cháu tiến bộ rồi hả? Để chú xếp lại hải trình.')}
+    $('#app').innerHTML = `<div class="two"><div>${V.talk('den', cur === undefined ? 'Cháu cứ nói thật. Chú cũng chỉ biết dăm câu thôi mà. Cháu biết tiếng Trung đến đâu rồi?' : 'Cháu tiến bộ rồi hả? Để chú xếp lại hải trình.')}
       ${TEST ? '<div class="card" style="margin-top:14px"><h2>Chưa chắc mình ở đâu?</h2><p>Làm thử vài câu, từ dễ đến khó. Không chấm điểm, dừng lúc nào cũng được.</p><button class="b r" id="ts">Thử sức</button></div>' : ''}</div>
       <div><h2 class="dayh">Chọn dòng gần đúng nhất</h2><div class="opts lv" id="lv">${LV.map(([a, b], i) => `<button data-n="${i}" aria-pressed="${cur === i}">${a}<small>${b}</small></button>`).join('')}</div><div class="row"><button class="b o" id="lt">Để sau</button></div></div></div>`;
     $('#lv').onclick = e => { const b = e.target.closest('button'); if (b) told(+b.dataset.n); };
@@ -153,7 +151,7 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
     };
     next();
   }
-  const card = () => `<div class="card" id="lvc"><h2>Trình độ và hướng dẫn</h2><p>${S.game.lv === undefined ? 'Bạn chưa chọn trình độ. Từ mới đang lấy theo mục Chữ mang ra bãi cát.' : `Bạn đang ở mức: <b>${LV[S.game.lv][0]}</b>.`}</p><div class="row"><button class="b r" id="lb">Đổi trình độ</button><button class="b o" id="gb">Xem lại hướng dẫn</button></div></div>`;
+  const card = () => `<div class="card" id="lvc"><h2>Trình độ và hướng dẫn</h2><p>${S.game.lv === undefined ? 'Bạn chưa chọn trình độ. Từ mới đang lấy theo mục Chữ mang ra bãi cát.' : `Bạn đang ở mức: <b>${LV[S.game.lv][0]}</b>.`}</p><div class="row"><button class="b r" id="lb">Đổi trình độ</button><button class="b o" id="gb">Dạo lại quanh làng</button></div></div>`;
   const bind = () => { $('#lb').onclick = () => go('bac'); $('#gb').onclick = again; };
   return {page, screen, level, known, card, bind, quiet, seen, inLesson: () => { lesson = true; }, set: o => { ctx = o; }, get lv() { return S.game.lv; }};
 };

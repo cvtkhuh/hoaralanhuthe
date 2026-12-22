@@ -11,7 +11,10 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
   const HELLO = {sach: ['Mình vừa dịch thêm vài câu. Demian đọc thử nhé?', 'Hôm nay đọc đủ rồi. Ngồi chơi, hoặc lật lại trang cũ.'], vo: ['Vào sàn đi em. Chào đã, rồi tập.', 'Hôm nay tập đủ rồi. Muốn ôn bài cũ thì cứ lên sàn.'], dua: ['Ngồi đi mày. Hôm nay nói tiếng Trung nhé!', 'Mai lại ra đây nhé. Giờ kể lại chuyện cũ cũng được.']};
   const ABOUT = {sach: 'Đọc vài câu ngắn, chạm vào từ chưa biết để xem nghĩa, rồi trả lời một câu.', vo: 'Mỗi buổi một loại nét, ba chữ. Viết đúng một nét thì trống đánh một tiếng. Trống chờ bạn, không giục.', dua: 'Nghe bạn hỏi bằng tiếng Trung rồi chọn câu đáp cho hợp.'};
   const EAR = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12H10L17 5V27L10 20H4Z" fill="var(--gold)" stroke="var(--pen)" stroke-width="2" stroke-linejoin="round"/><path d="M21 11Q25 16 21 21M25 7Q32 16 25 25" fill="none" stroke="var(--pen)" stroke-width="2" stroke-linecap="round"/></svg>';
-  const join = s => s.replace(/ /g, ''), words = s => s.split(' ').map(w => { const m = w.match(/[一-鿿]+/); if (!m) return esc(w); const [a, b] = w.split(m[0]); return `${esc(a)}<button data-w="${m[0]}">${m[0]}</button>${esc(b)}`; }).join('');
+  const join = s => s.replace(/ /g, ''), low = () => (S.game.lv !== undefined && S.game.lv < 2);
+  /* below HSK 2 every word carries its sound */
+  const ruby = w => low() && GLOSS[w] ? `<ruby>${w}<rt style="font:500 12px/1.3 'Be Vietnam Pro',sans-serif">${esc(GLOSS[w][0])}</rt></ruby>` : w, opt = s => low() ? s.split(' ').map(w => esc(w).replace(/[一-鿿]+/g, ruby)).join(' ') : esc(join(s));
+  const words = s => s.split(' ').map(w => `<span style="white-space:nowrap">${esc(w).replace(/[一-鿿]+/g, m => `<button data-w="${m}">${ruby(m)}</button>`)}</span>`).join(low() ? ' ' : '<wbr>');
   const panels = l => `<div class="tps n${l.length}">${l.map(V.panel).join('')}</div>`;
   /* for the sheet behind "?": the words of a line, each with its sound and meaning */
   const gloss = l => [...new Set(l.flatMap(s => s.match(/[一-鿿]+/g) || []))].filter(w => GLOSS[w]).map(w => `<b class="han">${esc(w)}</b> ${esc(GLOSS[w][0])}: ${esc(GLOSS[w][1])}`).join('<br>');
@@ -96,13 +99,13 @@ window.makeLife = ({data, S, save, today, frame, soon, tell, cheer, esc, V, go, 
     const next = () => {
       if (n >= e.s.length) { end(); return; }
       const [who, z, v, ...o] = e.s[n], opts = [0, 2, 4].map(i => [Math.random(), o[i], o[i + 1], i === 0]).sort((a, b) => a[0] - b[0]), bg = e.a[0][0];
-      frame('dua', n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" hidden>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
-        <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${esc(join(x[1]))}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, 'dua');
+      frame('dua', n, e.s.length, `<div class="desk one"><div class="scene ask">${V.panel([bg, who + ' hai', who, '']).replace(/<figcaption>.*<\/figcaption>/, `<figcaption><div style="display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:center"><div><b>${V.NAME[who]}</b><br><span class="zh" id="zh">${words(z)}</span><span class="vi" id="qv" ${low() ? '' : 'hidden'}>${esc(v)}</span></div><button class="ear" id="er" aria-label="Nghe lại">${EAR}</button></div></figcaption>`)}</div>
+        <p class="gloss" id="gl" aria-live="polite">Chạm vào từ chưa biết để xem nghĩa.</p><div class="opts say" id="op">${opts.map((x, i) => `<button data-i="${i}">${opt(x[1])}</button>`).join('')}</div>${V.talk(who)}<div class="row" id="go"></div></div>`, 'dua');
       hint('Câu này', `<p>${gloss([z, ...opts.map(x => x[1])])}</p><details><summary>Xem đáp án và vì sao</summary><p>Câu hỏi nghĩa là: ${esc(v)}</p>${opts.map(x => `<p>${x[3] ? '<b>Hợp:</b> ' : ''}<span class="han">${esc(join(x[1]))}</span><br>${esc(x[2])}</p>`).join('')}</details>`);
       const say = () => hear(z); $('#er').onclick = say; $('#zh').onclick = lookUp; soon(say, 350);
       $('#op').onclick = ev => {
         const b = ev.target.closest('button'); if (!b || b.disabled) return; const x = opts[b.dataset.i]; b.disabled = true;
-        b.innerHTML = `${esc(join(x[1]))}<small>${esc(x[2])}</small>`;
+        b.innerHTML = `${opt(x[1])}<small>${esc(x[2])}</small>`;
         if (!x[3]) { b.className = 'n'; tell(V.pick(who, false), 'bad'); return; }
         b.className = 'y'; for (const q of $('#op').children) q.disabled = true; $('#qv').hidden = false; cheer(b); tell(V.pick(who, true), 'good'); soon(() => hear(x[1]), 500);
         $('#go').innerHTML = `<button class="gobtn" id="nx">${n + 1 < e.s.length ? 'Nói tiếp' : 'Xong chuyện'}</button>`; $('#nx').onclick = () => { n++; next(); scrollTo(0, 0); }; $('#nx').scrollIntoView({block: 'nearest'});

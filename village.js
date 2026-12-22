@@ -9,7 +9,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     sach: {n: 'Tiệm sách', job: 'học hành, kể chuyện', who: 'van', art: ['shop', 'van', 'van'], hi: 'Demian tới rồi à? Mình để dành cho bạn cái ghế cạnh cửa sổ.', do: ['doc']},
     tra: {n: 'Quán trà', job: 'mua bán, hẹn bạn', who: 'vu', art: ['tea', 'vu', 'vu'], hi: 'Trà vừa pha. Phong với bé Na đang ngồi ngoài gốc dừa đấy.', do: ['dua', 'ke']},
     vo: {n: 'Võ đường', job: 'sức khoẻ, thân thể', who: 'hanh', art: ['dojo', 'hanh', 'hanh'], hi: 'Cởi dép, cúi chào, rồi vào sàn.', do: ['net']},
-    bai: {n: 'Bãi biển', job: 'vui chơi, thời tiết', who: 'na', art: ['beach', 'hai na', 'na'], hi: 'Chị Demian ơi, triều rút rồi! Hôm nay mình chơi gì?', do: ['cat', 'song', 'ran']},
+    bai: {n: 'Bãi biển', job: 'vui chơi, thời tiết', who: 'na', art: ['beach', 'hai na', 'na'], hi: '{Chị|Anh} Demian ơi, triều rút rồi! Hôm nay mình chơi gì?', do: ['cat', 'song', 'ran']},
     ben: {n: 'Bến thuyền', job: 'đi lại, giờ giấc', who: 'den', art: ['pier', 'den', 'den'], hi: 'Gió nhẹ, sóng êm. Cháu ra khơi hay ngồi nghe đài với chú?', do: ['khoi', 'nghe']},
     nui: {n: 'Lên núi', job: 'mùa, cây cối, chợ', who: 'tu', art: ['field', 'tu hai', 'tu'], hi: 'Lên tới đây là khoẻ rồi. Nghỉ một lát hẵng hái.', do: ['rau', 'dinh']},
     // things to do, each inside one place; `ky` is the skill it trains
@@ -21,7 +21,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     nghe: {n: 'Bộ đàm', job: 'nghe rồi viết', ky: 'Nghe', who: 'den', art: ['radio', 'den', 'den'], in: 'ben'},
     dua: {n: 'Gốc dừa', job: 'trò chuyện với bạn', ky: 'Nghe, nói', who: 'phong', art: ['palm', 'phong vu', 'phong'], in: 'tra'},
     ke: {n: 'Vũ kể bộ thủ', job: 'một gốc chữ mỗi ngày', ky: 'Mặt chữ', who: 'vu', art: ['tea', 'vu', 'vu'], in: 'tra'},
-    doc: {n: 'Đọc cùng Văn', job: 'đọc đoạn ngắn', ky: 'Đọc', who: 'van', art: ['shop', 'van', 'van'], in: 'sach'},
+    doc: {get n() { return window.hero.text('Đọc cùng Văn'); }, job: 'đọc đoạn ngắn', ky: 'Đọc', who: 'van', art: ['shop', 'van', 'van'], in: 'sach'},
     net: {n: 'Trống và nét', job: 'viết theo nhịp', ky: 'Viết', who: 'hanh', art: ['dojo', 'hanh', 'hanh'], in: 'vo'},
     dinh: {n: 'Nhảy dù', job: 'ghép chữ giữa trời', ky: 'Mặt chữ', who: 'hanh', art: ['peak', 'hanh', 'hanh'], in: 'nui'},
     rau: {n: 'Hái rau', job: 'hái chữ theo gốc', ky: 'Mặt chữ', who: 'tu', art: ['field', 'tu', 'tu'], in: 'nui'},
@@ -34,7 +34,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
   PLACE.cai = PLACE.ruong;
   const TOWN = ['nha', 'sach', 'tra', 'vo', 'bai', 'ben', 'nui'];
   const SAY = {
-    na: {good: ['Đẹp quá chị Demian ơi!', 'Em cũng viết được rồi nè!', 'Huy Hùng suýt giẫm lên chữ đó.'], bad: ['Sóng xoá đi, mình viết lại nha.', 'Em cũng viết ngược hoài à.', 'Từ từ thôi chị.']},
+    na: {good: ['Đẹp quá {chị|anh} Demian ơi!', 'Em cũng viết được rồi nè!', 'Huy Hùng suýt giẫm lên chữ đó.'], bad: ['Sóng xoá đi, mình viết lại nha.', 'Em cũng viết ngược hoài à.', 'Từ từ thôi {chị|anh}.']},
     ong: {good: ['Chữ về sổ rồi đấy con.', 'Nét này giống ông viết hồi trẻ.', 'Ừ, đúng nó đấy.'], bad: ['Không sao, sổ còn nhiều trang.', 'Chữ này ông cũng hay quên.', 'Hồi trước ông viết mấy lần mới nhớ.']},
     den: {good: ['Nghe rõ. Ghi đúng.', 'Tai cháu thính đấy.', 'Tốt. Chú đọc tiếp nhé.'], bad: ['Gió to quá, nghe nhầm là thường.', 'Từ này nghe dễ lẫn thật.', 'Không vội. Đèn còn sáng lâu.']},
     tu: {good: ['Mắt lưới này chắc rồi.', 'Khéo tay đấy cháu.', 'Vậy là khỏi lọt nữa.'], bad: ['Lưới nào chẳng có lúc rách.', 'Mắt này để bà buộc tạm.', 'Chỗ này bà vá mấy lần rồi đấy.']},
@@ -45,7 +45,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     hai: {good: [''], bad: ['']}
   };
   const pick = (k, ok) => { const l = SAY[k][ok ? 'good' : 'bad']; return l[Math.floor(Math.random() * l.length)]; };
-  const talk = (k, text, cls) => `<div class="talk">${tale.face1(k)}<div class="bubble"><b>${window.hero.html(tale.NAME[k])}</b><div class="msg ${cls || ''}" id="msg" aria-live="polite">${window.hero.html(text || '')}</div></div></div>`;
+  const talk = (k, text, cls) => `<div class="talk">${tale.face1(k)}<div class="bubble"><b data-k="${k}">${window.hero.html(tale.NAME[k])}</b><div class="msg ${cls || ''}" id="msg" aria-live="polite">${window.hero.html(text || '')}</div></div></div>`;
   const scene = (p, text) => { const a = PLACE[p].art; return `<div class="scene">${tale.panel([a[0], a[1], a[2], text])}</div>`; };
 
   /* ---- icons, 32 x 32 ---- */
@@ -104,10 +104,10 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     ${at(20, 170, 36, tale.bust('ong'))}${at(130, 262, 36, tale.bust('vu'))}${at(354, 170, 36, tale.bust('van'))}${at(228, 262, 36, tale.bust('hanh'))}${at(60, 92, 34, tale.bust('tu'))}${at(98, 374, 36, tale.bust('na'))}${at(258, 340, 34, tale.bust('den'))}
     ${at(262, 384, 92, `<div class="bobs">${boatSvg}</div>`)}
     <div class="flakes" aria-hidden="true"></div>
-    ${TOWN.map(k => { const [x, y, w, h] = SPOT[k]; return `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt${typeof count[k] === 'number' ? '' : ' new'}">${count[k]}</i>` : ''}</button>`; }).join('')}
+    ${TOWN.map(k => { const [x, y, w, h] = SPOT[k]; return `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt${typeof count[k] === 'number' ? '' : count[k] === '✓' ? ' ok' : ' new'}">${count[k]}</i>` : ''}</button>`; }).join('')}
     <div class="on cat fig" data-k="muc" style="left:39%;top:86%;width:8%">${tale.bust('muc')}</div></div>`;
   /* every page is headed by its name on the map; an activity also shows the way back to its place */
   const AT = new Proxy({cai: 'ruong', home: 'lang'}, {get: (o, k) => o[k] || (PLACE[k] ? k : undefined)});
   const title = v => v === 'home' ? '' : `<div class="ptitle">${ICON[v] || ICON[PLACE[AT[v]].in]}<h2>${PLACE[AT[v]].n}</h2><span>${PLACE[AT[v]].job}</span>${PLACE[AT[v]].in ? `<button class="b o" data-up="${PLACE[AT[v]].in}">${PLACE[PLACE[AT[v]].in].n}</button>` : ''}</div>`;
-  return {AT, TOWN, title, PLACE, ICON, pick, talk, scene, map, face: tale.face1, NAME: tale.NAME, panel: tale.panel, back: tale.back, pose: tale.pose};
+  return {AT, TOWN, title, PLACE, ICON, pick, talk, scene, map, face: tale.face1, NAME: tale.NAME, panel: tale.panel, art: tale.art, back: tale.back, pose: tale.pose, choose: tale.choose};
 };
