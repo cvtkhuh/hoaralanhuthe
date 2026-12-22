@@ -16,25 +16,7 @@ window.makeSea = api => {
   const LIMIT = 18;
 
   /* ---- drawing: picture-book look, brown ink line, flat colour with one flat shadow ---- */
-  const O = 'stroke="var(--pen)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"', L = 'fill="none" stroke="var(--pen)" stroke-width=".85" stroke-linecap="round"';
-  /* the gouache look: flat fills become a light-to-shade wash with brush dabs on top; land, plants and sky
-     lose their outline, things people made keep a thin one. The washes read the colour set. */
-  const NATURE = {far: 0, hill: 'la', hilld: 'la', hille: 'la', grass: 'la', sand: 'co', sandd: 'co', sandl: 'co', rock: 'co', rockd: 'co', sea0: 0, sea1: 'song', sea2: 0}, MADE = {roof: 1, roofd: 1, trim: 1, trimd: 1, wood: 1, woodd: 1};
-  const brush = s => s.replace(/<path d="([^"]+)" fill="var\(--(\w+)\)"((?: [\w-]+="[^"]*")*)\/>/g, (m, d, k, rest) => {
-    if (/opacity|class/.test(rest) || !(k in NATURE || k in MADE)) return m;
-    const wash = `url(#g-${k})`, tex = k in MADE ? 'co' : NATURE[k];
-    return `<path d="${d}" fill="${wash}"${k in MADE ? rest : ''}/>${tex ? `<path d="${d}" fill="url(#p-${tex})"${tex === 'la' ? ' opacity=".62"' : k in MADE ? ' opacity=".4"' : ''}/>` : ''}`;
-  });
-  if (!document.getElementById('paints')) {
-    const wash = (k, a, b, c) => `<linearGradient id="g-${k}" x1=".2" y1="0" x2=".5" y2="1"><stop offset="0" style="stop-color:${a}"/><stop offset=".5" style="stop-color:${b}"/><stop offset="1" style="stop-color:${c}"/></linearGradient>`, m = (k, o, p) => `color-mix(in srgb,var(--${k}),${o} ${p}%)`;
-    const d = document.createElement('div'); d.id = 'paints'; d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
-    d.innerHTML = `<svg width="0" height="0"><defs>${Object.keys({...NATURE, ...MADE}).filter(k => !/^sea|far/.test(k)).map(k => wash(k, m(k, '#fff6c8', 26), `var(--${k})`, m(k, '#1d4a78', 24))).join('')}
-      ${wash('far', 'var(--far)', 'var(--far)', m('far', 'var(--airl)', 35))}<linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--air)"/><stop offset=".5" style="stop-color:var(--airm)"/><stop offset="1" style="stop-color:var(--airl)"/></linearGradient>
-      ${['sea0', 'sea1', 'sea2'].map(k => `<linearGradient id="g-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:${k === 'sea0' ? 'var(--sea0)' : 'var(--sea2)'}"/><stop offset="1" style="stop-color:${k === 'sea2' ? 'var(--sea1)' : 'var(--sea0)'}"/></linearGradient>`).join('')}
-      ${[['la', 120, 120], ['co', 150, 150], ['song', 400, 160]].map(([k, w, h]) => `<pattern id="p-${k}" width="${w}" height="${h}" patternUnits="userSpaceOnUse"><image href="art/${k}.webp" width="${w}" height="${h}" preserveAspectRatio="none"/></pattern>`).join('')}</defs></svg>`;
-    document.body.prepend(d);
-  }
-  const heaven = '<i class="gio"></i><i class="may"></i>';
+  const O = 'stroke="var(--pen)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"', L = 'fill="none" stroke="var(--pen)" stroke-width="1.5" stroke-linecap="round"';
   const man = (x, y) => `<g transform="translate(${x},${y})"><g class="man"><g class="rod"><path d="M24 24L85-46" fill="none" stroke="var(--pen)" stroke-width="5" stroke-linecap="round"/><path d="M24 24L84-45" fill="none" stroke="#a9693a" stroke-width="2" stroke-linecap="round"/><circle class="tip" cx="85" cy="-46" r="1.500" fill="var(--pen)"/></g>
     <path d="M-20 46Q-24 18-10 11Q2 7 13 12Q23 20 20 46Z" fill="#f4edd3" ${O}/><path d="M-20 46Q-23 24-14 15Q-10 32-4 46Z" fill="#cfd8c4"/><path d="M2 18Q4 30 3 44M-13 28Q-9 34-10 42" ${L}/>
     <path d="M9 17Q20 30 32 20L36 25Q24 41 6 32Z" fill="#f4edd3" ${O}/><circle cx="34" cy="20" r="4.6" fill="#f0b994" ${O}/>
@@ -48,21 +30,22 @@ window.makeSea = api => {
     `<path d="M70 128V6" stroke="var(--pen)" stroke-width="6" stroke-linecap="round"/><path d="M75 10Q146 48 110 114L75 120Z" fill="var(--roof)" ${O}/><path d="M66 12Q28 60 38 118L66 121Z" fill="var(--roofd)" ${O}/><path d="M75 44Q106 46 122 58M75 78Q100 78 122 84M64 46L44 58M65 82L37 88" ${L}/><path d="M12 118Q120 144 234 108Q214 171 172 174H70Q34 170 12 118Z" fill="var(--wood)" ${O}/><path d="M22 140Q120 163 222 134Q206 172 172 174H70Q40 171 22 140Z" fill="var(--trim)" ${O}/><path d="M22 140Q40 171 70 174H104Q58 164 44 146Z" fill="var(--trimd)"/>`,
     `<path d="M40 72H94V128H40Z" fill="#f4edd3" ${O}/><path d="M40 72H54V128H40Z" fill="#cfd8c4"/><path d="M32 63H102V75H32Z" fill="var(--roof)" ${O}/><path d="M58 86H70V102H58ZM76 86H88V102H76Z" fill="var(--trim)" ${O}/><path d="M46 62V30M46 32L66 40L46 47" fill="var(--roof)" ${O}/><path d="M8 114Q120 140 242 98Q222 174 176 177H64Q26 171 8 114Z" fill="var(--sea1)" ${O}/><path d="M20 144Q120 168 228 136Q208 177 176 177H64Q36 173 20 144Z" fill="var(--roof)" ${O}/><path d="M20 144Q36 173 64 177H100Q54 166 42 150Z" fill="var(--roofd)"/><path d="M14 128Q120 152 236 116" ${L}/>${eye(204, 124)}`,
     `<path d="M26 24Q110 2 196 42" ${L}/>${[[46, 17], [80, 14], [114, 17], [148, 24]].map(([x, y]) => `<circle cx="${x}" cy="${y + 7}" r="8" fill="var(--gold)" ${O}/>`).join('')}<path d="M26 22V122" stroke="var(--pen)" stroke-width="6" stroke-linecap="round"/><path d="M34 60H100V128H34Z" fill="#f4edd3" ${O}/><path d="M34 60H50V128H34Z" fill="#cfd8c4"/><path d="M44 38H88V58H44Z" fill="#f4edd3" ${O}/><path d="M38 32H94V42H38ZM26 54H108V65H26Z" fill="var(--trim)" ${O}/><path d="M56 76H70V93H56ZM78 76H92V93H78Z" fill="var(--gold)" ${O}/><path d="M4 110Q120 138 250 90Q228 176 178 179H60Q20 172 4 110Z" fill="#f4edd3" ${O}/><path d="M12 134Q120 162 240 120Q222 179 178 179H60Q28 174 12 134Z" fill="var(--roof)" ${O}/><path d="M12 134Q28 174 60 179H98Q48 168 34 142Z" fill="var(--roofd)"/>${eye(208, 118)}`];
-  const boat = l => brush(`<svg viewBox="0 0 260 186" aria-hidden="true">${man(l > 2 ? 138 : 128, l > 2 ? 78 : 86)}${HULL[l]}</svg>`);
+  const boat = l => `<svg viewBox="0 0 260 186" aria-hidden="true">${man(l > 2 ? 138 : 128, l > 2 ? 78 : 86)}${HULL[l]}</svg>`;
   const cloud = (x, y, s) => `<g transform="translate(${x},${y}) scale(${s})"><g class="drift"><path d="M-14 66Q-2 58 4 58Q-8 42 14 40Q8 18 32 20Q34-6 62 0Q88-10 95 16Q120 8 122 32Q148 28 145 50Q160 52 158 60Q172 60 182 66Q80 72-14 66Z" fill="var(--cloud)" ${O}/><path d="M4 60Q18 44 36 56Q46 34 68 50Q88 32 102 50Q124 38 134 56Q148 52 158 62Q172 62 180 66Q80 71-12 66Z" fill="var(--cloudd)"/><path d="M34 34Q42 26 50 32M74 22Q84 14 92 24M104 40Q112 32 120 38M52 52Q56 46 64 48" ${L}/></g></g>`;
   const gull = (x, y, s) => `<path transform="translate(${x},${y}) scale(${s})" d="M-14-5Q-6-10 0 0Q7-10 15-6Q8-4 0 4Q-7-4-14-5Z" fill="var(--panel)" stroke="var(--pen)" stroke-width="1"/>`;
   const hut = (x, y, c) => `<path d="M${x} ${y}V${y - 18}H${x + 34}V${y}Z" fill="#d9c9a0" ${O}/><path d="M${x - 5} ${y - 17}L${x + 6} ${y - 31}H${x + 30}L${x + 39} ${y - 17}Z" fill="${c}" ${O}/><path d="M${x + 12} ${y}V${y - 11}H${x + 20}V${y}" fill="var(--pen)"/>`;
   /* sky, sea floor and swell are still pictures in separate layers; what moves is a small layer of its own.
      --u is one unit of the 800-wide pictures, so the moving pieces keep their place at any size */
+  const SKY = [[1.1, 300, 96, 0], [1, 246, 120, .22], [1.5, 104, 84, .4], [1.25, 78, 104, .62], [1.4, 100, 92, .83]];   // scale, height above the horizon, seconds to cross, head start
   const GULLS = [[1, 170, 34, .1], [.8, 140, 41, .45], [1.1, 205, 29, .75], [.65, 118, 47, .9]];
   const cross = (cls, w, up, sec, at, inner) => `<div class="${cls}" style="width:calc(${w}*var(--u));bottom:calc(${up}*var(--u));animation-duration:${sec}s;animation-delay:-${(sec * at).toFixed(1)}s">${inner}</div>`;
   const weed = (x, d, s) => `<svg class="weed" style="left:calc(50% + ${x - 400}*var(--u));animation-duration:${s}s" viewBox="0 0 80 126"><path d="${d}" fill="var(--trim)" ${O}/></svg>`;
-  const scenery = brush(`<div class="bg" aria-hidden="true"><div class="sky">${heaven}
+  const scenery = `<div class="bg" aria-hidden="true"><div class="sky">${SKY.map(([s, up, sec, a]) => cross('cl', 200 * s, up, sec, a, `<svg viewBox="-16 -8 200 80">${cloud(0, 0, 1)}</svg>`)).join('')}
     <svg class="land" viewBox="0 0 800 400" preserveAspectRatio="xMidYMax slice"><path d="M-10 402V352Q70 300 150 316Q226 330 330 402Z" fill="var(--far)" ${O}/><path d="M-10 402V372Q60 348 130 360Q190 368 236 402Z" fill="var(--hilld)" ${O}/><path d="M20 376Q30 366 42 374M70 368Q82 358 94 368M120 374Q130 366 142 376M170 388Q178 380 188 388" ${L}/>${hut(176, 400, 'var(--trim)')}${hut(228, 401, 'var(--roof)')}<path d="M282 402L290 330M300 402L306 342M290 332L276 400M306 344L318 400" stroke="var(--pen)" stroke-width="3" stroke-linecap="round" fill="none"/>
     <path d="M524 404Q532 372 556 360Q580 344 626 342Q690 336 730 352Q780 362 812 372V404Z" fill="var(--rock)" ${O}/><path d="M524 404Q532 372 556 360Q566 380 560 404ZM620 343Q606 372 616 404H590Q584 366 598 346ZM706 346Q694 376 704 404H668Q664 370 680 342Z" fill="var(--rockd)"/><path d="M640 352L634 396M656 360L654 390M742 360L738 398M770 368L768 396M576 362L572 392" ${L}/>
     <path d="M592 344L600 246H636L645 343Q618 348 592 344Z" fill="#f4edd3" ${O}/><path d="M597.500 276.500H638.700L641.800 310H594.800Z" fill="var(--roof)" ${O}/><path d="M592 344L600 246H611L608 346Z" fill="#8fa9ad" opacity=".55"/><path d="M594 236H642V247H594Z" fill="var(--roof)" ${O}/><path d="M604 236V218H632V236Z" fill="var(--gold)" ${O}/><path d="M600 219Q604 202 618 200Q632 202 636 219Z" fill="var(--roof)" ${O}/><path d="M618 200V190M612 256V266M626 256V266M596 326H643" ${L}/></svg>
     <i class="beam"></i>${GULLS.map(([s, up, sec, a]) => cross('mew', 40 * s, up, sec, a, `<svg viewBox="-17 -13 34 22">${gull(0, 0, 1)}</svg>`)).join('')}</div>
-    <svg class="deep" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><rect y="-1400" width="800" height="1660" fill="var(--sea1)"/><rect y="250" width="800" height="360" fill="var(--sea2)"/><path d="M0 250Q120 226 240 250T480 250T800 244V600H0Z" fill="var(--sea3)"/><path d="M0 420Q150 396 300 420T560 418T800 410V600H0Z" fill="var(--sea4)"/>
+    <svg class="deep" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice"><rect y="-1400" width="800" height="2000" fill="var(--sea2)"/><path d="M0 250Q120 226 240 250T480 250T800 244V600H0Z" fill="var(--sea3)"/><path d="M0 420Q150 396 300 420T560 418T800 410V600H0Z" fill="var(--sea4)"/>
     <path d="M-10 604V540Q60 500 130 524Q190 540 240 566Q330 590 430 570Q520 548 580 520Q660 492 720 520Q770 530 812 516V604Z" fill="var(--rockd)" ${O}/><path d="M60 604Q70 556 104 516Q124 560 112 604ZM600 604Q604 548 640 506Q664 552 650 604Z" fill="var(--rockd)"/><path d="M40 560L36 590M150 550L146 588M690 530L686 580M740 544L738 584" ${L}/>
     <path d="M546 556Q528 532 536 508M546 556Q552 528 566 520M541 536Q528 530 524 520" stroke="var(--pen)" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M546 556Q528 532 536 508M546 556Q552 528 566 520M541 536Q528 530 524 520" stroke="#d9574f" stroke-width="6" stroke-linecap="round" fill="none"/>
     </svg>
@@ -70,7 +53,7 @@ window.makeSea = api => {
     <div class="shade"><svg viewBox="0 0 60 30"><path d="M2 15Q14 2 34 8Q42 11 46 14L58 4Q54 15 58 27L46 17Q36 27 22 26Q10 25 2 15Z" fill="var(--sea4)"/></svg></div><div class="shade b"><svg viewBox="0 0 60 30"><path d="M2 15Q14 2 34 8Q42 11 46 14L58 4Q54 15 58 27L46 17Q36 27 22 26Q10 25 2 15Z" fill="var(--sea4)"/></svg></div>
     ${[[12, 9, 0], [27, 6, 3], [46, 10, 5.5], [63, 7, 1.5], [78, 9, 4], [90, 6, 6.5]].map(([x, s, d]) => `<i class="bub" style="left:${x}%;width:${s}px;height:${s}px;animation-delay:-${d}s"></i>`).join('')}
     <svg class="swell back" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 12Q25 2 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12T450 12T500 12T550 12T600 12T650 12T700 12T750 12T800 12V30H0Z" fill="var(--sea0)"/></svg><svg class="swell" viewBox="0 0 800 30" preserveAspectRatio="none"><path d="M0 12Q25 2 50 12T100 12T150 12T200 12T250 12T300 12T350 12T400 12T450 12T500 12T550 12T600 12T650 12T700 12T750 12T800 12V30H0Z" fill="var(--sea1)"/></svg>
-    <svg class="foam" viewBox="0 0 800 40" preserveAspectRatio="xMidYMin slice"><path d="M30 10Q50 2 70 10M150 20Q172 12 190 20M250 8Q272 0 292 8M430 18Q450 10 470 18M560 9Q580 1 602 9M690 20Q712 12 732 20" fill="none" stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"/></svg></div>`);
+    <svg class="foam" viewBox="0 0 800 40" preserveAspectRatio="xMidYMin slice"><path d="M30 10Q50 2 70 10M150 20Q172 12 190 20M250 8Q272 0 292 8M430 18Q450 10 470 18M560 9Q580 1 602 9M690 20Q712 12 732 20" fill="none" stroke="var(--cloud)" stroke-width="3" stroke-linecap="round"/></svg></div>`;
   /* a fish that carries strokes; red strokes = the bait already joined */
   const fishSvg = (skin, id, label) => `<svg viewBox="-3 0 226 124" role="img" aria-label="${esc(label || 'cá')}"><g class="tail"><path d="M174 62Q196 28 217 18Q207 60 217 106Q196 98 174 62Z" fill="${SKIN[skin][1]}" ${O}/><path d="M205 34L188 58M206 88L188 67" ${L}/></g><path d="M66 22Q104-6 142 26Z" fill="${SKIN[skin][1]}" ${O}/><path d="M92 20L96 10M112 20L118 11" ${L}/><path d="M4 65Q34 11 104 12Q160 15 191 62Q160 110 104 113Q36 114 4 65Z" fill="${SKIN[skin][0]}"/><path d="M10 74Q50 98 104 98Q152 96 190 62Q160 110 104 113Q42 114 10 74Z" fill="${SKIN[skin][1]}"/><path d="M4 65Q34 11 104 12Q160 15 191 62Q160 110 104 113Q36 114 4 65Z" fill="none" ${O}/><path d="M56 32Q66 60 54 92M8 70Q16 72 22 68" ${L}/><circle cx="34" cy="51" r="8" fill="#fffdf4" ${O}/><circle class="pupil" cx="33" cy="51" r="3.600" fill="var(--pen)"/><circle class="mouth" cx="7" cy="68" r="1" opacity="0"/><circle cx="38" cy="70" r="5" fill="#e8816f" opacity=".7"/><g id="${id}"></g></svg>`;
   let uid = 0;
@@ -88,7 +71,7 @@ window.makeSea = api => {
   const ring = n => window.snd.play(n), good = () => ring('good'), bad = () => ring('soft');
 
   /* ---- the story ---- */
-  const tale = window.makeTale({esc, O, L, brush, gull, hut, boat, fishSvg});
+  const tale = window.makeTale({esc, O, L, cloud, gull, hut, boat, fishSvg});
   const mount = () => { const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; return d; };
   const unmount = d => { d.remove(); window.snd.scene('port'); document.body.style.overflow = ''; };
   const reread = pages => { const d = mount(); tale.show(d, pages, () => unmount(d), true); };
@@ -391,6 +374,6 @@ window.makeSea = api => {
     }
     if (ep) tale.show(sea, [{title: ep.t, panels: ep.a, button: 'Ra khơi'}], start); else start();
   }
-  harbour.kit = {O, L, cloud, tale, boat, brush, heaven};
+  harbour.kit = {O, L, cloud, tale, boat};
   return harbour;
 };

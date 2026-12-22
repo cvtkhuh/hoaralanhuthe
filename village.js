@@ -1,7 +1,7 @@
 /* Làng Cát Vàng: every way of studying is a place in the village.
    Gives the pages their map, their opening pictures, the person who keeps the learner company
    and the little icons of the menu. Drawing pieces come from game.js (kit) and tale.js. */
-window.makeVillage = ({O, L, tale, brush, heaven}, esc) => {
+window.makeVillage = ({O, L, cloud, tale}, esc) => {
   /* place: who is there, the picture behind them */
   const PLACE = {
     bai: {n: 'Bãi cát', job: 'học từ mới', who: 'na', art: ['beach', 'hai na', 'na']},
@@ -49,42 +49,37 @@ window.makeVillage = ({O, L, tale, brush, heaven}, esc) => {
   };
 
   /* ---- the map ---- */
-  /* a house in strong sun: lit wall, blue shade under the eaves and along the ground, stains, tiles */
-  const house = (x, y, w, roof, extra = '') => `<path d="M${x + w} ${y}L${x + w + 26} ${y + 9}H${x + 18}L${x} ${y}Z" fill="#1d4a78" opacity=".3"/><path d="M${x} ${y}V${y - 34}H${x + w}V${y}Z" fill="#f7efd9" ${O}/><path d="M${x} ${y}V${y - 34}H${x + w}V${y}Z" fill="url(#p-co)"/><path d="M${x} ${y}V${y - 34}H${x + 12}V${y}Z" fill="#9dbccb" opacity=".6"/>${extra}<path d="M${x} ${y - 33}H${x + w}V${y - 25}L${x + 12} ${y - 22}L${x} ${y - 25}Z" fill="#2b5b86" opacity=".42"/><path d="M${x - 9} ${y - 32}L${x + 8} ${y - 62}H${x + w - 8}L${x + w + 9} ${y - 32}Z" fill="${roof}" ${O}/><path d="M${x + 8} ${y - 62}H${x + w - 8}L${x + w - 6} ${y - 58}H${x + 6}Z" fill="#fff6d8" opacity=".5"/>${Array.from({length: Math.round(w / 8)}, (_, i) => { const t = i * 8 + 4; return `M${x + 8 + t * (w - 16) / w} ${y - 61}L${x - 9 + t * (w + 18) / w} ${y - 33}`; }).join('').replace(/^(.*)$/, `<path d="$1M${x + 3} ${y - 52}H${x + w - 3}M${x - 2} ${y - 43}H${x + w + 2}" fill="none" stroke="var(--pen)" stroke-width=".6" opacity=".55"/>`)}`;
-  /* a power pole with sagging wires: thin lines against a big sky */
-  const pole = (x, y, hgt) => `<path d="M${x - 1.500} ${y}L${x - 1} ${y - hgt}H${x + 1}L${x + 1.500} ${y}Z" fill="#8d9aa0" ${O}/><path d="M${x - 11} ${y - hgt + 6}H${x + 11}M${x - 8} ${y - hgt + 13}H${x + 8}" stroke="var(--pen)" stroke-width="1.600"/><path d="M${x + 3} ${y - hgt + 16}H${x + 8}V${y - hgt + 26}H${x + 3}Z" fill="#aab4b4" ${O}/>`;
-  const wires = p => `<path d="${p}" fill="none" stroke="var(--pen)" stroke-width=".7" opacity=".85"/>`;
-  const land = brush(`<svg viewBox="0 -50 400 490" preserveAspectRatio="none" aria-hidden="true">
-    <rect x="-4" y="104" width="408" height="80" fill="url(#g-sea1)"/><image href="art/song.webp" x="-4" y="104" width="420" height="80" preserveAspectRatio="none"/>
-    <path d="M-4 150Q30 96 92 92Q140 88 176 128Q190 142 230 150H-4Z" fill="var(--far)"/>
+  const house = (x, y, w, roof, extra = '') => `<path d="M${x} ${y}V${y - 34}H${x + w}V${y}Z" fill="#f4e6c2" ${O}/><path d="M${x} ${y}V${y - 34}H${x + 12}V${y}Z" fill="#d9c9a0"/><path d="M${x - 9} ${y - 32}L${x + 8} ${y - 62}H${x + w - 8}L${x + w + 9} ${y - 32}Z" fill="${roof}" ${O}/><path d="M${x + 6} ${y - 52}H${x + w - 6}M${x} ${y - 42}H${x + w}M${x + 22} ${y - 60}L${x + 17} ${y - 34}M${x + w / 2} ${y - 60}V${y - 34}M${x + w - 22} ${y - 60}L${x + w - 17} ${y - 34}" ${L}/>${extra}`;
+  const land = `<svg viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-4 150Q50 84 130 100Q200 70 262 118Q330 92 404 128V260H-4Z" fill="var(--far)" ${O}/>
     <path d="M-4 168Q70 118 170 146Q250 124 404 160V444H-4Z" fill="var(--hill)" ${O}/>
     <path d="M244 158Q262 122 320 118Q372 118 404 140V188Q320 176 244 158Z" fill="var(--rock)" ${O}/><path d="M262 148Q276 160 270 166M330 122L326 172M366 126L372 178" ${L}/>
     <path d="M-4 302Q90 262 210 288Q300 268 404 298V444H-4Z" fill="var(--grass)" ${O}/>
     <path d="M120 160Q170 178 176 206Q182 238 150 262Q120 292 170 318Q190 334 176 372L214 372Q232 326 196 304Q172 288 200 262Q226 226 204 194Q190 168 150 154Z" fill="var(--sand)" ${O}/>
-    <path d="M200 270Q246 252 262 262M204 200Q262 184 292 168" fill="none" stroke="#1d4a78" opacity=".25" stroke-width="13" stroke-linecap="round" transform="translate(2 3)"/><path d="M196 272Q246 252 262 262M200 201Q262 184 292 168" fill="none" stroke="var(--sand)" stroke-width="10" stroke-linecap="round"/>
+    <path d="M200 270Q246 252 262 262M204 200Q262 184 292 168" fill="none" stroke="var(--pen)" stroke-width="14" stroke-linecap="round"/><path d="M196 272Q246 252 262 262M200 201Q262 184 292 168" fill="none" stroke="var(--sand)" stroke-width="10" stroke-linecap="round"/>
     <path d="M-4 356Q100 334 214 356Q240 380 226 444H-4Z" fill="var(--sand)" ${O}/>
     <path d="M214 354Q300 336 404 348V444H222Q240 384 214 354Z" fill="var(--sea1)" ${O}/><path d="M214 354Q240 384 222 444" fill="none" stroke="var(--cloud)" stroke-width="6" stroke-linecap="round"/>
-    ${pole(30, 172, 118)}${pole(214, 196, 104)}${pole(392, 214, 92)}${wires('M-4 62Q10 66 19 60M41 60Q130 104 203 98M225 98Q310 146 381 128M-4 70Q10 74 22 67M38 67Q130 112 206 105M222 105Q310 153 384 135')}${house(42, 158, 92, 'var(--roof)', `<path d="M76 158V138H94V158Z" fill="var(--woodd)" ${O}/><path d="M106 144H122V132H106Z" fill="var(--air)" ${O}/><path d="M112 98V82H122V98Z" fill="var(--wood)" ${O}/>`)}
+    ${house(42, 158, 92, 'var(--roof)', `<path d="M76 158V138H94V158Z" fill="var(--woodd)" ${O}/><path d="M106 144H122V132H106Z" fill="var(--air)" ${O}/><path d="M112 98V82H122V98Z" fill="var(--wood)" ${O}/>`)}
     ${house(40, 296, 92, 'var(--trim)', `<path d="M34 262H138L142 272H30Z" fill="var(--gold)" ${O}/><path d="M56 296V278H118V296Z" fill="var(--woodd)" ${O}/><path d="M22 246V268" ${L}/><ellipse cx="22" cy="276" rx="8" ry="9" fill="var(--roof)" ${O}/><ellipse cx="150" cy="276" rx="8" ry="9" fill="var(--roof)" ${O}/><path d="M150 252V267" ${L}/>`)}
     <path d="M262 298V232M372 296V228" stroke="var(--pen)" stroke-width="7" stroke-linecap="round"/><path d="M262 298V232M372 296V228" stroke="var(--wood)" stroke-width="3" stroke-linecap="round"/>
     <path d="M262 236Q318 256 372 232Q374 262 368 284Q318 298 266 286Q258 262 262 236Z" fill="var(--mint)" fill-opacity=".85" ${O}/><path d="M276 242L288 292M294 247L312 293M314 247L336 290M334 245L356 286M352 240L330 292M332 245L308 293M312 247L288 290M292 246L270 284M262 254Q318 272 373 250M263 270Q318 288 371 267" ${L}/>
     <path d="M250 362L286 444M286 354L326 444" stroke="var(--pen)" stroke-width="3"/><path d="M248 360L288 352L330 446H284Z" fill="var(--wood)" ${O}/><path d="M256 374L294 366M264 390L301 382M272 408L309 398M280 426L317 415" ${L}/>
-    <path d="M30 392Q36 384 42 392M120 404Q126 396 132 404M184 420Q190 412 196 420" ${L}/><path d="M150 392L157 385L164 392L162 401H152Z" fill="#f8b9a6" ${O}/></svg>`);
-  const tower = brush(`<svg class="twr" viewBox="-26 -138 52 144" aria-hidden="true"><path d="M-22 0L-15-92H15L22 0Q0 6-22 0Z" fill="#f4edd3" ${O}/><path d="M-19.500-34L-17-64H17L19.500-34Z" fill="var(--roof)" ${O}/><path d="M-22 0L-15-92H-6L-9 2Z" fill="#8fa9ad" opacity=".5"/><path d="M-21-91H21V-101H-21Z" fill="var(--roof)" ${O}/><path d="M-12-101V-117H12V-101Z" fill="var(--gold)" ${O}/><path d="M-15-116Q-12-132 0-134Q12-132 15-116Z" fill="var(--roof)" ${O}/></svg>`);
-  const at = (x, y, w, inner, cls = '') => `<div class="on ${cls}" style="left:${x / 4}%;top:${(y + 50) / 4.9}%;width:${w / 4}%">${inner}</div>`;
+    <path d="M30 392Q36 384 42 392M120 404Q126 396 132 404M184 420Q190 412 196 420" ${L}/><path d="M150 392L157 385L164 392L162 401H152Z" fill="#f8b9a6" ${O}/></svg>`;
+  const tower = `<svg class="twr" viewBox="-26 -138 52 144" aria-hidden="true"><path d="M-22 0L-15-92H15L22 0Q0 6-22 0Z" fill="#f4edd3" ${O}/><path d="M-19.500-34L-17-64H17L19.500-34Z" fill="var(--roof)" ${O}/><path d="M-22 0L-15-92H-6L-9 2Z" fill="#8fa9ad" opacity=".5"/><path d="M-21-91H21V-101H-21Z" fill="var(--roof)" ${O}/><path d="M-12-101V-117H12V-101Z" fill="var(--gold)" ${O}/><path d="M-15-116Q-12-132 0-134Q12-132 15-116Z" fill="var(--roof)" ${O}/></svg>`;
+  const at = (x, y, w, inner, cls = '') => `<div class="on ${cls}" style="left:${x / 4}%;top:${y / 4.4}%;width:${w / 4}%">${inner}</div>`;
   /* spots: the whole house is the button, the sign says what one does there */
   const SPOT = [['nha', 12, 84, 160, 108], ['den', 252, 22, 140, 172], ['tra', 12, 224, 160, 108], ['luoi', 240, 222, 152, 110], ['bai', 12, 346, 180, 90], ['ben', 232, 344, 160, 92]];
   const map = (count, next, boatSvg) => `<div class="vil" id="vil">
-    <div class="vsky">${heaven}</div>
+    <div class="vsky">${[[.9, 356, 80, .1], [.7, 384, 104, .5], [.55, 340, 92, .8]].map(([s, up, sec, a]) => `<div class="cl" style="width:calc(${200 * s / 2}*var(--u));bottom:calc(${up}*var(--u));animation-duration:${sec}s;animation-delay:-${sec * a}s"><svg viewBox="-16 -8 200 80">${cloud(0, 0, 1)}</svg></div>`).join('')}</div>
     ${at(320, 26, 46, tower)}${land}${at(86, 66, 26, '<i class="puff"></i><i class="puff b"></i><i class="puff c"></i>', 'smoke')}
     ${at(22, 118, 38, tale.bust('ong'))}${at(64, 252, 40, tale.bust('vu'), 'vu')}${at(342, 250, 42, tale.bust('tu'))}${at(338, 104, 36, tale.bust('den'))}${at(40, 350, 40, tale.bust('na'))}
     ${at(290, 314, 100, `<div class="bobs">${boatSvg}</div>`)}
-    ${SPOT.map(([k, x, y, w, h]) => `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${(y + 50) / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt">${count[k]}</i>` : ''}</button>`).join('')}
-    <div class="on cat fig" data-k="muc" style="left:43.5%;top:81%;width:8.500%">${tale.bust('muc')}</div></div>`;
+    ${SPOT.map(([k, x, y, w, h]) => `<button class="spot${k === next ? ' next' : ''}" data-p="${k}" style="left:${x / 4}%;top:${y / 4.4}%;width:${w / 4}%;height:${h / 4.4}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${count[k] ? `<i class="cnt">${count[k]}</i>` : ''}</button>`).join('')}
+    <div class="on cat fig" data-k="muc" style="left:43.5%;top:79%;width:8.500%">${tale.bust('muc')}</div></div>`;
   /* the second map, all round the village: the mountain above, the lane, the beach and the reef */
   const ROUND = {dinh: [226, 34, 150, 104], rau: [6, 84, 158, 98], sach: [10, 186, 158, 106], vo: [226, 186, 158, 106], dua: [4, 330, 140, 102], song: [142, 322, 122, 78], ran: [268, 352, 128, 84]};
-  const around = (list, fresh) => brush(`<div class="vil" id="vil"><div class="vsky">${heaven}</div>
-    <svg viewBox="0 -50 400 490" preserveAspectRatio="none" aria-hidden="true">
+  const around = (list, fresh) => `<div class="vil" id="vil"><div class="vsky">${[[.8, 372, 90, .2], [.6, 398, 120, .7]].map(([s, up, sec, a]) => `<div class="cl" style="width:calc(${200 * s / 2}*var(--u));bottom:calc(${up}*var(--u));animation-duration:${sec}s;animation-delay:-${sec * a}s"><svg viewBox="-16 -8 200 80">${cloud(0, 0, 1)}</svg></div>`).join('')}</div>
+    <svg viewBox="0 0 400 440" preserveAspectRatio="none" aria-hidden="true">
     <path d="M96 210Q170 120 214 92Q250 40 284 26Q304 30 326 66Q352 96 404 128V214H96Z" fill="var(--rock)" ${O}/><path d="M284 26Q258 78 262 120Q240 150 236 200H96Q170 120 214 92Q250 40 284 26Z" fill="var(--rockd)" opacity=".55"/><path d="M252 62Q270 34 284 26Q300 30 316 52Q306 62 298 54Q288 70 276 56Q266 70 252 62Z" fill="var(--cloud)" ${O}/><path d="M318 96L334 122M346 104L356 126M206 128L194 152" ${L}/>
     <path d="M-4 128Q60 84 126 112Q176 138 200 214H-4Z" fill="var(--hill)" ${O}/><path d="M4 146Q66 112 146 142M0 166Q74 134 166 164M0 186Q80 158 180 188" fill="none" stroke="var(--hilld)" stroke-width="3" stroke-linecap="round"/>${[[24, 136], [56, 124], [90, 124], [122, 132], [36, 156], [74, 146], [112, 150], [146, 160]].map(([x, y]) => `<path d="M${x} ${y}Q${x - 9} ${y - 3} ${x - 9} ${y - 11}Q${x - 2} ${y - 10} ${x} ${y}Q${x + 2} ${y - 10} ${x + 9} ${y - 11}Q${x + 9} ${y - 3} ${x} ${y}Z" fill="var(--grass)" ${L}/>`).join('')}
     <path d="M-4 200Q110 180 210 198Q320 186 404 200V330H-4Z" fill="var(--grass)" ${O}/><path d="M-4 292Q100 276 200 286Q300 278 404 290V336H-4Z" fill="var(--hille)" ${O}/>
@@ -96,9 +91,9 @@ window.makeVillage = ({O, L, tale, brush, heaven}, esc) => {
     ${house(38, 262, 88, 'var(--trim)', `<path d="M48 262V236H70V262Z" fill="var(--woodd)" ${O}/><path d="M78 254V234H118V254Z" fill="var(--air)" ${O}/><path d="M82 254V241H87V254M87 254V238H92V254M94 254V243H100V254M102 254V239H107V254" fill="var(--roof)" ${L}/>`)}
     <path d="M252 262V216H356V262Z" fill="#f4e6c2" ${O}/><path d="M238 220Q262 214 274 188H334Q346 214 370 220Z" fill="var(--woodd)" ${O}/><path d="M268 200H340M258 211H350" ${L}/><path d="M286 262V228H322V262Z" fill="#fffaf0" ${O}/><path d="M304 228V262M286 245H322" ${L}/><path d="M262 228H276V248H262ZM332 228H346V248H332Z" fill="var(--roof)" ${O}/>
     <path d="M36 420Q42 380 62 350L70 354Q54 388 54 420Z" fill="var(--wood)" ${O}/><path d="M66 352Q44 330 16 346Q44 344 66 352Q44 354 32 378Q52 360 66 352Q68 374 80 388Q80 366 66 352Q88 356 102 376Q98 352 66 352Q88 334 114 346Q90 318 66 352Q62 324 40 320Q48 340 66 352Z" fill="var(--hill)" ${O}/></svg>
-    <div class="on" style="left:44%;top:17%;width:11%"><div class="bobs"><svg viewBox="-24 -30 48 62"><path d="M-22-6Q-20-28 0-28Q20-28 22-6Q14-12 7-6Q0-12-7-6Q-14-12-22-6Z" fill="var(--roof)" ${O}/><path d="M-22-6L-3 16M-7-6L-1 16M7-6L1 16M22-6L3 16" ${L}/><circle cy="19" r="4.500" fill="#f7c9a6" ${O}/><path d="M-5 30Q-6 23 0 23Q6 23 5 30Z" fill="#f4edd3" ${O}/></svg></div></div>
+    <div class="on" style="left:46%;top:13%;width:11%"><div class="bobs"><svg viewBox="-24 -30 48 62"><path d="M-22-6Q-20-28 0-28Q20-28 22-6Q14-12 7-6Q0-12-7-6Q-14-12-22-6Z" fill="var(--roof)" ${O}/><path d="M-22-6L-3 16M-7-6L-1 16M7-6L1 16M22-6L3 16" ${L}/><circle cy="19" r="4.500" fill="#f7c9a6" ${O}/><path d="M-5 30Q-6 23 0 23Q6 23 5 30Z" fill="#f4edd3" ${O}/></svg></div></div>
     ${at(128, 206, 38, tale.bust('van'))}${at(356, 204, 38, tale.bust('hanh'))}${at(98, 336, 38, tale.bust('phong'))}
-    ${list.map(k => { const [x, y, w, h] = ROUND[k]; return `<button class="spot" data-p="${k}" style="left:${x / 4}%;top:${(y + 50) / 4.9}%;width:${w / 4}%;height:${h / 4.9}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${fresh[k] ? '<i class="cnt new">mới</i>' : ''}</button>`; }).join('')}</div>`);
+    ${list.map(k => { const [x, y, w, h] = ROUND[k]; return `<button class="spot" data-p="${k}" style="left:${x / 4}%;top:${y / 4.4}%;width:${w / 4}%;height:${h / 4.4}%"><span class="sign"><b>${PLACE[k].n}</b>${PLACE[k].job}</span>${fresh[k] ? '<i class="cnt new">mới</i>' : ''}</button>`; }).join('')}</div>`;
   const AT = {khoi: 'ben', nghe: 'den', bothu: 'tra', sai: 'luoi', cai: 'ruong', quanh: 'quanh', sach: 'sach', vo: 'vo', dua: 'dua'};
   /* every page is headed by the name on the map; what one studies there comes second */
   const title = v => AT[v] ? `<div class="ptitle">${ICON[v]}<h2>${PLACE[AT[v]].n}</h2><span>${PLACE[AT[v]].job}</span>${ROUND[v] ? '<button class="b o" data-up>Quanh làng</button>' : ''}</div>` : '';
