@@ -62,9 +62,19 @@ window.snd = (() => {
     thunder: (c, o, t) => { hiss(c, o, t, {type: 'lowpass', f: 380, to: 70, dur: 1.9, v: .5, attack: .06}); hiss(c, o, t + .3, {type: 'lowpass', f: 160, dur: 1.5, v: .4, attack: .2}); }
   };
 
+  /* Android can leave the audio asleep after a call, a locked screen or another app: the clock says "running" but stands
+     still, or never wakes again. Every tap looks at the clock; if it has not moved, everything is built anew. */
+  let seenAt = 0, seenClock = 0, asked = 0;
+  function stuck() {
+    const now = performance.now(), c = ac.currentTime;
+    if (ac.state === 'running') { asked = 0; if (c !== seenClock) { seenClock = c; seenAt = now; return false; } return now - seenAt > 1200 && !document.hidden; }
+    seenClock = -1; seenAt = now; if (!asked) asked = now; return now - asked > 1500;
+  }
+  function rebuild() { try { ac.close().catch(() => {}); } catch (e) {} ac = out = sea = seaGain = null; seenClock = -1; asked = 0; seenAt = performance.now(); }
   function wake() {
     if (off()) return;
     try {
+      if (ac && (ac.state === 'closed' || stuck())) rebuild();
       if (!ac) {
         ac = new (window.AudioContext || window.webkitAudioContext)();
         out = ac.createGain(); out.gain.value = .75; const lim = ac.createDynamicsCompressor(); lim.threshold.value = -14; out.connect(lim).connect(ac.destination);
@@ -81,15 +91,18 @@ window.snd = (() => {
     if (!ac || ac.state !== 'running') return;
     if (!sea && level) {
       sea = ac.createBufferSource(); sea.buffer = noise(ac); sea.loop = true; const f = ac.createBiquadFilter(), swell = ac.createGain(), lfo = ac.createOscillator(), depth = ac.createGain();
-      f.type = 'lowpass'; f.frequency.value = 520; swell.gain.value = .6; lfo.frequency.value = .13; depth.gain.value = .38; lfo.connect(depth).connect(swell.gain); seaGain = ac.createGain(); seaGain.gain.value = 0;
+      f.type = 'lowpass'; f.frequency.value = 620; swell.gain.value = .6; lfo.frequency.value = .13; depth.gain.value = .38; lfo.connect(depth).connect(swell.gain); seaGain = ac.createGain(); seaGain.gain.value = 0;
       sea.connect(f).connect(swell).connect(seaGain).connect(out); sea.start(0, 0); lfo.start();
+      /* the hiss of foam running up the sand: phone speakers cannot play the low part, this is what one hears there */
+      const foam = ac.createBufferSource(), b = ac.createBiquadFilter(), wash = ac.createGain(), slow = ac.createOscillator(), far = ac.createGain(); foam.buffer = noise(ac); foam.loop = true; foam.playbackRate.value = .83;
+      b.type = 'bandpass'; b.frequency.value = 1500; b.Q.value = .45; wash.gain.value = .34; slow.frequency.value = .13; far.gain.value = .3; slow.connect(far).connect(wash.gain); foam.connect(b).connect(wash).connect(seaGain); foam.start(0, .7); slow.start(ac.currentTime + .9);
     }
     if (seaGain) seaGain.gain.setTargetAtTime(off() ? 0 : level, ac.currentTime, .6);
   }
   const gulls = () => { clearTimeout(gullTimer); gullTimer = setTimeout(() => { if (level >= .1 && !document.body.classList.contains('talking')) play('gull'); gulls(); }, 9000 + Math.random() * 14000); };
-  const LEVEL = {sea: .17, port: .1, beach: .08};
+  const LEVEL = {sea: .42, port: .32, beach: .3, '': .06};                      // '' = the sea heard from indoors
   const scene = name => { level = LEVEL[name] || 0; surf(); if (level) gulls(); else clearTimeout(gullTimer); };
-  function duck(on) { clearTimeout(unduck); if (ac) out.gain.setTargetAtTime(on ? .14 : .75, ac.currentTime, on ? .12 : .25); if (on) unduck = setTimeout(() => duck(false), 7000); }
+  function duck(on) { clearTimeout(unduck); if (window.nhac) window.nhac.duck(on); if (ac) out.gain.setTargetAtTime(on ? .14 : .75, ac.currentTime, on ? .12 : .25); if (on) unduck = setTimeout(() => duck(false), 7000); }
 
   const ICON = m => `<svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="var(--pen)" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H10L18 5V27L10 20H4Z" fill="${m ? '#cbbb9d' : 'var(--gold)'}"/><path d="${m ? 'M22 12L29 20M29 12L22 20' : 'M22 11Q25 16 22 21M26 7Q32 16 26 25'}"/></svg>`;
   const paint = root => (root || document).querySelectorAll('[data-snd]').forEach(b => { const m = off(); b.setAttribute('aria-pressed', !m); b.setAttribute('aria-label', m ? 'Bật âm thanh' : 'Tắt âm thanh'); b.innerHTML = b.dataset.snd === 'text' ? (m ? 'Bật âm thanh' : 'Tắt âm thanh') : ICON(m); });
@@ -105,6 +118,7 @@ window.snd = (() => {
     if (!b.classList.contains('fish')) play(b.closest('#sea') && !b.closest('.tale,.sheet') ? 'drop' : 'tap');
   }, true);
   for (const n of ['pointerup', 'touchend', 'keydown']) addEventListener(n, wake, {capture: true, passive: true});
-  addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (!off()) ac.resume().catch(() => {}); });
-  return {play, scene, duck, button, paint, use(s) { state = s; paint(); }, names: Object.keys(SOUND), recipe: SOUND, state: () => ac && ac.state};
+  addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend().catch(() => {}); else { seenClock = -1; seenAt = performance.now(); asked = 0; if (!off()) ac.resume().then(surf, () => {}); } });
+  const live = () => !!ac && ac.state === 'running' && !off(), bus = () => { if (!off() && (!ac || ac.state !== 'running')) wake(); return ac && !off() ? {ac, to: out} : null; };
+  return {play, scene, duck, live, bus, button, paint, use(s) { state = s; paint(); }, names: Object.keys(SOUND), recipe: SOUND, state: () => ac && ac.state};
 })();

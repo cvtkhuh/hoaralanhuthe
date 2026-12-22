@@ -29,6 +29,7 @@ window.makeHelp = ({S, M, LES, TEST, WORDS, save, today, frame, esc, V, go, spea
     doc: ['van', ['Đọc cả đoạn một lượt, đoán ý trước.', 'Chạm vào từ chưa biết để xem cách đọc và nghĩa, bấm hình cái loa để nghe cả câu.', 'Rồi trả lời một câu ở dưới.']],
     net: ['hanh', ['Xem cô viết mẫu theo nhịp trống, rồi viết lại. Lần đầu có vết mờ, lần sau thì không.', 'Trống chờ em, không giục.']],
     dua: ['phong', ['Nghe tao nói một câu tiếng Trung, rồi chọn câu đáp cho hợp.', 'Chạm vào từ chưa biết để xem nghĩa.']],
+    dan: ['vu', ['Nghe mình đánh một câu, nhìn dây nào rung, rồi bạn chạm lại đúng những dây đó.', 'Quên thì chạm thử một dây, dây đúng sẽ sáng lên. Bỏ qua câu nào cũng được, hoặc chọn Gảy chơi thôi.', 'Trên máy tính, phím số 1 tới 9 và 0 là mười dây.']],
     song: ['na', ['Nhìn chữ trên ngọn sóng, rồi nghiêng ván sang bên có câu trả lời đúng.', 'Vuốt trái phải, bấm nút, hoặc dùng phím mũi tên đều được.']],
     ran: ['phong', ['Rê đèn để soi các con trai. Thấy con mang đúng chữ đang tìm thì chạm vào nó.', 'Chữ sắp quên ra trước, tìm được là tính vào lượt ôn.']],
     dinh: ['hanh', ['Đọc nghĩa của chữ cần ghép. Bắt mảnh gợi nghĩa trước, mảnh gợi âm sau.']],
