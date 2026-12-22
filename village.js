@@ -29,6 +29,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     so: {n: 'Sổ chữ', job: 'chữ hay sai, tra chữ', who: 'tu', art: ['net', 'tu hai', 'tu']},
     ruong: {n: 'Rương đồ', job: 'cài đặt', who: 'hai', art: ['shed', 'hai muc', 'hai']},
     bac: {n: 'Trình độ', job: 'bắt đầu từ đâu', who: 'den', art: ['port', 'den hai', 'den'], in: 'cai'},
+    tudo: {n: 'Tủ đồ', job: 'thay đồ cho cả làng', who: 'tu'},
     xay: {n: 'Xây làng', job: 'đổi xu lấy đồ cho làng', who: 'den'},
     lang: {n: 'Làng', job: 'bản đồ', who: 'ong'}
   };
@@ -55,6 +56,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
   const ICON = {
     home: icon(`<path d="M6 28V15H26V28Z" fill="var(--panel)" ${S}/><path d="M2 16L9 5H23L30 16Z" fill="var(--roof)" ${S}/><path d="M13 28V20H19V28Z" fill="var(--woodd)" ${S}/>`),
     get nha() { return this.home; },
+    tudo: icon(`<path d="M10 5L4 10L8 15L10 13V28H22V13L24 15L28 10L22 5Q16 11 10 5Z" fill="var(--trim)" ${S}/><path d="M13 19H19" ${S}/>`),
     xay: icon(`<path d="M5 13L16 4L27 13V28H5Z" fill="var(--panel)" ${S}/><path d="M2 14L16 3L30 14" fill="none" ${S}/><circle cx="16" cy="20" r="6" fill="var(--gold)" ${S}/><path d="M13 21Q14.500 18 16 20T19 20" fill="none" ${S}/>`),
     bai: icon(`<circle cx="22" cy="10" r="6" fill="var(--gold)" ${S}/><path d="M2 20Q9 15 16 20T30 20V25H2Z" fill="var(--sea0)" ${S}/><path d="M2 25Q16 20 30 25V29H2Z" fill="var(--sand)" ${S}/>`),
     ben: icon(`<path d="M16 20V3Q27 10 23 19Z" fill="var(--roof)" ${S}/><path d="M13 7Q6 13 8 19H13Z" fill="var(--panel)" ${S}/><path d="M3 20H29Q26 29 20 29H11Q5 28 3 20Z" fill="var(--wood)" ${S}/>`),

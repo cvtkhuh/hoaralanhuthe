@@ -29,7 +29,7 @@ window.makeWho = ({S, save, tale, esc, places}) => {
   let dlg = null;
   function show(k) {
     if (!dlg) { dlg = document.createElement('dialog'); dlg.className = 'ask-sheet'; dlg.setAttribute('aria-labelledby', 'whn'); document.body.append(dlg); dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-x]')) dlg.close(); }); dlg.addEventListener('keydown', e => e.stopPropagation()); }
-    dlg.innerHTML = `<div class="head"><h2 id="whn">${window.hero.html(tale.NAME[k])}</h2><button class="b o" data-x>Đóng</button></div><div class="whocard">${tale.bust(k)}<div><p><b>${H(P[k].r.replace(/^./, c => c.toUpperCase()))}</b></p><p>${H(P[k].d)}</p><p class="note">Hay gặp ở: ${esc(where(k))}</p></div></div>`;
+    dlg.innerHTML = `<div class="head"><h2 id="whn">${window.hero.html(tale.NAME[k])}</h2><button class="b o" data-x>Đóng</button></div><div class="whocard">${tale.bust(k)}<div><p><b>${H(P[k].r.replace(/^./, c => c.toUpperCase()))}</b></p><p>${H(P[k].d)}</p><p class="note">Hay gặp ở: ${esc(where(k))}</p><button class="b o" data-do="${k}">Thay đồ</button></div></div>`;
     dlg.showModal(); window.snd.play('page');
   }
   document.addEventListener('click', e => {

@@ -102,7 +102,7 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
 <link rel="stylesheet" href="game.css?v=690475d3">
-<link rel="stylesheet" href="village.css?v=1dce3eb2">
+<link rel="stylesheet" href="village.css?v=d63c4ea9">
 </head>
 <body>
 <header><div class="wrap"><button class="tov" data-vil></button><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
@@ -119,20 +119,21 @@ button:not(:disabled):active{filter:brightness(1.07)}
 <script src="look.js?v=f06811f7"></script>
 <script src="sound.js?v=cfb324a5"></script>
 <script src="fx.js?v=f4824207"></script>
-<script src="hero.js?v=adeadb5e"></script>
-<script src="who.js?v=2b78f663"></script>
-<script src="tale.js?v=ffe16f2d"></script>
-<script src="game.js?v=5924d1b4"></script>
-<script src="village.js?v=b4432fef"></script>
+<script src="hero.js?v=b45a7e79"></script>
+<script src="dress.js?v=418b4364"></script>
+<script src="who.js?v=d201a285"></script>
+<script src="tale.js?v=8858c55d"></script>
+<script src="game.js?v=70cd8058"></script>
+<script src="village.js?v=e0fb6276"></script>
 <script src="life.js?v=19a0d98a"></script>
-<script src="shop.js?v=2de0d6e7"></script>
+<script src="shop.js?v=9270ea61"></script>
 <script src="play.js?v=06124102"></script>
 <script src="lesson.js?v=44cd55f8"></script>
 <script src="noi.js?v=0303cfeb"></script>
 <script src="tra.js?v=a47b6dc4"></script>
 <script src="help.js?v=413d4189"></script>
 <script src="gist.js?v=4c335257"></script>
-<script src="sync.js?v=fe56f8b9"></script>
+<script src="sync.js?v=83c93fda"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -149,6 +150,7 @@ const save=()=>{store();if(sync)sync.touch()};
 const DEV=(()=>{let d='';try{d=localStorage.getItem('hsk-may')||'';if(!d){d='m'+Math.random().toString(36).slice(2,9);localStorage.setItem('hsk-may',d)}}catch(e){d='m'+Math.random().toString(36).slice(2,9)}return d})();
 /* what things cost: 0-4 boats that come with the story, 5-7 boats to buy, 10 on for the village (drawn in shop.js) */
 const PRICE={0:0,1:60,2:200,3:500,4:1000,5:240,6:520,7:1100,10:50,11:140,12:300,13:650,20:80,21:120,22:160,23:420,24:220,25:360,26:780};
+for(const x of dress.ITEMS)if(x[3])PRICE[x[0]]=x[3];
 /* fills in what older saves lack */
 function tidy(){
   S.mat=S.mat||{};S.mat.rad=S.mat.rad||{};S.mat.c=S.mat.c||{};
@@ -236,7 +238,7 @@ function grade(w,ok){
 }
 
 /* ---------- views ---------- */
-let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null,HELP=null,NGAY=null,HI=null,SHOP=null,lesN=-1;
+let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null,LES=null,MEO=null,HELP=null,NGAY=null,HI=null,SHOP=null,ROBE=null,lesN=-1;
 const coin=n=>{if(SHOP)SHOP.earn(n)};const LTALE={};
 const hint=o=>HELP&&HELP.set(o);
 /* a page may only finish its delayed steps while it is still the one on screen */
@@ -254,7 +256,7 @@ async function heal(e){
 }
 /* the browser's Back goes one screen up instead of leaving. Each screen has a depth: village, place, activity, exercise,
    a full-page story or trip; the history holds one entry per depth walked through. Only on the website. */
-const depth=()=>document.querySelector('#sea')?4:document.body.className.includes('lesson')?3:view==='home'?0:V.TOWN.includes(view)||view==='so'||view==='cai'||view==='xay'?1:2;
+const depth=()=>document.querySelector('#sea')?4:document.body.className.includes('lesson')?3:view==='home'?0:V.TOWN.includes(view)||view==='so'||view==='cai'||view==='xay'||view==='tudo'?1:2;
 function up(){
   const s=document.querySelector('#sea');
   if(s){if(welcome)return false;if(s.querySelector('#nx:disabled')){s.remove();document.body.style.overflow='';go('home');return true}const o=s.querySelector('#out')||s.querySelector('#skip');if(o){o.click();return true}for(let i=0;i<9&&s.isConnected;i++){const n=s.querySelector('#nx');if(n)n.click()}return true}
@@ -303,7 +305,7 @@ let drawn=false;
 function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua'}[v];
-  (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
+  (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(!welcome){if(!same)sayHi(v);who.greet($('#app'))}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
@@ -564,7 +566,7 @@ function lookBind(){
   $('#lr').onclick=()=>{L().own={};look.use(S.game.look);keep();dyes()};
 }
 function cai(){
-  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}${who.album()}${HELP?HELP.card():''}<div class="card"><h2>Nhân vật</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div id="who2">${V.choose('me','Bạn là')}${hero.hid?'':V.choose('love','Người mình thích ở tiệm sách')}</div><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
+  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card"><h2>Tủ đồ</h2><p>Mũ, kính, khuyên tai, quần áo cho bạn và cả làng. Huy Hùng cũng có phần.</p><div class="row"><button class="b r" data-do="hai">Mở tủ đồ</button></div></div>${who.album()}${HELP?HELP.card():''}<div class="card"><h2>Nhân vật</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div id="who2">${V.choose('me','Bạn là')}${hero.hid?'':V.choose('love','Người mình thích ở tiệm sách')}</div><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
   <h2>Chữ mang ra bãi cát</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -763,6 +765,7 @@ Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.j
   V=makeVillage(harbour.kit,esc);
   window.who=makeWho({S,save,tale:harbour.kit.tale,esc,places:V.PLACE});
   SHOP=makeShop({S,save,tidy,dev:DEV,kit:harbour.kit,V,esc,tell,cheer,price:PRICE,go,$});
+  ROBE=makeWardrobe({S,save,tidy,V,esc,shop:SHOP,kit:harbour.kit,who,go,$});
   LIFE=lf&&window.makeLife?makeLife({data:lf,S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,coin,$}):null;
   PLAY=M&&window.makePlay?makePlay({S,M,today,frame,soon,tell,cheer,esc,V,go,speak,matDue,matGrade,rivals,mix,gloss,played,easy:easyChars(),$}):null;
   LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin,known,knew}):null;

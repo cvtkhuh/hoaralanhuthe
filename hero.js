@@ -16,7 +16,7 @@
   const use = n => { name = clean(n) || OWN; }, as = g => { me = g.me === 'm' ? 'm' : 'f'; love = g.love === 'f' ? 'f' : 'm'; };
   window.hero = {
     OWN, MAX, clean, use, as,
-    load: g => { use(g.name); as(g); hid = !!g.vg && g.vg.yeu === 1 && !g.vg.q_van; },
+    load: g => { use(g.name); as(g); if (window.dress) window.dress.use(g.do); hid = !!g.vg && g.vg.yeu === 1 && !g.vg.q_van; },
     get name() { return name; },
     get own() { return name === OWN; },
     get me() { return me; },

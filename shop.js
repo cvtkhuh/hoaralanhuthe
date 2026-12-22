@@ -34,7 +34,9 @@ window.makeShop = ({S, save, tidy, dev, kit, V, esc, tell, cheer, price, go, $})
   const onMap = () => {
     /* somebody from the village is enjoying one of the things; every few hours it is another one */
     const l = GOODS.flatMap(x => x.l).filter(x => has(x[0])), n = new Date(), busy = l.length ? l[(n.getDate() * 5 + Math.floor(n.getHours() / 3)) % l.length][0] : 0;
-    return l.sort((a, b) => a[4] - b[4]).map(([i, name, , x, y, w]) => `<button class="on built" data-built="${i}" aria-label="${name}, chạm để ghé chơi" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%">${svg(i)}${i === busy ? `<i class="guest">${V.face(YARD[i].who[n.getHours() % YARD[i].who.length])}</i>` : ''}</button>`).join('');
+    return l.sort((a, b) => a[4] - b[4]).map(([i, name, , x, y, w]) => `<button class="on built" data-built="${i}" aria-label="${name}, chạm để ghé chơi" style="left:${x / 4}%;top:${y / 4.9}%;width:${w / 4}%">${svg(i)}${i === busy ? `<i class="guest">${V.face(YARD[i].who[n.getHours() % YARD[i].who.length])}</i>` : ''}</button>`).join('')
+      /* a boat that was bought is there to be visited as well */
+      + (g().boat > 4 ? `<button class="on built" data-built="${g().boat}" aria-label="Xuống thuyền" style="left:68%;top:78.6%;width:18%;aspect-ratio:3/2"></button>` : '');
   };
 
   /* ---- a visit to one of them: tap and something happens. The first visit is the opening, with a ribbon to cut ---- */
@@ -114,6 +116,15 @@ window.makeShop = ({S, save, tidy, dev, kit, V, esc, tell, cheer, price, go, $})
     };
     who.greet(d);
   }
+  /* a new thing to wear: whoever has it on steps into the middle and everybody looks */
+  function parade(k, name, line, done) {
+    const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; const f = window.hero.hid;
+    const crowd = ['ong', 'na', f ? 'bach' : 'van', 'phong', 'tu', 'vu'].filter(x => x !== k).slice(0, 4);
+    d.innerHTML = `<div class="tale vst"><button class="tov" data-vil></button><div class="page"><h2>${name}</h2><div class="stage1 open1" id="yst">${T.back('beach')}<div class="yi one1">${T.bust(k)}</div><div class="crowd">${crowd.map((x, j) => `<span class="fig" data-k="${x}" style="--j:${j}">${T.bust(x)}</span>`).join('')}${k === 'muc' ? '' : `<span class="fig cat1" data-k="muc">${T.bust('muc')}</span>`}</div></div>${V.talk(k, esc(line))}<div class="row"><button class="gobtn" id="nx">Đẹp rồi!</button></div></div></div>`;
+    const st = d.querySelector('#yst'), r = st.getBoundingClientRect(); window.snd.play('done'); window.fx.burst(r.left + r.width / 2, r.top + r.height * .35, ['var(--roof)', 'var(--gold)', 'var(--trim)', '#f8b9a6'], 14);
+    for (let j = 0; j < 20; j++) fly(st, petal(['var(--roof)', 'var(--gold)', 'var(--trim)', '#f8b9a6'][j % 4]), [4 + j * 13 % 92, -6], [2 + j * 17 % 94, 96], 2400 + j % 6 * 250, j * 45, 11);
+    d.querySelector('#nx').onclick = () => { d.remove(); document.body.style.overflow = ''; done(); };
+  }
   /* back on the map, with the thing in the middle of the screen and its name over it */
   function find(i) {
     go('home'); const e = document.querySelector(i < 10 ? '#vil .myboat' : `#vil [data-built="${i}"]`); if (!e) return;
@@ -137,7 +148,7 @@ window.makeShop = ({S, save, tidy, dev, kit, V, esc, tell, cheer, price, go, $})
     const mine = (i, x) => `<button class="b r" data-play="${i}">${i < 10 ? 'Xuống thuyền' : 'Ghé chơi'}</button>${x || `<button class="b o" data-find="${i}">Ở đâu trong làng?</button>`}`, all = GOODS.flatMap(x => x.l), got = all.filter(x => has(x[0])).length;
     const card = ([i, n, d], pic, tail) => `<div class="ware ${has(i) ? 'got' : ''}"><div class="wp">${pic}</div><b>${n}</b><span>${d}</span>${tail}</div>`;
     $('#app').innerHTML = `<div class="two"><div class="look1">${V.map({}, '', kit.boat(g().boat), onMap())}</div><div>${V.talk('den', has(10) || has(11) || has(20) || has(21) ? 'Làng mình đông vui hẳn lên. Cháu tính dựng gì tiếp?' : 'Cháu góp xu, chú góp búa. Muốn dựng gì trước thì chỉ chú xem.')}
-      <p class="wallet">${COIN}<b><span data-xu>${g().xu}</span> xu</b></p>${got ? `<p><b>Làng đã có ${got} trên ${all.length} thứ.</b> Chạm vào món đồ trên bản đồ để ghé chơi.</p>` : ''}<p class="note">Học xong một bài, viết một từ, ra khơi hay chơi một lượt đều có xu. Làm sai không mất xu. Thứ đã xây thì ở lại làng mãi.</p></div></div>
+      <div class="row"><button class="b o" data-do="hai">Sang Tủ đồ</button></div><p class="wallet">${COIN}<b><span data-xu>${g().xu}</span> xu</b></p>${got ? `<p><b>Làng đã có ${got} trên ${all.length} thứ.</b> Chạm vào món đồ trên bản đồ để ghé chơi.</p>` : ''}<p class="note">Học xong một bài, viết một từ, ra khơi hay chơi một lượt đều có xu. Làm sai không mất xu. Thứ đã xây thì ở lại làng mãi.</p></div></div>
       ${GOODS.map(x => `<h2 class="dayh">${x.n}</h2><p class="note" style="margin:0 0 8px">${x.d}</p><div class="wares">${x.l.map(y => card(y, svg(y[0]), has(y[0]) ? mine(y[0]) : buy(y[0]))).join('')}</div>`).join('')}
       <h2 class="dayh">Thuyền</h2><p class="note" style="margin:0 0 8px">Thuyền khác nữa sẽ đến theo chuyện, khi bạn mở thêm trang sổ của ông.</p><div class="wares">${BOATS.map(y => card(y, kit.boat(y[0]), has(y[0]) ? mine(y[0], g().boat === y[0] ? '<em>Đang đi</em>' : `<button class="b o" data-sail="${y[0]}">Đi chiếc này</button>`) : buy(y[0], 'Mua'))).join('')}</div><p id="rest" hidden></p>`;
     $('#app').onclick = e => {
@@ -147,5 +158,5 @@ window.makeShop = ({S, save, tidy, dev, kit, V, esc, tell, cheer, price, go, $})
       g().own.push(i); g().own.sort((x, y) => x - y); if (i < 10) { g().boat = i; g().boatT = Date.now(); } tidy(); save(); go('xay'); visit(i, true);
     };
   }
-  return {earn, purse, page, onMap, COIN, visit, find};
+  return {earn, purse, page, onMap, COIN, visit, find, parade};
 };

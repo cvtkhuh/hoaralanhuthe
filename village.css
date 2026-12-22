@@ -235,3 +235,12 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .bit1{position:absolute;pointer-events:none;z-index:3}.bit1 svg{display:block;width:100%}
 @media(min-width:760px) and (min-height:700px){.stage1{height:min(54vh,480px)}}
 @media(prefers-reduced-motion:reduce){.found,.found::before,.open1 .yi,.open1 .crowd .fig{animation:none}.ribbon i,.ribbon b{transition:none}}
+
+/* the wardrobe */
+.bust{overflow:visible}.yi.one1{aspect-ratio:92/148;height:86%;bottom:-2%}.yi.one1 .bust{width:100%;height:100%}.vst .yi.one1{height:66%;bottom:20%}
+.mirror{align-self:start;position:sticky;top:8px;z-index:3;background:var(--bg);padding-bottom:6px}.glass{height:400px;cursor:default}.deal{display:flex;gap:10px;align-items:center;margin-top:8px;min-height:46px}.deal>b{flex:1;font-size:18px;line-height:1.2}.deal .wallet{margin:0;display:flex;align-items:center;gap:5px;font-weight:700}
+.whom{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}.whom button{flex:0 0 68px;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--panel);color:var(--ink);padding:4px;font:600 12px/1.2 "Be Vietnam Pro",sans-serif;cursor:pointer}.whom .who{width:100%;height:56px;margin:0 0 3px;display:block}.whom [aria-pressed=true]{background:var(--gold)}
+.kinds{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 10px}.kinds .b{padding:6px 11px;min-height:44px;font-size:15px}
+.sw{display:flex;gap:7px;margin:0 0 12px}.sw button{flex:1;max-width:44px;height:40px;border:2.5px solid var(--pen);border-radius:9px;cursor:pointer;padding:0}.sw [aria-pressed=true]{outline:3px solid var(--hot);outline-offset:2px}
+.robes{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:9px}.robe{display:flex;flex-direction:column;align-items:center;gap:2px;border:2.5px solid var(--pen);border-radius:9px 12px 10px 13px;background:var(--panel);color:var(--ink);padding:7px 5px;font:14px/1.25 "Be Vietnam Pro",sans-serif;text-align:center;cursor:pointer}.robe>span:last-child{font-size:12.5px;color:var(--mute)}.robe.on{background:var(--gold)}.robe.on>span:last-child{color:var(--ink)}.rp{height:58px;width:100%;display:grid;place-items:center}.rp svg{height:58px;max-width:100%}
+@media(max-width:759px){.glass{height:min(34vh,250px)}.mirror{top:64px}}
