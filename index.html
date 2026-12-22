@@ -101,8 +101,8 @@ button:not(:disabled):active{filter:brightness(1.07)}
 @media(hover:hover){button.b:not(:disabled):hover,.rg button:hover,.chips button:hover,.opts button:not(:disabled):hover{translate:0 -2px}button{transition:translate .15s}}
 @media(prefers-reduced-motion:reduce){#app *,#app.enter>*{animation:none!important}}
 </style>
-<link rel="stylesheet" href="game.css">
-<link rel="stylesheet" href="village.css">
+<link rel="stylesheet" href="game.css?v=690475d3">
+<link rel="stylesheet" href="village.css?v=a92720ed">
 </head>
 <body>
 <header><div class="wrap"><h1>Làng Cát Vàng <small>Luyện chữ HSK</small></h1>
@@ -119,16 +119,17 @@ button:not(:disabled):active{filter:brightness(1.07)}
 </nav></div></header>
 <main class="wrap" id="app"><p>Đang tải dữ liệu chữ…</p></main>
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
-<script src="look.js"></script>
-<script src="sound.js"></script>
-<script src="fx.js"></script>
-<script src="tale.js"></script>
-<script src="game.js"></script>
-<script src="village.js"></script>
-<script src="life.js"></script>
-<script src="play.js"></script>
-<script src="gist.js"></script>
-<script src="sync.js"></script>
+<script src="look.js?v=5782c063"></script>
+<script src="sound.js?v=f8a78b3a"></script>
+<script src="fx.js?v=f4824207"></script>
+<script src="hero.js?v=a624df1d"></script>
+<script src="tale.js?v=27634ce1"></script>
+<script src="game.js?v=045b28ca"></script>
+<script src="village.js?v=e38a048c"></script>
+<script src="life.js?v=87fed815"></script>
+<script src="play.js?v=6bb78a52"></script>
+<script src="gist.js?v=4c335257"></script>
+<script src="sync.js?v=feaec76b"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -154,13 +155,17 @@ function tidy(){
   g.xu=Math.max(0,sum(g.led)-spent());g.trips=sum(g.tr);
 }
 tidy();
-look.use(S.game.look);
+look.use(S.game.look);hero.use(S.game.name);
 const SYNC={none:'Tiến độ đang lưu trên máy này.',busy:'Đang đồng bộ giữa các máy…',ok:'Đã đồng bộ. Mở trên máy khác sẽ thấy cùng tiến độ.',off:'Chưa kết nối được để đồng bộ. Tiến độ vẫn lưu trên máy này và sẽ tự gộp sau.'};
 const syncLine=()=>`<span data-sync>${SYNC[syncState]}</span>`;
 function syncStatus(s){syncState=s;document.querySelectorAll('[data-sync]').forEach(e=>e.textContent=SYNC[s])}
 /* progress arrived from another device: redraw only a resting page, never a lesson, a trip or a form */
+let welcome=null;
+/* someone with nothing done yet on this device */
+const isNew=()=>!S.game.vg.intro&&![S.cards,S.mat.c,S.mat.rad,S.game.life].some(o=>Object.keys(o).length);
 function syncChanged(){
-  look.use(S.game.look);
+  look.use(S.game.look);if(!welcome)hero.use(S.game.name);
+  if(welcome&&!isNew()){welcome();welcome=null;go('home');return}
   if(document.querySelector('#sea')||!document.querySelector('#app').matches(':has(#goRev,#map,#cp)'))return;
   const y=scrollY;go(view);scrollTo(0,y);
 }
@@ -218,7 +223,18 @@ let view='home',seq=0,V=null,harbour=null,LIFE=null,PLAY=null;
 /* a page may only finish its delayed steps while it is still the one on screen */
 const soon=(f,ms)=>{const t=seq;setTimeout(()=>{if(t===seq)f()},ms)};
 const enter=()=>{const a=$('#app');a.classList.remove('enter');void a.offsetWidth;a.classList.add('enter');setTimeout(()=>a.classList.remove('enter'),400)};
-function go(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
+/* A browser can keep some files from an earlier release next to newer ones; then a page breaks while it is drawn.
+   Fetch every file afresh and reload, once; if that does not help, say so instead of leaving the old page up. */
+async function heal(e){
+  console.error(e);const K='hsk-tai-lai';let last=0;try{last=+sessionStorage.getItem(K)||0}catch(x){}
+  $('#app').innerHTML='<div class="card"><h2>Trang vừa có bản mới</h2><p>Trình duyệt còn giữ vài file cũ. Đang tải lại, tiến độ của bạn vẫn còn nguyên.</p><button class="gobtn" id="rl">Tải lại trang</button></div>';
+  const fresh=async()=>{const l=[location.href,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin)),...performance.getEntriesByType('resource').map(x=>x.name).filter(u=>/\/d\/[a-z]+\.json/.test(u))];
+    await Promise.race([Promise.allSettled([...new Set(l)].map(u=>fetch(u,{cache:'reload'}))),new Promise(r=>setTimeout(r,8000))]);location.reload()};
+  $('#rl').onclick=fresh;if(Date.now()-last<60000)return;try{sessionStorage.setItem(K,Date.now())}catch(x){return}
+  fresh();
+}
+function go(v){try{turn(v)}catch(e){heal(e)}}
+function turn(v){seq++;if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(V&&V.ROUND[v]?'quanh':v));
   (({home,khoi,bothu,nghe,sai,cai,quanh})[v]||(()=>(PLAY&&PLAY.keys.includes(v)?PLAY:LIFE).page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go('quanh');scrollTo(0,0)}
@@ -230,7 +246,7 @@ function frame(k,at,tot,html,back){
   $('#app').innerHTML=`<div class="strip"><button id="out">Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}</button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}</div>${html}`;
   $('#out').onclick=()=>go(back);
 }
-const tell=(text,cls)=>{const m=$('#msg');if(!m)return;m.className='msg '+(cls||'');m.textContent=text;if(cls)snd.play(cls==='good'?'good':'soft');const f=document.querySelector('.talk .who');
+const tell=(text,cls)=>{const m=$('#msg');if(!m)return;m.className='msg '+(cls||'');m.textContent=hero.text(text);if(cls)snd.play(cls==='good'?'good':'soft');const f=document.querySelector('.talk .who');
   if(cls&&f&&!fx.calm())f.animate([{translate:'0 0'},{translate:cls==='good'?'0 -10px':'-4px 0'},{translate:cls==='good'?'0 0':'4px 0'},{translate:'0 0'}],{duration:380,easing:'ease-out'})};
 const cheer=(el,wet)=>{const b=el&&el.getBoundingClientRect();if(b)wet?fx.splash(b.left+b.width/2,b.top+b.height*.7,1.2):fx.burst(b.left+b.width/2,b.top+b.height/2,['var(--roof)','var(--gold)','var(--trim)'],10)};
 const wordRow=l=>l.map((w,i)=>`<i class="home" style="--n:${i}">${esc(w)}</i>`).join(' ');
@@ -373,7 +389,7 @@ function sai(){
 
 /* only on the website: on claude.ai the page syncs by itself */
 const web=()=>!(window.claude&&window.claude.use)&&window.gistStore;
-const gistCard=()=>!web()?'':`<div class="card"><h2>Đồng bộ các máy</h2>${gistStore.on()?`
+const gistCard=()=>!web()?'':`<div class="card" id="sy"><h2>Đồng bộ các máy</h2>${gistStore.on()?`
   <p>${syncLine()}</p><p class="note">Tiến độ nằm trong một gist bí mật ở tài khoản GitHub của bạn.</p><div class="row"><button class="b o" id="gx">Ngắt máy này</button></div>`:`
   <p class="note">Không bắt buộc. Làm một lần trên mỗi máy, cùng một tài khoản GitHub:</p>
   <ol style="padding-left:20px;margin:0 0 10px"><li><a href="${gistStore.link}" target="_blank" rel="noopener" style="color:var(--red)">Mở trang tạo mã của GitHub</a>. Quyền đã chọn sẵn, chỉ gồm Gists.</li><li>Bấm “Generate token” rồi copy mã.</li><li>Dán mã vào đây.</li></ol>
@@ -401,7 +417,7 @@ function lookBind(){
   $('#lr').onclick=()=>{L().own={};look.use(S.game.look);keep();dyes()};
 }
 function cai(){
-  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card">
+  $('#app').innerHTML=`<div class="two">${V.scene('ruong','Đồ nghề để hết trong này. Huy Hùng thì hay nằm lên trên.')}${lookCard()}<div class="card"><h2>Tên trong làng</h2><label for="hn">Cả làng gọi bạn là</label><input id="hn" maxlength="${hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${hero.OWN}"><p class="note">Tên này hiện trong mọi lời kể và lời thoại. Để trống thì trở về ${hero.OWN}.</p><div class="row"><button class="b r" id="hs">Đổi tên</button><button class="b o" id="hi">Xem lại mở đầu</button><span class="msg" id="hm" aria-live="polite"></span></div></div><div class="card">
   <h2>Chữ mang ra bãi cát</h2>
   <label for="dk">Lấy từ mới từ</label>
   <select id="dk">${[['12','HSK 1–2 (ôn nền chữ đã học)'],['3','HSK 3'],['4','HSK 4'],['5','HSK 5'],['6','HSK 6']].map(([v,n])=>`<option value="${v}" ${S.deck===v?'selected':''}>${n}</option>`).join('')}</select>
@@ -421,9 +437,11 @@ function cai(){
   $('#sv').onclick=()=>{S.deck=$('#dk').value;S.perDay=Math.max(1,Math.min(30,+$('#pd').value||3));S.setT=Date.now();
     const add=$('#cu').value.split(/[\s,，、;；]+/).map(s=>s.trim()).filter(s=>/\p{Script=Han}/u.test(s));
     for(const w of add)if(!S.custom.includes(w))S.custom.push(w);save();const y=scrollY;go('cai');scrollTo(0,y);$('#msg').textContent=`Đã lưu${add.length?', thêm '+add.length+' từ':''}.`};
+  $('#hn').value=hero.own?'':hero.name;$('#hs').onclick=()=>{S.game.name=hero.clean($('#hn').value);S.game.nameT=Date.now();hero.use(S.game.name);save();$('#hn').value=hero.own?'':hero.name;$('#hm').textContent=`Từ giờ cả làng gọi bạn là ${hero.name}.`;snd.play('good')};
+  if(harbour.intro)$('#hi').onclick=harbour.intro;else $('#hi').remove();
   gistBind();lookBind();
   $('#bk').onclick=()=>navigator.clipboard.writeText(JSON.stringify(S)).then(()=>$('#msg').textContent='Đã copy bản sao lưu.',()=>{$('#rs').value=JSON.stringify(S);$('#rs').select()});
-  $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();look.use(S.game.look);go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
+  $('#rb').onclick=()=>{try{const t=JSON.parse($('#rs').value);if(!t.cards)throw 0;S=Object.assign(S,t);tidy();save();look.use(S.game.look);hero.use(S.game.name);go('home')}catch(e){$('#rs').value='';$('#rs').placeholder='Đoạn sao lưu không hợp lệ.'}};
 }
 
 
@@ -567,7 +585,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(r=>r.json()),fetch('d/bothu.json').then(r=>r.json()).catch(()=>null),fetch('d/story.json').then(r=>r.json()).catch(()=>null),fetch('d/life.json').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf])=>{STORY=st;
+Promise.all([fetch('d/words.json?v=d3d1d55f').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=7b938ce2').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=9b062780').then(r=>r.json()).catch(()=>null)]).then(([w,c,m,st,lf])=>{STORY=st;
   WORDS=w.map(x=>({w:x[0],p:x[1],m:x[2],l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
   if(M)for(const x of Object.values(M.ch))if(x.w&&!DICT[x.w])DICT[x.w]={w:x.w,p:x.wp,m:x.wm,l:0};
   if(!window.HanziWriter){$('#app').innerHTML='<p>Không tải được thư viện vẽ nét. Hãy tải lại trang.</p>';return}
@@ -580,8 +598,13 @@ Promise.all([fetch('d/words.json').then(r=>r.json()),fetch('d/chars.json').then(
   if(!LIFE)$('#nav [data-v=quanh]').remove();
   document.querySelectorAll('#nav button').forEach(b=>b.firstElementChild.outerHTML=V.ICON[b.dataset.v]);
   go('home');
-  if(window.makeSync)sync=makeSync({S,tidy,store,changed:syncChanged,status:syncStatus});
-}).catch(()=>{$('#app').innerHTML='<p>Không tải được dữ liệu chữ. Hãy tải lại trang.</p>'});
+  /* first visit: the story comes before the map. Where progress may still be on its way from another
+     device, wait for it a moment; if it comes later, the story steps aside (syncChanged). */
+  const open=()=>{if(open.done)return;open.done=true;if(!STORY||!isNew())return;
+    welcome=harbour.welcome(()=>{welcome=null;go('home')},web()&&!gistStore.on()?()=>{welcome=null;S.game.vg.intro=+today().replace(/-/g,'');store();go('cai');const c=$('#sy');if(c)c.scrollIntoView({block:'start'})}:null)};
+  if(window.makeSync)sync=makeSync({S,tidy,store,changed:syncChanged,status:s=>{syncStatus(s);if(s!=='busy')open()}});
+  if(!isNew()||!sync)open();else setTimeout(open,2500);
+}).catch(e=>{if(e instanceof TypeError&&WORDS.length)return heal(e);$('#app').innerHTML='<p>Không tải được dữ liệu chữ. Hãy tải lại trang.</p>'});
 }
 </script>
 </body>

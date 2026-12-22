@@ -33,7 +33,7 @@ window.makeVillage = ({O, L, cloud, tale}, esc) => {
     hai: {good: [''], bad: ['']}
   };
   const pick = (k, ok) => { const l = SAY[k][ok ? 'good' : 'bad']; return l[Math.floor(Math.random() * l.length)]; };
-  const talk = (k, text, cls) => `<div class="talk">${tale.face1(k)}<div class="bubble"><b>${tale.NAME[k]}</b><div class="msg ${cls || ''}" id="msg" aria-live="polite">${text || ''}</div></div></div>`;
+  const talk = (k, text, cls) => `<div class="talk">${tale.face1(k)}<div class="bubble"><b>${window.hero.html(tale.NAME[k])}</b><div class="msg ${cls || ''}" id="msg" aria-live="polite">${window.hero.html(text || '')}</div></div></div>`;
   const scene = (p, text) => { const a = PLACE[p].art; return `<div class="scene">${tale.panel([a[0], a[1], a[2], text])}</div>`; };
 
   /* ---- icons, 32 x 32 ---- */

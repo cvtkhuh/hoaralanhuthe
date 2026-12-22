@@ -1,6 +1,7 @@
 /* The story side of Ra khơi: comic panels drawn from a few backgrounds and people.
    Panel data comes from d/story.json as [background, "people", speaker, text]. */
 window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
+  const hero = window.hero;
   const NAME = {hai: 'Demian', ong: 'Ông nội', na: 'Na', vu: 'Lâm Vũ', den: 'Chú Đèn', tu: 'Bà Tư', muc: 'Huy Hùng', van: 'Văn', bach: 'Bác Bách', phong: 'Phong', hanh: 'Cô Hạnh'};
   const SKIN = '#f7c9a6', TAN = '#eab48c', HAIR = '#4a342c';
   const body = (c, d) => `<path d="M-42 94Q-45 50-22 40Q0 33 22 40Q45 50 42 94Z" fill="${c}" ${O}/><path d="M-42 94Q-45 50-24 41Q-32 60-28 94Z" fill="${d}"/>`;
@@ -75,10 +76,10 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
     surf: `<svg viewBox="-62 -70 124 150" aria-hidden="true"><path d="M-56 66Q0 54 58 60Q50 76 0 76Q-44 78-56 66Z" fill="var(--gold)" ${O}/><path d="M-50 67Q0 60 52 63" fill="none" stroke="var(--roof)" stroke-width="2.500"/>${limb('M-7 28Q-24 38-22 60', TAN)}${limb('M7 28Q24 40 20 60', TAN)}${limb('M-12 0Q-28 6-40-4', TAN, 7)}${limb('M12 0Q28 8 42 2', TAN, 7)}${torso('var(--trim)')}${small}</svg>`,
     chute: `<svg viewBox="-80 -170 160 250" aria-hidden="true"><path d="M-74-92L-9 0M-38-96L-5-4M38-96L5-4M74-92L9 0" ${L}/><path d="M-76-90Q-72-164 0-166Q72-164 76-90Q56-106 38-94Q18-108 0-96Q-18-108-38-94Q-56-106-76-90Z" fill="var(--roof)" ${O}/><path d="M-38-94Q-34-150 0-166Q34-150 38-94Q18-108 0-96Q-18-108-38-94Z" fill="#fffaf0" ${O}/><path d="M-76-90Q-72-164 0-166Q-60-150-60-98Q-68-96-76-90Z" fill="#1d4a78" opacity=".25"/>${limb('M-6 28Q-10 44-14 58', '#6b7f8c')}${limb('M6 28Q12 42 8 60', '#6b7f8c')}${limb('M-12 0Q-24-8-22-26', '#f4edd3', 7)}${limb('M12 0Q24-8 22-26', '#f4edd3', 7)}${torso('#f4edd3')}${small}</svg>`
   };
-  const panel = p => `<figure class="tp">${art(p)}<figcaption>${p[2] ? `<b>${NAME[p[2]]}</b> “${esc(p[3])}”` : esc(p[3])}</figcaption></figure>`;
+  const panel = p => `<figure class="tp">${art(p)}<figcaption>${hero.html(p[2] ? `<b>${NAME[p[2]]}</b> “${esc(p[3])}”` : esc(p[3]))}</figcaption></figure>`;
   const face1 = k => `<svg class="who" viewBox="-32 -44 64 84" aria-hidden="true">${WHO[k]}</svg>`;
   const bust = k => `<svg class="bust" viewBox="-46 -52 92 148" aria-hidden="true"><g class="calm">${WHO[k]}</g></svg>`;
-  /* shows pages one after another inside `host`; a page = {title, panels, extra, button} */
+  /* shows pages one after another inside `host`; a page = {title, panels, extra, button, after(el), leave(el)} */
   function show(host, pages, done, skip) {
     let i = 0; const el = document.createElement('div'); el.className = 'tale'; host.append(el);
     const draw = () => {
@@ -87,11 +88,11 @@ window.makeTale = ({esc, O, L, cloud, gull, hut, boat, fishSvg}) => {
       el.scrollTop = 0; if (p.after) p.after(el);
       if (p.panels.some(x => x[0] === 'storm')) window.snd.play('thunder');
       else if (p.panels.some(x => x[1].includes('muc')) && Math.random() < .5) setTimeout(() => el.isConnected && window.snd.play('meow'), 600);
-      el.querySelector('#nx').onclick = () => { window.snd.play('page'); if (++i < pages.length) draw(); else end(); };
-      const s = el.querySelector('#skip'); if (s) s.onclick = end;
+      el.querySelector('#nx').onclick = () => { window.snd.play('page'); if (p.leave) p.leave(el); if (++i < pages.length) draw(); else end(); };
+      const s = el.querySelector('#skip'); if (s) s.onclick = () => { if (p.leave) p.leave(el); end(); };
     };
     const end = () => { el.remove(); done(); };
     draw();
   }
-  return {show, face1, bust, panel, NAME, back, pose: k => POSE[k]};
+  return {show, face1, bust, panel, NAME, back, head: k => WHO[k], pose: k => POSE[k]};
 };

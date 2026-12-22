@@ -144,3 +144,4 @@ nav button span{display:block;text-align:left;line-height:1.2;white-space:nowrap
 .plant b{position:absolute;left:50%;top:0;translate:-50% 0;width:48px;height:48px;border:2.5px solid var(--pen);border-radius:7px 9px 6px 10px;background:var(--panel);font-size:31px;line-height:46px}.plant.got{opacity:.35}.plant.off{opacity:.12}.plant.in b{background:var(--gold)}
 .no{animation:no .34s ease-out!important}
 @media(prefers-reduced-motion:reduce){.diver,.rider svg,.chute,.stage .bit{animation:none}}
+.naming{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;margin-top:12px}.naming svg{width:64px;border:2.5px solid var(--pen);border-radius:5px 8px 6px 9px;background:var(--air)}.naming label{display:block;font-weight:600;font-size:17px;line-height:1.4;margin:0 0 6px}.naming input{width:100%;box-sizing:border-box;font-size:18px}.naming .note{margin:6px 0 0}

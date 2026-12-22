@@ -75,7 +75,21 @@ window.makeSea = api => {
   const mount = () => { const d = document.createElement('div'); d.id = 'sea'; document.body.append(d); document.body.style.overflow = 'hidden'; return d; };
   const unmount = d => { d.remove(); window.snd.scene('port'); document.body.style.overflow = ''; };
   const reread = pages => { const d = mount(); tale.show(d, pages, () => unmount(d), true); };
+  harbour.intro = T && (() => reread(introPages('Về Rương đồ')));
   const introPages = last => { const p = []; for (let i = 0; i < T.intro.length; i += 2) p.push({title: i ? '' : 'Làng Cát Vàng', panels: T.intro.slice(i, i + 2)}); p[p.length - 1].button = last; return p; };
+  /* the first visit: the story opens by itself and asks what to call the heroine.
+     The name is kept only when the story closes, so progress arriving from another device still wins. */
+  harbour.welcome = (done, elsewhere) => {
+    const d = mount(), g = G(), I = T.intro; let shut = false;
+    const ask = {title: 'Làng Cát Vàng', panels: I.slice(0, 1), button: 'Vào chuyện',
+      extra: `<form class="leaf naming" id="nm"><svg viewBox="-34 -44 68 88" aria-hidden="true">${tale.head('hai')}</svg><div><label for="nmi">Bạn là cô gái trong chuyện này. Cả làng gọi bạn là gì?</label><input id="nmi" maxlength="${window.hero.MAX}" autocomplete="off" spellcheck="false" placeholder="${window.hero.OWN}"><p class="note">Để trống thì bạn tên ${window.hero.OWN}. Sau này đổi lại được ở Rương đồ.</p></div></form>${elsewhere ? '<button class="b o" id="els" style="margin-top:10px">Tôi đã chơi ở máy khác</button>' : ''}`,
+      after: el => { el.querySelector('#nm').onsubmit = e => { e.preventDefault(); el.querySelector('#nx').click(); }; const b = el.querySelector('#els'); if (b) b.onclick = () => { close(); elsewhere(); }; },
+      leave: el => window.hero.use(el.querySelector('#nmi').value)};
+    const pages = [ask]; for (let i = 1; i < I.length; i += 2) pages.push({panels: I.slice(i, i + 2)}); pages[pages.length - 1].button = 'Về làng';
+    const close = () => { if (shut) return; shut = true; unmount(d); window.hero.use(g.name); };
+    tale.show(d, pages, () => { if (shut) return; const n = window.hero.name; if (!window.hero.own) { g.name = n; g.nameT = Date.now(); } g.vg.intro = ymd(); save(); close(); done(); }, true);
+    return close;
+  };
   /* an ordinary day: something of this season first, else whichever was longest ago */
   function plainDay() {
     const g = G(), mo = +api.today().slice(5, 7), now = ymd(), all = Object.entries(T.days), seen = id => g.vg[id] || 0;
