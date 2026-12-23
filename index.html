@@ -27,15 +27,15 @@
 <link rel="preload" as="fetch" crossorigin href="d/bothu.json?v=33756d45">
 <link rel="preload" as="fetch" crossorigin href="d/story.json?v=769c6c2d">
 <link rel="preload" as="fetch" crossorigin href="d/life.json?v=46e91184">
-<link rel="preload" as="fetch" crossorigin href="d/meo.json?v=09da051e">
-<link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=dc2a1995">
+<link rel="preload" as="fetch" crossorigin href="d/meo.json?v=dffa6a00">
+<link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=538c2306">
 <link rel="preload" as="fetch" crossorigin href="d/thu-suc.json?v=4cc950e0">
 <link rel="preload" as="fetch" crossorigin href="d/ngay.json?v=ceb326a3">
-<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=fe8ec864">
+<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=d7f0c477">
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script src="ra.js?v=6b9ee9bb"></script>
+<script src="ra.js?v=f9b953ea"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -122,10 +122,10 @@ function noVoice(){
 const speak=w=>voice.say(w);
 function deviceSpeak(w){
   if(!('speechSynthesis' in window)||speechSynthesis.getVoices().length&&!zhVoice()){noVoice();return false}
-  try{const me=++spoke,u=new SpeechSynthesisUtterance(w);u.lang='zh-CN';u.rate=.8;
-    const v=zhVoice();if(v)u.voice=v;const on=x=>{if(me!==spoke)return;document.body.classList.toggle('talking',x);snd.duck(x)};u.onstart=()=>on(true);u.onend=()=>on(false);u.onerror=e=>{on(false);if(me===spoke&&/unavailable/.test(e.error))noVoice()};
+  try{const me=++spoke,v=zhVoice(),us=(w.length>45&&w.match(/[^。！？；]+[。！？；”]*/g)||[w]).map(t=>{const u=new SpeechSynthesisUtterance(t);u.lang='zh-CN';u.rate=.8;if(v)u.voice=v;return u});   // browsers cut a long text short: sentence by sentence
+    const on=x=>{if(me!==spoke)return;document.body.classList.toggle('talking',x);snd.duck(x)};us[0].onstart=()=>on(true);us[us.length-1].onend=()=>on(false);for(const u of us)u.onerror=e=>{on(false);if(me===spoke&&/unavailable/.test(e.error))noVoice()};
     /* some browsers lose a text given in the same moment as the last one was cut off */
-    const say=()=>{if(me===spoke)speechSynthesis.speak(u)},w8=quietAt-Date.now();w8>0?setTimeout(say,w8):say();return true}catch(e){return false}
+    const say=()=>{if(me===spoke)us.forEach(u=>speechSynthesis.speak(u))},w8=quietAt-Date.now();w8>0?setTimeout(say,w8):say();return true}catch(e){return false}
 }
 let spoke=0,quietAt=0;
 deviceSpeak.busy=()=>'speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending);
@@ -202,7 +202,7 @@ function toVillage(){
   go('home');
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vil]')){e.stopPropagation();toVillage()}},true);
-function go(v){if(hero.hid&&(v==='sach'||v==='doc')){meet(()=>{S.game.vg.d_sach=1;save();go(v)});return}if(!welcome&&hello1(v)){S.game.vg['d_'+v]=1;save();harbour.film(harbour.reel.CALL[v],()=>{save();go(v)},{auto:false});return}try{turn(v)}catch(e){heal(e)}}
+function go(v){if(hero.hid&&(v==='sach'||v==='doc'||v==='thi')){meet(()=>{S.game.vg.d_sach=1;save();go(v)});return}if(!welcome&&hello1(v)){S.game.vg['d_'+v]=1;save();harbour.film(harbour.reel.CALL[v],()=>{save();go(v)},{auto:false});return}try{turn(v)}catch(e){heal(e)}}
 /* the first time at the bookshop: somebody stands behind the shelf, and the player says who. Everything that shows this
    person waits for it; players from before it was asked here keep what they chose */
 const MEET=[{bg:'shop',who:'bach hai',k:'bach',t:'Vào xem đi cháu, sách mới về hôm qua.'},{bg:'shop',who:'hai',k:'hai',t:'Ủa, ai vừa hắt xì sau kệ sách vậy?',stop:true,button:'Chào một tiếng'},{bg:'shop',who:'hai van',k:'van',t:'À… chào Demian. Mình là Văn.'}];
@@ -216,13 +216,23 @@ const VAN=/"(?:[a-z]+ )*van(?: [a-z]+)*"|Văn|\[anh\|/;const shy=x=>hero.hid&&VA
 let drawn=false;
 /* the page as it looked is kept, so that the next opening shows the village before anything has loaded (vo.js) */
 const kept0=()=>setTimeout(()=>{if(view!=='home'||welcome||document.body.className||document.querySelector('dialog[open]'))return;const r=document.documentElement,a=$('#app').cloneNode(true);a.querySelectorAll('.hi,.hibub,dialog').forEach(e=>e.remove());try{localStorage.setItem('hsk-canh-truoc',JSON.stringify({h:a.innerHTML,s:r.getAttribute('style')||'',c:r.className,m:window.CHO&&dress.coat(window.CHO),d:{...r.dataset}}))}catch(e){}},60);
-function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;nhac.hush(false);nhac.at(V&&V.PLACE[v]&&V.PLACE[v].in||v);document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';voice.stop();snd.scene('');
+function turn(v){seq++;if(THI)THI.stop();const same=drawn&&v===view&&!document.body.className;drawn=true;nhac.hush(false);nhac.at(V&&V.PLACE[v]&&V.PLACE[v].in||v);document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';voice.stop();snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua',pv:'pv'}[v];
-  (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),dan:()=>DAN?DAN.page():go('tra'),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(le.has(v)?()=>le.page(v):0)||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
+  (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),dan:()=>DAN?DAN.page():go('tra'),thi:thiPage,bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(le.has(v)?()=>le.page(v):0)||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
   if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(v==='home'){kept0();if(!walking()&&!isNew()){const pop=()=>{if(view!=='home'||welcome||momAt)return;if($('.coach'))setTimeout(pop,900);else le.card()};setTimeout(pop,0)}}if(!welcome){if(!same)sayHi(v);who.greet($('#app'));if(momAt&&!walking()){const k=momAt;momAt='';MOM.after(k)}}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
+/* files that are fetched only when they are needed: later lessons, mock exams. VER is filled in when the site is built */
+const VER={"lesson-5.json": "1f0458f3", "lesson-6.json": "b2db6390", "thi-1.json": "618526b3", "thi-2.json": "2e0889a4", "thi-3.json": "2f20f21f", "thi-4.json": "88e37e93", "thi-5.json": "c739344a", "thi.js": "4f318133"},far=f=>`d/${f}${VER[f]?'?v='+VER[f]:''}`,get=u=>{const f=far(u.replace(/^d\//,'')),go=()=>fetch(f).then(r=>{if(!r.ok)throw new Error('none');return r.json()});return go().catch(()=>new Promise(r=>setTimeout(r,900)).then(go))};
+let THI=null;
+function thiPage(){
+  if(THI){THI.page();return}
+  frame('sach',0,0,`<div class="one">${V.talk('van','Đợi mình lấy tập đề ra nhé.')}<div class="row" id="go"></div></div>`,'sach');const at=$('#go'),s=document.createElement('script');s.src=far('thi.js');
+  s.onload=()=>{window.THI=THI=THI||makeThi({S,save,today,frame,tell,esc,V,go,speak,makeWriter,$,LES,get,coin});if(at.isConnected)THI.page()};
+  s.onerror=()=>{s.remove();if(!at.isConnected)return;tell('Chưa lấy được đề. Xem lại mạng rồi thử lần nữa nhé.');at.innerHTML='<button class="gobtn" id="re">Thử lại</button>';$('#re').onclick=thiPage};
+  document.head.append(s);
+}
 const VILBTN='<button class="tov" data-vil></button>';
 const HELPBTN='<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button>';
 /* a lesson takes the whole screen: the menu goes away, the sun shows how far the day has come */
@@ -672,7 +682,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=09da051e').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=dc2a1995').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=fe8ec864').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=dffa6a00').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=538c2306').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=d7f0c477').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
@@ -693,7 +703,7 @@ Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.j
   DAN=dj&&window.makeDan?makeDan({data:dj,S,save,today,frame,tell,cheer,esc,V,go,speak,played,$}):null;
   MOM=mj&&window.makeMoments?makeMoments({data:mj,S,save,today,esc,V,kit:harbour.kit,speak,$}):null;
   le.make({S,save,tidy,today,esc,V,speak,coin,go,kit:harbour.kit,MOM,cheer,$});
-  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin:lesCoin,known,knew}):null;
+  LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin:lesCoin,known,knew,more:n=>get(`d/lesson-${n}.json`)}):null;
   if(window.startTra)startTra({dict:TD,speak});
   window.LES=LES;lesSeen=lesDone();window.MOM=MOM;HI=nj&&window.makeGreet?makeGreet({data:nj,day:cj,S,save,today}):null;
   if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,walk:()=>{round=new Set();go('home')},walking,$});window.help={set:HELP.set};
