@@ -35,7 +35,7 @@
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script src="ra.js?v=931db1dc"></script>
+<script src="ra.js?v=351bdd85"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -122,9 +122,14 @@ function noVoice(){
 const speak=w=>voice.say(w);
 function deviceSpeak(w){
   if(!('speechSynthesis' in window)||speechSynthesis.getVoices().length&&!zhVoice()){noVoice();return false}
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w);u.lang='zh-CN';u.rate=.8;
-    const v=zhVoice();if(v)u.voice=v;const on=x=>{document.body.classList.toggle('talking',x);snd.duck(x)};u.onstart=()=>on(true);u.onend=()=>on(false);u.onerror=e=>{on(false);if(/unavailable/.test(e.error))noVoice()};speechSynthesis.speak(u);return true}catch(e){return false}
+  try{const me=++spoke,u=new SpeechSynthesisUtterance(w);u.lang='zh-CN';u.rate=.8;
+    const v=zhVoice();if(v)u.voice=v;const on=x=>{if(me!==spoke)return;document.body.classList.toggle('talking',x);snd.duck(x)};u.onstart=()=>on(true);u.onend=()=>on(false);u.onerror=e=>{on(false);if(me===spoke&&/unavailable/.test(e.error))noVoice()};
+    /* some browsers lose a text given in the same moment as the last one was cut off */
+    const say=()=>{if(me===spoke)speechSynthesis.speak(u)},w8=quietAt-Date.now();w8>0?setTimeout(say,w8):say();return true}catch(e){return false}
 }
+let spoke=0,quietAt=0;
+deviceSpeak.busy=()=>'speechSynthesis' in window&&(speechSynthesis.speaking||speechSynthesis.pending);
+deviceSpeak.stop=()=>{spoke++;if(deviceSpeak.busy()){speechSynthesis.cancel();quietAt=Date.now()+60}};
 function partsHTML(c){
   const x=CH[c];if(!x)return '';
   const [dec,rad,type,sem,pho,hint]=x;
@@ -212,7 +217,7 @@ const VAN=/"(?:[a-z]+ )*van(?: [a-z]+)*"|Văn|\[anh\|/;const shy=x=>hero.hid&&VA
 let drawn=false;
 /* the page as it looked is kept, so that the next opening shows the village before anything has loaded (vo.js) */
 const kept0=()=>setTimeout(()=>{if(view!=='home'||welcome||document.body.className||document.querySelector('dialog[open]'))return;const r=document.documentElement,a=$('#app').cloneNode(true);a.querySelectorAll('.hi,.hibub,dialog').forEach(e=>e.remove());try{localStorage.setItem('hsk-canh-truoc',JSON.stringify({h:a.innerHTML,s:r.getAttribute('style')||'',c:r.className,m:window.CHO&&dress.coat(window.CHO),d:{...r.dataset}}))}catch(e){}},60);
-function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;nhac.hush(false);nhac.at(V&&V.PLACE[v]&&V.PLACE[v].in||v);document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';if('speechSynthesis' in window)speechSynthesis.cancel();document.body.classList.remove('talking');snd.duck(false);snd.scene('');
+function turn(v){seq++;const same=drawn&&v===view&&!document.body.className;drawn=true;nhac.hush(false);nhac.at(V&&V.PLACE[v]&&V.PLACE[v].in||v);document.documentElement.dataset.at=v==='home'?'home':'in';if(v!==view||document.body.className)enter();view=v;document.body.className='';voice.stop();snd.scene('');
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua',pv:'pv'}[v];
   (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),noel:()=>NOEL?NOEL.page():go('home'),dan:()=>DAN?DAN.page():go('tra'),bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
@@ -223,7 +228,7 @@ const VILBTN='<button class="tov" data-vil></button>';
 const HELPBTN='<button class="sndb hlp" data-help aria-label="Hướng dẫn và giải thích">?</button>';
 /* a lesson takes the whole screen: the menu goes away, the sun shows how far the day has come */
 function frame(k,at,tot,html,back){
-  seq++;document.body.className='lesson at-'+k;nhac.at(nhac.state().place,true);if(k==='vo')nhac.hush(true);snd.scene(k==='bai'?'beach':'');
+  seq++;voice.stop();document.body.className='lesson at-'+k;nhac.at(nhac.state().place,true);if(k==='vo')nhac.hush(true);snd.scene(k==='bai'?'beach':'');
   $('#app').innerHTML=`<div class="strip">${VILBTN}<button id="out" class="up1" ${back==='home'?'hidden':''} aria-label="Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}"><span>Về ${back==='home'?'làng':V.PLACE[V.AT[back]].n}</span></button>${tot?`<div class="way" role="img" aria-label="${at+1} trên ${tot}"><i style="left:${Math.min(1,at/tot)*100}%"></i></div>`:'<div class="way" style="border:0"></div>'}${snd.button}${HELPBTN}</div>${html}`;
   $('#out').onclick=()=>go(back);if(HELP)HELP.screen(k,view);who.greet($('#app'));
 }
@@ -361,10 +366,12 @@ function learn(list){
     const stepNames=['Xem nét','Đồ lần 1','Đồ lần 2','Tự nhớ'];
     const doChar=()=>{
       if(ci>=chars.length){if(!S.cards[w])S.cards[w]={b:0,n:0,wrong:0,due:addDays(1),added:today(),t:Date.now()};S.newLog[today()]=(S.newLog[today()]||0)+1;save();met.push(w);coin(3);wi++;next();return}
-      const c=chars[ci];let step=0,writer;
+      const c=chars[ci];let step=0,writer,tick=0;
+      /* a delayed step belongs to the drawing it came from: any button in between calls it off */
+      const later=(f,ms)=>{const t=tick;soon(()=>{if(t===tick)f()},ms)},on1=()=>{tick++;step++;if(step>3){ci++;doChar()}else run()};
       frame('bai',wi+ci/chars.length,list.length,`<div class="desk"><div class="word"><p class="big han">${[...w].map(z=>z===c?`<span class="hot">${esc(z)}</span>`:esc(z)).join('')}</p><div><div class="py">${esc(x.p)}</div><div class="mean">${esc(x.m)}</div></div><button class="b o" id="sp">Nghe</button></div>
       <div class="board"><div class="steps" id="st"></div><div class="boxes"><div class="tz sand cur" id="tz"></div></div>
-        ${V.talk('na')}<div class="row"><button class="b" id="skip">Bước tiếp</button><button class="b o" id="again">Xem lại</button><button class="b o" id="kn">Biết rồi</button></div></div>
+        ${V.talk('na')}<div class="row"><button class="b" id="skip" data-one>Bước tiếp</button><button class="b o" id="again">Xem lại</button><button class="b o" id="kn">Biết rồi</button></div></div>
       <div class="about">${partsHTML(c)}${tipOf(c)||`<p class="note">Tự đặt một câu chuyện ghép các phần lại, hoặc hỏi Claude: “Gợi ý câu chuyện nhớ chữ ${esc(c)}”.</p>`}</div></div>`,back);
       hint({c:[c],w,open:true,q:`Đang học chữ ${c} trong từ ${w}.`});
       $('#kn').onclick=()=>{writer&&writer.cancelQuiz&&writer.cancelQuiz();S.cards[w]={b:3,n:0,wrong:0,due:addDays(14),added:today(),t:Date.now(),k:1};save();snd.play('page');
@@ -380,12 +387,12 @@ function learn(list){
         writer.quiz({leniency:1.1,onCorrectStroke:()=>snd.play('sand'),onMistake:()=>snd.play('stray'),onComplete:s=>{
           const m=s.totalMistakes,ok=m<=1;
           tell(ok?'Đúng rồi! '+V.pick('na',true):`Lệch ${m} nét. `+V.pick('na',false),ok?'good':'bad');
-          if(ok){cheer($('#tz'),true);step++;soon(wave,350);soon(()=>{if(step>3){ci++;doChar()}else run()},850)}
-          else{soon(wave,700);soon(run,1200)}
+          if(ok){cheer($('#tz'),true);later(wave,350);later(on1,850)}
+          else{later(wave,700);later(run,1200)}
         }});
       };
-      $('#again').onclick=()=>{writer&&writer.cancelQuiz&&writer.cancelQuiz();const v=makeWriter($('#tz'),c,{showCharacter:false,showOutline:true},1,true);v.animateCharacter({onComplete:()=>soon(run,600)})};
-      $('#skip').onclick=()=>{writer&&writer.cancelQuiz&&writer.cancelQuiz();step++;if(step>3){ci++;doChar()}else run()};
+      $('#again').onclick=()=>{tick++;writer&&writer.cancelQuiz&&writer.cancelQuiz();const v=makeWriter($('#tz'),c,{showCharacter:false,showOutline:true},1,true);const t=tick;v.animateCharacter({onComplete:()=>{if(t===tick)later(run,600)}})};
+      $('#skip').onclick=()=>{writer&&writer.cancelQuiz&&writer.cancelQuiz();on1()};
       run();
     };
     doChar();
@@ -412,13 +419,14 @@ function review(list,mode){
     $('#kn').onclick=()=>{writer&&writer.cancelQuiz&&writer.cancelQuiz();const c=S.cards[w]||{n:0,wrong:0};c.b=Math.max(c.b||0,3);c.due=addDays(14);c.last=today();c.t=Date.now();c.k=1;S.cards[w]=c;save();snd.play('page');i++;next()};
     hint({c:chars.filter(hasStroke),w,q:listen?'Bấm Nghe lại, đoán từ, rồi viết. Nét mờ hiện ra khi bấm Gợi ý.':`Nhớ lại từ có nghĩa “${x.m}”. Thử nghĩ tới bộ thủ trước, nó thường đứng bên trái hoặc phía trên.`});
     const hear=()=>{if(!speak(w))tell('Máy này không đọc được tiếng Trung, mình ôn ở cuốn sổ của ông nhé.')};
-    $('#sp').onclick=hear;if(listen){snd.play('radio');soon(hear,320)}
-    let writer;
+    $('#sp').onclick=hear;if(listen){snd.play('radio');soon(()=>{if(!over)hear()},320)}
+    let writer,over=false;
     const finish=()=>{
+      if(over)return;over=true;
       const ok=miss<=1&&!hinted;(ok?kept:lost).push(w);grade(w,ok);
       $('#py').textContent=x.p;$('#mn').textContent=x.m;
       tell((ok?'Đúng rồi. ':'Chưa đúng, mai từ này quay lại. ')+V.pick(P.who,ok),ok?'good':'bad');
-      $('#hint').remove();$('#kn').remove();const g=$('#give');g.textContent='Tiếp';g.className='b r';g.onclick=()=>{i++;next()};
+      $('#hint').remove();$('#kn').remove();$('#give').outerHTML='<button class="b r" id="give">Tiếp</button>';$('#give').onclick=()=>{i++;next()};
       if(!ok){const t=chars.map(tipOf).join('');if(t)$('.board').insertAdjacentHTML('beforeend',`<div class="tip">${t}</div>`)}
       if(ok)document.querySelectorAll('.tz').forEach(e=>cheer(e));
       else chars.forEach((c,z)=>{if(hasStroke(c)){const v=makeWriter($('#b'+z),c,{showOutline:true},n);soon(()=>v.animateCharacter(),z*1500)}});
