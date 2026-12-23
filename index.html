@@ -30,12 +30,12 @@
 <link rel="preload" as="fetch" crossorigin href="d/meo.json?v=aabdb8be">
 <link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=a0ca2b07">
 <link rel="preload" as="fetch" crossorigin href="d/thu-suc.json?v=4cc950e0">
-<link rel="preload" as="fetch" crossorigin href="d/ngay.json?v=ceb326a3">
+<link rel="preload" as="fetch" crossorigin href="d/ngay.json?v=837cd495">
 <link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=7e1d7627">
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script src="ra.js?v=2ae35cc9"></script>
+<script src="ra.js?v=0273fccd"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -220,7 +220,7 @@ function turn(v){seq++;if(THI)THI.stop();const same=drawn&&v===view&&!document.b
   for(const b of document.querySelectorAll('#nav button'))b.setAttribute('aria-current',b.dataset.v===(v==='so'||v==='cai'?v:v==='bac'?'cai':'home'));
   const story={doc:'sach',net:'vo',dua:'dua',pv:'pv'}[v];
   (({home,khoi,nghe,so,cai,ke,xay:()=>SHOP.page(),tudo:()=>ROBE.page(),dan:()=>DAN?DAN.page():go('tra'),thi:thiPage,bac:()=>HELP.level(),cuon:()=>review(dueList()),cat:()=>learn(newQueue().slice(0,newLeft()))})[v]||(le.has(v)?()=>le.page(v):0)||(()=>V.TOWN.includes(v)?place(v):story?LIFE.page(story):PLAY.page(v)))();
-  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(v==='home'){kept0();if(!walking()&&!isNew()){const pop=()=>{if(view!=='home'||welcome||momAt)return;if($('.coach'))setTimeout(pop,900);else le.card()};setTimeout(pop,0)}}if(!welcome){if(!same)sayHi(v);who.greet($('#app'));if(momAt&&!walking()){const k=momAt;momAt='';MOM.after(k)}}}
+  if(!document.body.className)$('#app').insertAdjacentHTML('afterbegin',V.title(v));const up=$('[data-up]');if(up)up.onclick=()=>go(up.dataset.up);scrollTo(0,0);if(HELP&&!document.body.className)HELP.page(v);if(v==='home'){kept0();if(!walking()&&!isNew()){const pop=()=>{if(view!=='home'||welcome||momAt)return;if(!$('.coach'))le.card()};setTimeout(pop,0)}}if(!welcome){if(!same&&v!=='bac')sayHi(v);who.greet($('#app'));if(momAt&&!walking()){const k=momAt;momAt='';MOM.after(k)}}}
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 /* files that are fetched only when they are needed: later lessons, mock exams. VER is filled in when the site is built */
@@ -284,7 +284,8 @@ function scenes(){
   const own=[];for(let i=0;NGAY.nha[i];i++)for(const k of V.TOWN)own.push({...NGAY[k][i],k,id:'h_'+k+i});
   const old=Object.entries(STORY?STORY.days:{}).map(([id,d])=>({...d,k:WHERE[d.a[0][0]]||'nha',id:'h_'+id})),plain=old.filter(d=>!d.m),out=[];
   own.forEach((e,i)=>{out.push(e);if(i%3===2&&plain.length)out.push(plain.shift())});
-  return{all:out.filter(e=>!shy(e)),season:old.filter(d=>d.m&&d.m.includes(+today().slice(5,7)))};
+  const white=document.documentElement.classList.contains('snow');              // no rain while the roofs are white
+  return{all:out.filter(e=>!shy(e)&&!(white&&/mưa/i.test(JSON.stringify([e.t,e.a,e.z])))),season:old.filter(d=>d.m&&d.m.includes(+today().slice(5,7)))};
 }
 function todayScene(){const {all,season}=scenes(),n=dayNo();return season.length&&n%5===0?season[(n/5)%season.length]:all[n%all.length]}
 const met=e=>S.game.vg[e.id]===ymd(),see=(e,done)=>{if(!met(e)&&e.id===todayScene().id)coin(5);S.game.vg[e.id]=ymd();save();harbour.show([{title:e.t,panels:e.a,button:'Rồi sao nữa?'},{panels:e.z,button:'Thôi, mình đi tiếp'}],done)};
@@ -294,16 +295,18 @@ const hourName=()=>{const n=new Date().getHours();return n<4||n>=19?'Tối nay':
 
 /* the first day: any house will do. Its neighbour shows a character and asks how far the hero has come; the others say hello at the
    first real visit (hello1). "round" is a second walk, for someone who wants to see it again: as many houses as one likes */
-let round=null;
+let round=null,came='';
 const walking=()=>round||S.game.vg.dao===1,asked=k=>round?round.has(k):!!S.game.vg['d_'+k];
+/* on into the house the player was just visiting; at the pier the boat sails at once */
+function arrive(){const k=came;came='';if(k!=='ben'||!M){go(k||'home');return}go('khoi');const b=$('#sail');if(b)b.click()}
 function walk(){
   snd.scene('beach');
-  const end=()=>{const again=!!round;round=null;if(!again){S.game.vg.dao=Date.now();save()}go(!again&&HELP&&S.game.lv===undefined?'bac':'home')};
+  const end=k=>{const again=!!round;came=typeof k==='string'?k:'';round=null;if(!again){S.game.vg.dao=Date.now();save()}if(!again&&HELP&&S.game.lv===undefined)go('bac');else arrive()};
   const n=V.TOWN.filter(asked).length,say=!round?'Con ghé nhà nào trước cũng được. Muốn câu chữ thì ra Bến thuyền.':n<V.TOWN.length?'Ghé lại nhà nào cũng được. Mỗi nhà một chữ.':'Đủ cả làng rồi đó con.';
-  $('#app').innerHTML=`<div class="now">${V.talk('ong',esc(say))}<div class="row"><button class="b o" id="dx">${round?'Thôi dạo':'Bỏ qua'}</button></div></div>
+  $('#app').innerHTML=`<div class="now">${V.talk('ong',esc(say))}<div class="row"><button class="b o" id="dx">${round?'Thôi dạo':S.game.lv===undefined?'Chọn trình độ trước':'Bỏ qua'}</button></div></div>
   ${V.map(Object.fromEntries(V.TOWN.filter(asked).map(k=>[k,'✓'])),'',harbour.kit.boat(S.game.boat),SHOP.onMap())}`;
   $('#dx').onclick=end;
-  $('#vil').onclick=e=>{const b=e.target.closest('.spot');if(!b)return;const k=b.dataset.p,ask=!round&&S.game.lv===undefined,call=harbour.reel.CALL[k],back=()=>{if(round){round.add(k);go('home')}else{S.game.vg['d_'+k]=1;end()}};
+  $('#vil').onclick=e=>{const b=e.target.closest('.spot');if(!b)return;const k=b.dataset.p,ask=!round&&S.game.lv===undefined,call=harbour.reel.CALL[k],back=()=>{if(round){round.add(k);go('home')}else{S.game.vg['d_'+k]=1;end(k)}};
     if(k==='sach'&&hero.hid)meet(back,ask);else harbour.film(ask?[...call,harbour.reel.ask(call)]:call,back,{auto:false})};
 }
 /* a house not visited on the first day introduces itself when the player first comes by */
@@ -680,7 +683,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=4248de91').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=aabdb8be').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=a0ca2b07').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=7e1d7627').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=4248de91').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=aabdb8be').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=a0ca2b07').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=837cd495').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=7e1d7627').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
@@ -704,7 +707,7 @@ Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.j
   LES=ls&&window.makeLesson?makeLesson({data:ls,meo:MEO||{},S,save,today,frame,soon,tell,cheer,esc,V,go,speak,makeWriter,$,keep,kept,coin:lesCoin,known,knew,more:n=>get(`d/lesson-${n}.json`)}):null;
   if(window.startTra)startTra({dict:TD,speak});
   window.LES=LES;lesSeen=lesDone();window.MOM=MOM;HI=nj&&window.makeGreet?makeGreet({data:nj,day:cj,S,save,today}):null;
-  if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,walk:()=>{round=new Set();go('home')},walking,$});window.help={set:HELP.set};
+  if(window.makeHelp){HELP=makeHelp({S,M,LES,TEST:ts,WORDS,save,today,frame,esc,V,go,speak,mix,info,about,arrive,walk:()=>{round=new Set();go('home')},walking,$});window.help={set:HELP.set};
     HELP.known();if(LES){const open=LES.open;const shown=new Set(ls.l.filter(e=>e.pl==='sach'||VAN.test(JSON.stringify(e))).map(e=>e.id).concat('on:sach',(ls.c||[]).filter(e=>VAN.test(JSON.stringify(e))).map(e=>'thu:'+e.id)));
     LES.open=(...a)=>{if(hero.hid&&shown.has(a[0])){meet(()=>LES.open(...a));return}HELP.inLesson();open(...a)}}}
   document.querySelectorAll('#nav button').forEach(b=>b.firstElementChild.outerHTML=V.ICON[b.dataset.v]);
