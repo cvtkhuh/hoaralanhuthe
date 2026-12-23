@@ -35,8 +35,7 @@
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script>window.VOICES=false</script>
-<script src="ra.js?v=6b1aaa07"></script>
+<script src="ra.js?v=3e425bfe"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -110,7 +109,7 @@ const boxSize=n=>n===1?Math.max(200,Math.min(300,innerWidth-84,innerHeight-400))
 function makeWriter(el,c,opts,n=2,sand){
   const size=boxSize(n);
   el.innerHTML=tzBox(size)+'<div class="w"></div>';el.style.width=size+'px';el.style.height=size+'px';
-  return HanziWriter.create(el.querySelector('.w'),c,Object.assign({width:size,height:size,padding:8,showCharacter:false,showOutline:false,showHintAfterMisses:3,strokeAnimationSpeed:1,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>stroke(ch).then(ok,err)},colors(sand),opts||{}));
+  return HanziWriter.create(el.querySelector('.w'),c,Object.assign({width:size,height:size,padding:8,showCharacter:false,showOutline:false,showHintAfterMisses:3,strokeAnimationSpeed:1,delayBetweenStrokes:250,charDataLoader:(ch,ok,err)=>stroke(ch).then(ok,err),onLoadCharDataError:()=>tell('Chưa tải được nét của chữ này, chắc mạng đang yếu. Bạn bỏ qua hoặc quay lại sau nhé.')},colors(sand),opts||{}));
 }
 /* the list of voices may come late, so an empty one proves nothing; a full one without Chinese does */
 const zhVoice=()=>{const l=speechSynthesis.getVoices(),f=r=>l.find(v=>r.test(v.lang));return f(/^(zh|cmn)[-_](hans[-_])?CN/i)||f(/^(cmn|zh)(?!.*(HK|yue))/i)};
