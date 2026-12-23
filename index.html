@@ -27,15 +27,15 @@
 <link rel="preload" as="fetch" crossorigin href="d/bothu.json?v=33756d45">
 <link rel="preload" as="fetch" crossorigin href="d/story.json?v=769c6c2d">
 <link rel="preload" as="fetch" crossorigin href="d/life.json?v=46e91184">
-<link rel="preload" as="fetch" crossorigin href="d/meo.json?v=f735e429">
-<link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=133736ba">
+<link rel="preload" as="fetch" crossorigin href="d/meo.json?v=ca91ea35">
+<link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=d106080a">
 <link rel="preload" as="fetch" crossorigin href="d/thu-suc.json?v=4cc950e0">
 <link rel="preload" as="fetch" crossorigin href="d/ngay.json?v=ceb326a3">
-<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=48a7eeda">
+<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=b1f6e4ca">
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script src="ra.js?v=1e970aa8"></script>
+<script src="ra.js?v=967f5759"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -672,7 +672,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=f735e429').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=133736ba').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=48a7eeda').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=480fb7d4').then(r=>r.json()),fetch('d/chars.json?v=aaa03a26').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=769c6c2d').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=46e91184').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=ca91ea35').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=d106080a').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=ceb326a3').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=b1f6e4ca').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
