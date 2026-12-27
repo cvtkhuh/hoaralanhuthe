@@ -31,11 +31,11 @@
 <link rel="preload" as="fetch" crossorigin href="d/lesson.json?v=a0ca2b07">
 <link rel="preload" as="fetch" crossorigin href="d/thu-suc.json?v=4cc950e0">
 <link rel="preload" as="fetch" crossorigin href="d/ngay.json?v=837cd495">
-<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=94bfb357">
+<link rel="preload" as="fetch" crossorigin href="d/tudien.json?v=3b4f399a">
 <link rel="preload" as="fetch" crossorigin href="d/noi.json?v=25883734">
 <link rel="preload" as="fetch" crossorigin href="d/dan.json?v=98744eb1">
 <link rel="preload" as="fetch" crossorigin href="d/canh.json?v=0bea0666">
-<script src="ra.js?v=9cac1519"></script>
+<script src="ra.js?v=b1072be9"></script>
 <script>
 {
 const KEY='hsk-luyen-chu-v1', IV=[1,3,7,14,30,60];
@@ -214,7 +214,7 @@ function turn(v){man.off();const same=drawn&&v===view&&!document.body.className;
 document.getElementById('hue').onclick=()=>{go('cai');$('#looks').scrollIntoView({behavior:fx.calm()?'auto':'smooth',block:'start'})};
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)});
 /* files that are fetched only when they are needed: later lessons, mock exams. VER is filled in when the site is built */
-const VER={"cau.json": "ccceece8", "chude.json": "9ea2311a", "hat-den.json": "cdbe0793", "hat-feng.json": "ed144f26", "hat-hong.json": "bf3fd6e7", "hat-lan.json": "e1c98205", "hat-shou.json": "ac1bf269", "hat-tiao.json": "184d8d2e", "hat.json": "c0e690c3", "lesson-5.json": "2994bab9", "lesson-6.json": "34c8aaf0", "s0.json": "1502983c", "s1.json": "8fc3b347", "s10.json": "b8c36d3b", "s11.json": "15fb2750", "s12.json": "8230db30", "s13.json": "5a829b13", "s14.json": "e6f9cfb0", "s15.json": "7357cbf9", "s2.json": "c1eddfd5", "s3.json": "0449207b", "s4.json": "5d170502", "s5.json": "fb353eda", "s6.json": "0b7af2b7", "s7.json": "80bdeef0", "s8.json": "fe2c3e03", "s9.json": "fcab20c9", "thi-1.json": "618526b3", "thi-2.json": "2e0889a4", "thi-3.json": "2f20f21f", "thi-4.json": "88e37e93", "thi-5.json": "dfea4c63", "thi-6.json": "7ba22a70", "thi.js": "01b2ae0d"},far=f=>`d/${f}${VER[f]?'?v='+VER[f]:''}`,get=u=>{const f=far(u.replace(/^d\//,'')),go=()=>fetch(f).then(r=>{if(!r.ok)throw new Error('none');return r.json()});return go().catch(()=>new Promise(r=>setTimeout(r,900)).then(go))};
+const VER={"cau.json": "ac168ddf", "chude.json": "9ea2311a", "hat-den.json": "cdbe0793", "hat-feng.json": "ed144f26", "hat-hong.json": "bf3fd6e7", "hat-lan.json": "e1c98205", "hat-shou.json": "ac1bf269", "hat-tiao.json": "184d8d2e", "hat.json": "c0e690c3", "lesson-5.json": "2994bab9", "lesson-6.json": "34c8aaf0", "s0.json": "1502983c", "s1.json": "8fc3b347", "s10.json": "b8c36d3b", "s11.json": "15fb2750", "s12.json": "8230db30", "s13.json": "5a829b13", "s14.json": "e6f9cfb0", "s15.json": "7357cbf9", "s2.json": "c1eddfd5", "s3.json": "0449207b", "s4.json": "5d170502", "s5.json": "fb353eda", "s6.json": "0b7af2b7", "s7.json": "80bdeef0", "s8.json": "fe2c3e03", "s9.json": "fcab20c9", "thi-1.json": "618526b3", "thi-2.json": "2e0889a4", "thi-3.json": "2f20f21f", "thi-4.json": "88e37e93", "thi-5.json": "dfea4c63", "thi-6.json": "7ba22a70", "thi.js": "01b2ae0d"},far=f=>`d/${f}${VER[f]?'?v='+VER[f]:''}`,get=u=>{const f=far(u.replace(/^d\//,'')),go=()=>fetch(f).then(r=>{if(!r.ok)throw new Error('none');return r.json()});return go().catch(()=>new Promise(r=>setTimeout(r,900)).then(go))};
 let THI=null;
 function thiPage(){
   if(THI){THI.page();return}
@@ -673,7 +673,7 @@ function quiz(list,o){
   next();
 }
 
-Promise.all([fetch('d/words.json?v=03a2a901').then(r=>r.json()),fetch('d/chars.json?v=7c7365c6').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=e5e66075').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=939f6c3b').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=aabdb8be').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=a0ca2b07').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=837cd495').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=94bfb357').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
+Promise.all([fetch('d/words.json?v=03a2a901').then(r=>r.json()),fetch('d/chars.json?v=7c7365c6').then(r=>r.json()),fetch('d/bothu.json?v=33756d45').then(r=>r.json()).catch(()=>null),fetch('d/story.json?v=e5e66075').then(r=>r.json()).catch(()=>null),fetch('d/life.json?v=939f6c3b').then(r=>r.json()).catch(()=>null),fetch('d/meo.json?v=aabdb8be').then(r=>r.json()).catch(()=>null),fetch('d/lesson.json?v=a0ca2b07').then(r=>r.json()).catch(()=>null),fetch('d/thu-suc.json?v=4cc950e0').then(r=>r.json()).catch(()=>null),fetch('d/ngay.json?v=837cd495').then(r=>r.json()).catch(()=>null),fetch('d/tudien.json?v=3b4f399a').then(r=>r.json()).catch(()=>({})),fetch('d/noi.json?v=25883734').then(r=>r.json()).catch(()=>null),fetch('d/dan.json?v=98744eb1').then(r=>r.json()).catch(()=>null),fetch('d/canh.json?v=0bea0666').then(r=>r.json()).catch(()=>null),fetch('d/chao.json?v=a836e97a').then(r=>r.json()).catch(()=>null),le.load(S.game)]).then(([w,c,m,st,lf,mo,ls,ts,ng,vi,nj,dj,mj,cj])=>{NGAY=ng;if(ls)for(const e of ls.l)LTALE[e.id]=e.a[0];STORY=st;MEO=mo;
   /* Vietnamese meanings wherever there is one; the English dictionary line, cut at its last whole meaning, only where there is none */
   const TD={'你好':['nǐ hǎo','xin chào'],'您好':['nín hǎo','xin chào (lễ phép)'],'大家好':['dàjiā hǎo','chào mọi người'],'晚安':['wǎn’ān','chúc ngủ ngon'],...vi},whole=s=>s.length<88?s:s.split('; ').length>1?s.split('; ').slice(0,-1).join('; '):s.replace(/ \S*$/,'…');
   WORDS=w.map(x=>({w:x[0],p:(TD[x[0]]||x)[TD[x[0]]?0:1],m:(TD[x[0]]||[])[1]||whole(x[2]),l:x[3]}));for(const x of WORDS)if(!DICT[x.w])DICT[x.w]=x;CH=c;M=m;
